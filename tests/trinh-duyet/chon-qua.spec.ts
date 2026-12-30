@@ -159,6 +159,15 @@ test("ngày sinh nhật ghi ở tờ lịch thì có trong lời nhắn, không 
   expect(tin.match(/https?:\S+/)![0]).not.toContain("2027");
 });
 
+test("qua 20/10 thì trang dịp tự sang năm sau, không báo đã qua", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-11-01T03:00:00Z"));
+  await mo(page, "/dip/20-10");
+  const dau = page.getByRole("main").locator("header");
+  await expect(dau.locator(".to-lich")).toContainText("2028");
+  await expect(dau).toContainText("Nhận đặt từ 20/8");
+  await expect(dau).not.toContainText("Đã qua");
+});
+
 test("hộp quà ở đầu trang đếm số món và mở bảng xem lại", async ({ page }) => {
   await mo(page);
   await chon(page, "Chọn thẻ tên");

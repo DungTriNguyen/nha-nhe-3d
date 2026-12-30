@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import { dipLenGoogle } from "@/domain/len-google";
 import { MAC_DINH, type NgonNgu } from "@/domain/ngon-ngu";
 import { TIN_MO } from "@/domain/tin-nhan";
-import { getKho } from "@/data";
-import { LichDip, ToLich } from "@/features/dip";
+import { bayGio, getKho } from "@/data";
+import { LichDip, ToLichDip } from "@/features/dip";
 import { NutNhan } from "@/features/nhan-tin";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { JsonLd } from "@/shared/lib/json-ld";
@@ -30,6 +30,9 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
   const dip = await getKho(nn).dip(slug);
   if (!dip) notFound();
   const chu = chuTheo(nn);
+  // Chỉ gửi phần ngày xuống trình duyệt, không gửi cả bộ quà.
+  const { ngayLe, moTu, hanDat } = dip;
+  const lich = { slug: dip.slug, ngayLe, moTu, hanDat };
   const buoc = [
     { ten: chu.chung.trangChu, href: "/" },
     { ten: dip.ten, href: `/dip/${dip.slug}` },
@@ -45,12 +48,12 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
             <h1 className="max-w-[16ch]">{dip.tieuDe}</h1>
             <p className="mt-5 max-w-[56ch] text-[1.14rem]">{dip.moDau[0]}</p>
             <p className="mt-5 font-d text-[1.5rem] leading-snug font-extrabold">
-              <LichDip lich={dip} cauTa={dip.cauTa} />
+              <LichDip lich={lich} cauTa={dip.cauTa} />
             </p>
           </div>
-          {dip.ngayLe && (
+          {ngayLe && (
             <div className="w-[min(100%,300px)] rotate-2 pb-3 max-lg:mx-auto lg:w-full">
-              <ToLich ngay={dip.ngayLe} nn={nn} />
+              <ToLichDip lich={lich} lucDung={bayGio()} />
             </div>
           )}
         </div>
