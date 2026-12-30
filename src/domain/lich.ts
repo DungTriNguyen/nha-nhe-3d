@@ -146,6 +146,20 @@ export function leSapToi(luc: number, so: number): LeSapToi[] {
     .slice(0, so);
 }
 
+/**
+ * Qua ngày lễ thì tính sang lần kế tiếp, để trang dịp dùng mãi mà không phải sửa ngày mỗi năm. Ngày mở và hạn đặt
+ * dời theo đúng số ngày đó. Dịp không nằm trong NGAY_TANG thì giữ nguyên ngày đã ghi.
+ */
+export function dipKyToi<T extends LichDip & { slug: string }>(d: T, luc: number): T {
+  const le = NGAY_TANG.find((x) => x === d.slug);
+  const nay = ngayHomNay(luc);
+  if (!le || !d.ngayLe || !d.moTu || !d.hanDat || d.ngayLe >= nay) return d;
+  const nam = Number(nay.slice(0, 4));
+  const ngayLe = [nam, nam + 1].map((n) => ngayCuaLe(le, n)).find((x) => x >= nay)!;
+  const cach = (iso: string) => soNgay(d.ngayLe!) - soNgay(iso);
+  return { ...d, ngayLe, moTu: luiNgay(ngayLe, cach(d.moTu)), hanDat: luiNgay(ngayLe, cach(d.hanDat)) };
+}
+
 /* ---------- Âm lịch ---------- */
 
 export type AmLich = { ngay: number; thang: number; nhuan: boolean; nam: number };

@@ -12,7 +12,7 @@ import {
   type MonDayDu,
   type ThongSoAnh,
 } from "@/domain/mon";
-import { xepDip } from "@/domain/lich";
+import { dipKyToi, xepDip } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import bangAnh from "@/content/anh.json";
 import bo from "@/content/bo.json";
@@ -98,7 +98,11 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     mon: async (slug) => monDayDu.find((m) => m.slug === slug) ?? null,
     dsBo: async () => boDayDu,
     bo: async (slug) => boDayDu.find((b) => b.slug === slug) ?? null,
-    dsDip: async (luc = Date.now()) => xepDip(dipDayDu, luc),
+    dsDip: async (luc = Date.now()) =>
+      xepDip(
+        dipDayDu.map((d) => dipKyToi(d, luc)),
+        luc,
+      ),
     dip: async (slug) => dipDayDu.find((d) => d.slug === slug) ?? null,
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
