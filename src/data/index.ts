@@ -1,0 +1,128 @@
+import { z } from "zod";
+import { dienSo, dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "@/domain/dieu-khoan";
+import { xetMon } from "@/domain/chon-qua";
+import {
+  boSchema,
+  dipSchema,
+  monSchema,
+  thongSoAnhSchema,
+  type AnhMon,
+  type BoDayDu,
+  type DipDayDu,
+  type MonDayDu,
+  type ThongSoAnh,
+} from "@/domain/mon";
+import { xepDip } from "@/domain/lich";
+import type { NgonNgu } from "@/domain/ngon-ngu";
+import bangAnh from "@/content/anh.json";
+import bo from "@/content/bo.json";
+import dieuKhoan from "@/content/dieu-khoan.json";
+import dip from "@/content/dip.json";
+import hoiDap from "@/content/hoi-dap.json";
+import mon from "@/content/mon.json";
+import boEn from "@/content/en/bo.json";
+import dipEn from "@/content/en/dip.json";
+import hoiDapEn from "@/content/en/hoi-dap.json";
+import monEn from "@/content/en/mon.json";
+import { ghepBanDich } from "./ban-dich";
+import { hoaVanSan } from "./hoa-van";
+
+/** Dịp có ít hơn chừng này bộ quà thì ẩn, để không có trang trống. */
+export const BO_TOI_THIEU = 3;
+
+/** Nơi duy nhất đọc dữ liệu. Sau này đổi sang D1 thì viết lại phần ruột, trang không phải sửa. */
+export interface Kho {
+  dsMon(): Promise<MonDayDu[]>;
+  mon(slug: string): Promise<MonDayDu | null>;
+  dsBo(): Promise<BoDayDu[]>;
+  bo(slug: string): Promise<BoDayDu | null>;
+  /** Dịp đủ bộ quà để hiện, dịp đang nhận và gần ngày đứng trước. */
+  dsDip(luc?: number): Promise<DipDayDu[]>;
+  dip(slug: string): Promise<DipDayDu | null>;
+  hoiDap(): Promise<HoiDap[]>;
+  dieuKhoan(): Promise<DieuKhoan>;
+}
+
+export type DuLieuTho = Record<"mon" | "bo" | "dip" | "anh" | "hoiDap" | "dieuKhoan", unknown>;
+
+/** Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. */
+export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
+  const dsMon = z.array(monSchema).parse(tho.mon);
+  const dsBo = z.array(boSchema).parse(tho.bo);
+  const dsDip = z.array(dipSchema).parse(tho.dip);
+  const anhGoc = z.record(z.string(), thongSoAnhSchema).parse(tho.anh);
+  const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
+  const hoi = z
+    .array(hoiDapSchema)
+    .parse(tho.hoiDap)
+    .map((x) => ({ ...x, dap: dienSo(x.dap, khoan, nn) }));
+
+  const coSeo = [...dsMon, ...dsBo, ...dsDip];
+  for (const [ten, ds] of [
+    ["Mã món", dsMon.map((m) => m.ma)],
+    ["Địa chỉ món", dsMon.flatMap((x) => [x.slug, ...x.slugCu])],
+    ["Địa chỉ bộ quà", dsBo.flatMap((x) => [x.slug, ...x.slugCu])],
+    ["Địa chỉ dịp", dsDip.flatMap((x) => [x.slug, ...x.slugCu])],
+    ["Tiêu đề SEO", coSeo.map((x) => x.seo.tieuDe)],
+    ["Mô tả SEO", coSeo.map((x) => x.seo.moTa)],
+  ] as const) {
+    const trung = ds.filter((x, i) => (ds as string[]).indexOf(x) !== i);
+    if (trung.length) throw new Error(`${ten} bị trùng: ${[...new Set(trung)].join(", ")}`);
+  }
+
+  const anh = <T extends AnhMon>(a: T): T & ThongSoAnh => {
+    const t = anhGoc[a.tep];
+    if (!t) throw new Error(`Thiếu ảnh ${a.tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
+    return { ...a, ...t };
+  };
+  const monDayDu = dsMon.map((m): MonDayDu => ({ ...m, anh: m.anh.map(anh), hinh: m.hinh && anh(m.hinh) }));
+  const boDayDu = dsBo.map((b): BoDayDu => {
+    for (const d of b.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`Bộ ${b.slug}: không có dịp ${d}`);
+    const trong = b.mon.map((slug) => {
+      const m = monDayDu.find((x) => x.slug === slug);
+      if (!m) throw new Error(`Bộ ${b.slug}: không có món ${slug}`);
+      if (m.trangThai !== "nhan-dat") throw new Error(`Bộ ${b.slug}: món ${slug} chưa nhận đặt`);
+      if (xetMon({ ten: b.tenMau }, { slug, chu: null }, { khac: m.khac ?? null }))
+        throw new Error(`Bộ ${b.slug}: tên mẫu “${b.tenMau}” quá dài với món ${slug}`);
+      return m;
+    });
+    if (!b.demo && trong.some((m) => m.demo)) throw new Error(`Bộ ${b.slug}: còn món mẫu thì bộ cũng phải là mẫu`);
+    return { ...b, mon: trong, gia: trong.reduce((t, m) => t + m.gia, 0), hoaVan: hoaVanSan(b.tenMau) };
+  });
+  const dipDayDu = dsDip
+    .map((d): DipDayDu => ({ ...d, anhBia: anh(d.anhBia), bo: boDayDu.filter((b) => b.dip.includes(d.slug)) }))
+    .filter((d) => d.bo.length >= BO_TOI_THIEU);
+
+  return {
+    dsMon: async () => monDayDu,
+    mon: async (slug) => monDayDu.find((m) => m.slug === slug) ?? null,
+    dsBo: async () => boDayDu,
+    bo: async (slug) => boDayDu.find((b) => b.slug === slug) ?? null,
+    dsDip: async (luc = Date.now()) => xepDip(dipDayDu, luc),
+    dip: async (slug) => dipDayDu.find((d) => d.slug === slug) ?? null,
+    hoiDap: async () => hoi,
+    dieuKhoan: async () => khoan,
+  };
+}
+
+const thoVi = { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan };
+
+/** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
+const doc: Record<NgonNgu, () => DuLieuTho> = {
+  vi: () => thoVi,
+  en: () => ({
+    ...thoVi,
+    mon: ghepBanDich("món", mon, monEn, "slug"),
+    bo: ghepBanDich("bộ quà", bo, boEn, "slug"),
+    dip: ghepBanDich("dịp", dip, dipEn, "slug"),
+    hoiDap: ghepBanDich("hỏi đáp", hoiDap, hoiDapEn, "hoi"),
+  }),
+};
+const daTao: Partial<Record<NgonNgu, Kho>> = {};
+
+export function getKho(nn: NgonNgu): Kho {
+  return (daTao[nn] ??= taoKho(doc[nn](), nn));
+}
+
+/** Giờ lúc dựng trang. Trình duyệt sẽ tính lại theo giờ thật. */
+export const bayGio = (): number => Date.now();

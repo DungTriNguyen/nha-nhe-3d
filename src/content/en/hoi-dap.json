@@ -1,0 +1,26 @@
+{
+  "Shop bán những gì?": {
+    "hoi": "What do you sell?",
+    "dap": "Only 3D printed items with a name on them. We do not sell wrapping paper, ribbon or cards. For a name to tie on your own present, see the 3D printed name tags."
+  },
+  "Tên có dấu tiếng Việt in được không?": {
+    "hoi": "Can you print names with Vietnamese accents?",
+    "dap": "Yes. Type the name with its accents. Each item has its own limit and the site tells you when a name is too long."
+  },
+  "Món nhận được có giống ảnh không?": {
+    "hoi": "Will it look like the photos?",
+    "dap": "The photos show the designers' own prints and the names in them are examples. We send you an image with your name and colours to approve before printing, with {suaHinhLan} rounds of changes free."
+  },
+  "Có phải trả tiền ngay trên web không?": {
+    "hoi": "Do I pay on this site?",
+    "dap": "No. The site only writes the message for you. You approve the image and the price with us, then pay a {datCocPhanTram}% deposit."
+  },
+  "Gửi thẳng tới người nhận được không?": {
+    "hoi": "Can you ship straight to the recipient?",
+    "dap": "Yes, with no price inside. You pay in full first for these orders, because we never collect money from the recipient. Send the address to us in the chat, this site does not ask for it."
+  },
+  "Món gãy hoặc sai tên thì sao?": {
+    "hoi": "What if something is broken or misspelled?",
+    "dap": "Send us a photo within {baoLoiNgay} days of delivery. If it is our mistake or shipping damage, we make it again."
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "20-10",
+    "ten": "Ngày 20 tháng 10",
+    "tieuDe": "Quà 20/10 in 3D, có tên người nhận",
+    "cauTa": "Thứ tư 20/10.",
+    "moDau": [
+      "Ngày 20/10 ai cũng nhận hoa. Một món có tên người nhận thì biết ngay là chuẩn bị cho riêng họ, không phải mua vội trên đường về.",
+      "Tặng nhiều người thì chọn một món, mỗi chiếc một tên. Bạn gửi danh sách một lần, shop soát từng dấu rồi gửi lại cho bạn xem trước khi in."
+    ],
+    "goiY": [
+      {
+        "de": "Cho mẹ, cho bà",
+        "ta": "Ghi đúng cách gọi ở nhà. Bình hoa trái tim đi với cành tulip là có ngay một góc bày."
+      },
+      {
+        "de": "Cho cô giáo",
+        "ta": "Chọn món để bàn như ống bút, chặn sách. Phụ huynh góp chung thì lấy đủ bộ."
+      },
+      {
+        "de": "Cho chị em ở công ty",
+        "ta": "Móc khóa hoặc giá điện thoại cùng kiểu, khác tên. Từ mười món thì nhắn shop sớm để kịp in."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Quà 20/10 in 3D có tên cho mẹ, vợ, cô giáo",
+      "moTa": "Quà 20/10 in 3D ghi tên người nhận: bình hoa trái tim, cành tulip, hộp tim hoa hồng, ống bút. Gõ tên, chọn món, nhắn shop trước hạn để kịp ngày."
+    },
+    "capNhat": "2026-12-30",
+    "anhBia": {
+      "tep": "hoa-tulip-2",
+      "ta": "Cành tulip đỏ và bông thủy tiên trắng in 3D trước tường xám",
+      "loai": "tac-gia"
+    },
+    "ngayLe": "2027-10-20",
+    "moTu": "2027-08-20",
+    "hanDat": "2027-10-10",
+    "thuTu": 1
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "cho-me": {
+    "ten": "For Mum",
+    "tieuDe": "3D printed gifts for Mum",
+    "cauTa": "A heart vase, a tulip to go in it, and a floral name tag.",
+    "moTa": [
+      "The vase and the tulip work as a pair, so there is something to display right away. For fresh flowers, slip a test tube inside the vase.",
+      "Type whatever you call her at home. Each item can carry different words."
+    ],
+    "seo": {
+      "tieuDe": "3D printed gifts for Mum with her name",
+      "moTa": "3D printed gifts for Mum: a heart vase, a tulip that never wilts and a floral tag, each with her name on it. Type the name, pick and message us."
+    }
+  },
+  "cho-nguoi-yeu": {
+    "ten": "For your partner",
+    "tieuDe": "3D printed gifts for your partner",
+    "cauTa": "A rose heart box with room for a ring, a tulip and a name keychain.",
+    "moTa": [
+      "The lid takes a nickname, or the date you met. Inside there is room for a ring, earrings or a handwritten note.",
+      "The keychain is the one they carry every day. For a pair with two names, just add a line to your message."
+    ],
+    "seo": {
+      "tieuDe": "3D printed gifts for your partner",
+      "moTa": "3D printed gifts for your partner: a rose heart box, a tulip and a name keychain. Put a nickname or a date on each one, then message us."
+    }
+  },
+  "cho-thay-co": {
+    "ten": "For a teacher",
+    "tieuDe": "3D printed gifts for a teacher",
+    "cauTa": "A pen holder, a pair of rose bookends and a bookmark, all useful at a desk.",
+    "moTa": [
+      "These live on the desk, on the shelf and in a book, so there is no guessing about taste. If the class chips in, take all three. On your own, one is enough.",
+      "Check how the name is spelled, accents included. The bookends take up to 17 characters, enough for a full name."
+    ],
+    "seo": {
+      "tieuDe": "3D printed gifts for a teacher",
+      "moTa": "3D printed gifts for a teacher: a honeycomb pen holder, rose bookends and a cat bookmark, each with their name. Order one item or the whole set."
+    }
+  },
+  "cho-dong-nghiep": {
+    "ten": "For a colleague",
+    "tieuDe": "3D printed gifts for a colleague",
+    "cauTa": "A self-watering planter, a phone stand and a keychain that fit a corner of the desk.",
+    "moTa": [
+      "Good for a farewell, a birthday or a promotion. No guessing about sizes or scents.",
+      "For a whole team, choose one item and give each person their own name. From ten pieces, send us the list and we reply with a price and a date."
+    ],
+    "seo": {
+      "tieuDe": "3D printed gifts for a colleague",
+      "moTa": "3D printed gifts for a colleague: a self-watering planter, a phone stand and a name keychain. For birthdays, farewells and promotions."
+    }
+  }
+}
