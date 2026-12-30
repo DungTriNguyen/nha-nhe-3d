@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.next/
+.open-next/
+.wrangler/
+.env*
+!.env.example
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+# Kế hoạch, bộ bàn giao: chỉ ở máy, repo này công khai
+/tai-lieu/
+
+# Ảnh gốc giữ ở máy và Drive, repo chỉ có ảnh đã thu nhỏ
+/assets-src/
+
+next-env.d.ts
+*.tsbuildinfo
+.dev.vars*
+/test-results/
+/playwright-report/
+/coverage/
+
+# Ảnh chia sẻ tự tạo trước mỗi lần build
+/public/og/
