@@ -4,7 +4,7 @@ export type GiaoDien = "toi" | "sang";
 const KHOA = "p5-giao-dien";
 
 /** Chạy trong <head> trước khi trang hiện ra, để người chọn giao diện tối không thấy nháy màu sáng. */
-export const MA_DAT_GIAO_DIEN = `try{if(localStorage.getItem("${KHOA}")==="toi")document.documentElement.dataset.giaoDien="toi";if(localStorage.getItem("p5-bang")==="la")document.documentElement.dataset.bang="la"}catch{}`;
+export const MA_DAT_GIAO_DIEN = `try{if(localStorage.getItem("${KHOA}")==="toi")document.documentElement.dataset.giaoDien="toi";}catch{}`;
 
 export const docGiaoDien = (): GiaoDien => (document.documentElement.dataset.giaoDien === "toi" ? "toi" : "sang");
 
@@ -32,22 +32,4 @@ export function theoDoiGiaoDien(bao: () => void) {
     nhin.disconnect();
     removeEventListener("storage", theKhac);
   };
-}
-
-/** Bảng màu sáng đang so sánh. Chỉ có nút đổi ở bản xem thử, chốt màu xong thì bỏ. */
-export type Bang = "mo" | "la";
-export const docBang = (): Bang => (document.documentElement.dataset.bang === "la" ? "la" : "mo");
-export function datBang(b: Bang) {
-  if (b === "la") document.documentElement.dataset.bang = "la";
-  else delete document.documentElement.dataset.bang;
-  try {
-    localStorage.setItem("p5-bang", b);
-  } catch {
-    // Trình duyệt chặn lưu thì vẫn đổi được cho lần xem này.
-  }
-}
-export function theoDoiBang(bao: () => void) {
-  const nhin = new MutationObserver(bao);
-  nhin.observe(document.documentElement, { attributeFilter: ["data-bang"] });
-  return () => nhin.disconnect();
 }

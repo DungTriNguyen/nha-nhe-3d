@@ -4,8 +4,6 @@
 /* Màu, phông lấy từ brand/. Lớp dưới đây chỉ gom những gì dùng lại nhiều nơi, còn lại viết bằng lớp Tailwind. */
 /* toi:… chỉ áp dụng khi khách chọn giao diện tối */
 @custom-variant toi (&:where([data-giao-dien="toi"], [data-giao-dien="toi"] *));
-/* la:… khi đang so bảng Lá */
-@custom-variant la (&:where([data-bang="la"], [data-bang="la"] *));
 
 @theme inline {
   --color-nen: var(--nen);
@@ -34,8 +32,7 @@
     color-scheme: light;
     scroll-padding-top: calc(var(--cao-dau) + 16px);
   }
-  [data-giao-dien="toi"],
-  [data-bang="la"] [data-mau="sau"] {
+  [data-giao-dien="toi"] {
     color-scheme: dark;
   }
   html {

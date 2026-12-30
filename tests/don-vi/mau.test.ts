@@ -31,7 +31,7 @@ const tep = (d: string): string[] =>
 
 describe("bảng màu", () => {
   const day = khoi.filter((k) => k.bien["--nen"] && k.bien["--chu"]);
-  it("có đủ Vàng mơ, dải màu, Lá và tối", () => expect(day.length).toBeGreaterThanOrEqual(4));
+  it("có đủ Vàng mơ và tối, mỗi bảng có thêm dải màu", () => expect(day).toHaveLength(4));
   it.each(day)("$chon: chữ đọc rõ", ({ bien }) => {
     const cap: [string, string, number][] = [
       ["--chu", "--nen", 4.5],

@@ -5,7 +5,7 @@ Quà in 3D có tên người nhận. "Mẹ nhận nhé!" là câu người ta n�
 | Tệp | Dùng để làm gì |
 |---|---|
 | `brand.json` | Tên, câu hiệu, màu, phông, lời lẽ viết sẵn cho code |
-| `mau.css` | Biến màu của web: Vàng mơ (mặc định), Lá (để so), Tối, và bảy màu ô món |
+| `mau.css` | Biến màu của web: Vàng mơ (giao diện sáng), Tối, và bảy màu ô món |
 | `logo/svg/` | Logo. Đuôi tên tệp cho biết đặt lên nền nào: `nen-vang`, `nen-sang`, `nen-toi` |
 | `logo/bieu-tuong/` | Chiếc nơ hai đuôi: ảnh đại diện, biểu tượng trình duyệt |
 | `chu/` | Sansita Swashed cho tiêu đề và tên người nhận, Livvic cho phần còn lại. Giấy phép SIL OFL 1.1 |

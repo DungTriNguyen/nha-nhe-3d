@@ -59,23 +59,6 @@
       },
       "dai": "#f6cb52"
     },
-    "la": {
-      "label": "Lá",
-      "scheme": "light",
-      "tokens": {
-        "nen": "#f3f6ea",
-        "o": "#e4ecd6",
-        "chu": "#0f3d30",
-        "phu": "#4f6d5f",
-        "ke": "#d5dfc8",
-        "ke-dam": "#6b8776",
-        "nhan": "#c8202a",
-        "diem": "#c8202a",
-        "hop": "#fbfcf6",
-        "vien-focus": "#0f3d30",
-        "man": "rgba(6, 34, 26, 0.62)"
-      }
-    },
     "toi": {
       "label": "Tối",
       "scheme": "dark",

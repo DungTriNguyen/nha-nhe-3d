@@ -167,16 +167,6 @@ test("hộp quà ở đầu trang đếm số món và mở bảng xem lại", a
   await expect(bang(page).getByRole("button", { name: "Bỏ thẻ tên" })).toBeVisible();
 });
 
-test("so hai bảng màu ở chân trang", async ({ page }) => {
-  await mo(page);
-  await page.getByRole("button", { name: "Lá", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-bang", "la");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-bang", "la");
-  const kq = await new AxeBuilder({ page }).withTags(["wcag2aa"]).analyze();
-  expect(kq.violations.map((v) => `${v.id} ${v.nodes.map((n) => n.target).join()}`)).toEqual([]);
-});
-
 test("tiếp cận: bảng xem lại, thanh đáy và thực đơn", async ({ page }) => {
   await mo(page);
   await chon(page, "Chọn thẻ tên");

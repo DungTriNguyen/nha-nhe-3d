@@ -12,7 +12,6 @@ export const chuVi = {
     moMenu: "Mở thực đơn",
     doiGiaoDien: { sang: "Giao diện sáng", toi: "Giao diện tối" },
     doiNgonNgu: { ten: "English" },
-    soMau: { nhan: "So bảng màu", mo: "Vàng mơ", la: "Lá" },
     menu: "Thực đơn",
     giupDo: "Thông tin",
     dieuHuong: "Chính",

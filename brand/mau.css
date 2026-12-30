@@ -1,4 +1,4 @@
-/* Màu của Nhận Nhé. Bảng mặc định: Vàng mơ. data-bang="la" ở thẻ html đổi sang bảng Lá để so sánh.
+/* Màu của Nhận Nhé. Bảng sáng là Vàng mơ.
    Giao diện tối đặt data-giao-dien="toi" ở thẻ html.
    data-mau="sau" cho dải nền màu thương hiệu: đầu trang, phần mở đầu, chân trang.
    --giay, --muc: nền và chữ của hoa văn in tên người nhận. --to, --to-muc: tờ hoa văn lớn ở đầu trang chủ.
@@ -39,31 +39,6 @@
   --ke-dam: #6f3a1c;
   --diem: #a5141f;
   --hop: #fffaf0;
-}
-
-:root[data-bang="la"] {
-  --nen: #f3f6ea;
-  --o: #e4ecd6;
-  --chu: #0f3d30;
-  --phu: #4f6d5f;
-  --ke: #d5dfc8;
-  --ke-dam: #6b8776;
-  --nhan: #c8202a;
-  --diem: #c8202a;
-  --hop: #fbfcf6;
-  --vien-focus: #0f3d30;
-  --man: rgba(6, 34, 26, 0.62);
-}
-:root[data-bang="la"] [data-mau="sau"] {
-  --nen: #114b3a;
-  --o: #1b5b48;
-  --chu: #fbf1df;
-  --phu: #bcd6bd;
-  --ke: #2d6b57;
-  --ke-dam: #7fa892;
-  --diem: #f6cb52;
-  --hop: #1b5b48;
-  --vien-focus: #f6cb52;
 }
 
 /* Tối: nâu ấm và vàng mơ, không dùng nền đen đi với đỏ. */
@@ -134,7 +109,7 @@
   --c: #4a1410;
 }
 /* Ô vàng nằm trên dải Vàng mơ thì chìm mất, nên đổi sang màu ngà. */
-:root:not([data-bang="la"], [data-giao-dien="toi"]) [data-mau="sau"] [data-g="mo"] {
+html:not([data-giao-dien="toi"]) [data-mau="sau"] [data-g="mo"] {
   --n: #f7ebd2;
   --d: #c8202a;
 }

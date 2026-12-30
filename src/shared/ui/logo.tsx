@@ -4,12 +4,12 @@ import { thuongHieu } from "@/shared/config/brand";
 
 type SvgTinh = { src: string; width: number; height: number };
 
-/** Logo luôn nằm trên dải màu thương hiệu: Vàng mơ dùng bản nền vàng, bảng Lá và giao diện tối dùng bản nền tối. */
+/** Logo luôn nằm trên dải màu thương hiệu: giao diện sáng dùng bản nền vàng, giao diện tối dùng bản nền tối. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <>
-      <Hinh f={vang as SvgTinh} className={`${className} toi:hidden la:hidden`} />
-      <Hinh f={toi as SvgTinh} className={`${className} hidden toi:block la:block`} lazy />
+      <Hinh f={vang as SvgTinh} className={`${className} toi:hidden`} />
+      <Hinh f={toi as SvgTinh} className={`${className} hidden toi:block`} lazy />
     </>
   );
 }
