@@ -10,7 +10,6 @@ export const chuEn: Chu = {
     moMenu: "Open menu",
     doiGiaoDien: { sang: "Light theme", toi: "Dark theme" },
     doiNgonNgu: { ten: "Tiếng Việt" },
-    soMau: { nhan: "Compare palettes", mo: "Apricot", la: "Leaf" },
     menu: "Menu",
     giupDo: "Information",
     dieuHuong: "Main",

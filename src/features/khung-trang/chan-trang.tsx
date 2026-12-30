@@ -5,12 +5,10 @@ import { NutNhan } from "@/features/nhan-tin";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { lienHe } from "@/shared/config/lien-he";
 import { chuTrangTin, DS_TRANG } from "@/shared/config/trang-thong-tin";
-import { choLenGoogle } from "@/shared/lib/seo";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NutGiaoDien } from "./nut-giao-dien";
 import { NutNgonNgu } from "./nut-ngon-ngu";
-import { SoMau } from "./so-mau";
 
 const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug hover:underline lg:min-h-10";
 const DE = "mb-2 font-b text-[1.05rem] font-bold tracking-normal";
@@ -79,7 +77,6 @@ export function ChanTrang({ nn, mon, bo, dip, rongTen }: Props) {
           )}
           <NutNgonNgu className={CAI} />
           <NutGiaoDien className={CAI} />
-          {!choLenGoogle && <SoMau />}
         </div>
       </footer>
     </>
