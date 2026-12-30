@@ -1,0 +1,742 @@
+[
+  {
+    "slug": "binh-hoa-trai-tim",
+    "ma": "P5-01",
+    "ten": "Bình hoa trái tim",
+    "cauTa": "Khung tim đứng trên bàn, ống hoa cắm giữa. Lời nhắn khắc dọc chân tim.",
+    "viSao": "Mẹ thay hoa lúc nào cũng được, tên thì còn đó.",
+    "moTa": [
+      "Khung tim đứng vững trên bàn, ống lục giác đi xuyên qua giữa để cắm một nhánh hoặc một bó nhỏ. Hoa khô, hoa giả hay cành tulip in 3D đều cắm được ngay.",
+      "Chữ chạy dọc chân tim nên đủ chỗ cho cả tên lẫn một câu ngắn, ví dụ “Mẹ của Na”."
+    ],
+    "seo": {
+      "tieuDe": "Bình hoa trái tim có tên người nhận",
+      "moTa": "Bình hoa hình trái tim in 3D, chữ chạy dọc chân tim: một cái tên hoặc câu ngắn tới 17 ký tự. Quà cho mẹ, cho người yêu, đặt từ một chiếc."
+    },
+    "luuY": [
+      "Cắm hoa tươi cần thêm ống nghiệm, món không kèm sẵn",
+      "Hoa trong ảnh là đồ bày của tác giả",
+      "Lời nhắn nên dưới 18 ký tự để nét còn to"
+    ],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 220000,
+    "kichThuocMm": [110, 45, 110],
+    "soDoTam": true,
+    "nhua": "PLA mờ",
+    "soNgay": [3, 4],
+    "khac": {
+      "nhan": "Lời nhắn dọc chân tim",
+      "toiDa": 17
+    },
+    "anh": [
+      {
+        "tep": "binh-hoa-khac-loi-nhan-1",
+        "ta": "Bình hoa trái tim đỏ cắm một bó hoa giả màu trắng và đỏ đô",
+        "loai": "tac-gia",
+        "viTri": "50% 70%"
+      },
+      {
+        "tep": "binh-hoa-khac-loi-nhan-2",
+        "ta": "Khung tim đỏ với ống hoa màu trắng trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "binh-hoa-khac-loi-nhan-3",
+        "ta": "Khung tim đỏ với ống hoa màu vàng trên bàn gỗ",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-binh-hoa-trai-tim",
+      "ta": "Khung trái tim đỏ có ống hồng cắm bó hoa trắng và đỏ sẫm",
+      "loai": "tac-gia",
+      "mau": "troi"
+    },
+    "hopVoi": {
+      "ai": ["me", "nguoi-yeu"],
+      "dip": ["8-3", "20-10", "valentine", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Heart Vase - Octagonal 100mm",
+      "tacGia": "Katie",
+      "link": "https://www.printables.com/model/759724-heart-vase-octagonal-100mm-perfect-for-valentines-",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "moc-khoa-ten",
+    "ma": "P5-10",
+    "ten": "Móc khóa tên",
+    "cauTa": "Viền chạy theo nét chữ nên mỗi tên ra một dáng riêng. Hai lớp màu, có khoen kim loại.",
+    "viSao": "Nhỏ, rẻ, làm nhanh. Tặng cả nhóm mỗi người một tên.",
+    "moTa": [
+      "Lớp nền in trước, lớp chữ in chồng lên bằng màu khác, nên chữ không bong như sơn.",
+      "Đặt cho cả lớp hay cả phòng thì nhắn shop danh sách tên, mỗi chiếc một tên."
+    ],
+    "seo": {
+      "tieuDe": "Móc khóa tên in 3D, hai màu",
+      "moTa": "Móc khóa tên in 3D bằng nhựa PETG, viền ôm theo nét chữ, hai lớp màu, tối đa 10 ký tự. Đặt từ một chiếc, đặt cả nhóm thì gửi danh sách tên."
+    },
+    "luuY": [
+      "Dài ngắn tùy theo tên",
+      "Mặt nhựa sẽ trầy dần như mọi móc khóa",
+      "Kiểu chữ theo hình shop gửi duyệt, không giống hệt ảnh của tác giả"
+    ],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 55000,
+    "kichThuocMm": [70, 28, 4],
+    "soDoTam": true,
+    "nhua": "PETG",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên trên móc khóa",
+      "toiDa": 10
+    },
+    "anh": [
+      {
+        "tep": "moc-khoa-ten-1",
+        "ta": "Tám móc khóa tên hai màu có khoen kim loại, xếp trên nền da đen",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "moc-khoa-ten-2",
+        "ta": "Một đống móc khóa tên nhiều màu chồng lên nhau",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-moc-khoa-ten",
+      "ta": "Tám móc khóa tên chữ trắng viền xanh, vàng, tím",
+      "loai": "tac-gia",
+      "mau": "do"
+    },
+    "hopVoi": {
+      "ai": ["ban", "dong-nghiep", "nguoi-yeu", "ba"],
+      "dip": ["tet", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Customizable name keychain/tag",
+      "tacGia": "rmfms",
+      "link": "https://www.printables.com/model/820622-customizable-name-keychain-tag",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-tim-hoa-hong",
+    "ma": "P5-03",
+    "ten": "Hộp tim hoa hồng",
+    "cauTa": "Nửa nắp là hoa hồng nổi, nửa kia để trống cho tên hoặc ngày kỷ niệm.",
+    "viSao": "Đựng được nhẫn, bông tai, hoặc một mẩu giấy viết tay.",
+    "moTa": [
+      "Hoa hồng nổi phủ nửa nắp, nửa còn lại để phẳng cho chữ. Hai màu nhựa khác nhau nên hoa và chữ đều rõ.",
+      "Lòng hộp vừa nhẫn, bông tai, đồng hồ nhỏ hoặc một mẩu giấy viết tay."
+    ],
+    "seo": {
+      "tieuDe": "Hộp trái tim hoa hồng có tên trên nắp",
+      "moTa": "Hộp trái tim in 3D, nửa nắp là hoa hồng nổi, nửa kia ghi tên hoặc ngày kỷ niệm. Đựng nhẫn, bông tai, thư tay. Quà cho người yêu, cho vợ."
+    },
+    "luuY": ["Cánh hoa nổi, lau bằng cọ mềm", "Không đựng đồ ăn chưa gói", "Không kín nước"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 260000,
+    "kichThuocMm": [110, 105, 55],
+    "soDoTam": true,
+    "nhua": "PETG",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Chữ trên nắp",
+      "toiDa": 11
+    },
+    "anh": [
+      {
+        "tep": "hop-tim-hoa-hong-1",
+        "ta": "Ba hộp tim đỏ, xanh, trắng có hoa hồng nổi, hai nắp có chữ Je t'aime và Mi amore",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-hop-tim-hoa-hong",
+      "ta": "Ba hộp hình trái tim đỏ, xanh, tím nhạt, nắp phủ hoa hồng",
+      "loai": "tac-gia",
+      "mau": "hong",
+      "canh": "day"
+    },
+    "hopVoi": {
+      "ai": ["nguoi-yeu", "me"],
+      "dip": ["valentine", "8-3", "20-10"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Customizable Heart Box with Roses (Jewelry / Gift Box)",
+      "tacGia": "Jevgeni_F",
+      "link": "https://www.printables.com/model/1570238-customizable-heart-box-with-roses-jewelry-gift-box",
+      "giayPhep": "CC BY-SA 4.0",
+      "goc": [
+        {
+          "ten": "Decorative rose",
+          "tacGia": "Andi",
+          "link": "https://www.printables.com/model/94284-decorative-rose",
+          "giayPhep": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "the-ten-vien-hoa",
+    "ma": "P5-11",
+    "ten": "Thẻ tên viền hoa",
+    "cauTa": "Viền lượn như ren, tên ở giữa, vài bông hoa nhỏ gắn quanh.",
+    "viSao": "Buộc vào bó hoa hoặc túi quà, nhìn là biết của ai.",
+    "moTa": [
+      "Nền, chữ và hoa in riêng từng màu rồi mới gắn lại. Hoa xếp theo độ dài của tên nên mỗi thẻ hơi khác nhau.",
+      "Hợp để buộc cùng bó hoa, hoặc treo ở góc bàn trang điểm."
+    ],
+    "seo": {
+      "tieuDe": "Thẻ tên viền hoa in 3D cho quà tặng",
+      "moTa": "Thẻ tên in 3D viền lượn như ren, tên ở giữa, hoa nhỏ gắn quanh, tối đa 10 ký tự. Buộc cùng bó hoa, quà cho mẹ, cho cô, cho bạn gái."
+    },
+    "luuY": [
+      "Hoa gắn bằng keo, đừng bẻ thẻ",
+      "Nơ trong ảnh là đồ bày của tác giả, món không kèm nơ và dây",
+      "Tránh nắng gắt lâu ngày"
+    ],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 60000,
+    "kichThuocMm": [110, 50, 4],
+    "soDoTam": true,
+    "nhua": "PLA",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên thẻ",
+      "toiDa": 10
+    },
+    "anh": [
+      {
+        "tep": "the-qua-hoa-1",
+        "ta": "Thẻ quà màu xanh rêu viền lượn, tên màu trắng có ba bông hoa, buộc nơ ruy băng hồng",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-the-ten-vien-hoa",
+      "ta": "Thẻ tên xanh rêu viền tròn, chữ Magnolia và ba bông hoa trắng",
+      "loai": "tac-gia",
+      "mau": "ma",
+      "canh": "trai"
+    },
+    "hopVoi": {
+      "ai": ["me", "thay-co", "ban"],
+      "dip": ["8-3", "20-10", "20-11"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Personalized Floral Gift Tag",
+      "tacGia": "Jacob Henson",
+      "link": "https://www.printables.com/model/1426008-personalized-floral-gift-tag",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "hoa-tulip",
+    "ma": "P5-02",
+    "ten": "Cành tulip",
+    "cauTa": "Một cành tulip không tàn, tên khắc trên lá.",
+    "viSao": "Hoa không tàn, cắm chung với bình trái tim là vừa.",
+    "moTa": [
+      "Cánh, cuống và lá in riêng từng màu rồi lắp lại, nên không phải sơn. Cắm một cành cho gọn, hoặc gom vài cành thành bó.",
+      "Tên nằm trên lá, chỗ người nhận cầm lên là thấy."
+    ],
+    "seo": {
+      "tieuDe": "Cành hoa tulip in 3D có tên trên lá",
+      "moTa": "Cành tulip in 3D không tàn, tên người nhận nằm trên lá, tối đa 10 ký tự. Cắm một cành hoặc gom thành bó, hợp với bình hoa trái tim."
+    },
+    "luuY": ["Cuống và lá có cạnh cứng, không phải đồ chơi", "Để xa nắng gắt cho màu bền"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 85000,
+    "kichThuocMm": [180, 55, 50],
+    "soDoTam": true,
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên lá",
+      "toiDa": 10
+    },
+    "anh": [
+      {
+        "tep": "hoa-tulip-1",
+        "ta": "Một cành tulip đỏ có lá xanh, cầm trên tay trước tường xám",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hoa-tulip-2",
+        "ta": "Cành tulip đỏ đứng cạnh một bông thủy tiên trắng nhụy vàng",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hoa-tulip-3",
+        "ta": "Cành tulip đỏ nhìn từ bên hông, lá xanh ôm cuống",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-hoa-tulip",
+      "ta": "Cành tulip đỏ, thân và lá xanh",
+      "loai": "tac-gia",
+      "mau": "mo"
+    },
+    "hopVoi": {
+      "ai": ["me", "nguoi-yeu", "thay-co"],
+      "dip": ["8-3", "20-10", "20-11", "valentine"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Beautiful Tulip With Stem",
+      "tacGia": "Souky1122",
+      "link": "https://www.printables.com/model/681635-beautiful-tulip-with-stem-best-valentines-day-gift",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "ong-but-to-ong",
+    "ma": "P5-04",
+    "ten": "Ống bút tổ ong",
+    "cauTa": "Cao 10 cm, thành đục ô lục giác, có mảng liền cho tên hoặc chức danh.",
+    "viSao": "Thầy cô để trên bàn dùng hằng ngày.",
+    "moTa": [
+      "Thành ống đục ô lục giác nên nhẹ và thoáng. Một mặt để liền cho tên, đọc được từ phía bên kia bàn.",
+      "Cao 10 cm, đứng vững với bút, kéo và thước ngắn."
+    ],
+    "seo": {
+      "tieuDe": "Ống bút tổ ong có tên, để bàn làm việc",
+      "moTa": "Ống bút in 3D thành tổ ong, có mảng liền ghi tên hoặc chức danh, tối đa 10 ký tự. Quà cho thầy cô, đồng nghiệp, dùng mỗi ngày trên bàn."
+    },
+    "luuY": ["Thành đục lỗ, không đựng nước", "Lau bằng khăn ẩm, bút mực nhớ đậy nắp"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 130000,
+    "kichThuocMm": [102, 95, 76],
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên ống bút",
+      "toiDa": 10
+    },
+    "anh": [
+      {
+        "tep": "ong-but-to-ong-1",
+        "ta": "Ống bút tổ ong màu trắng đựng đầy bút trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "ong-but-to-ong-2",
+        "ta": "Ống bút tổ ong màu trắng để trống, thấy các ô lục giác quanh thành",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-ong-but-to-ong",
+      "ta": "Ống bút trắng vân tổ ong cắm năm cây bút",
+      "loai": "tac-gia",
+      "mau": "la"
+    },
+    "hopVoi": {
+      "ai": ["thay-co", "dong-nghiep", "ba"],
+      "dip": ["20-11", "tet", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Honeycomb Pen Holder / Desk Cup",
+      "tacGia": "tsmcc",
+      "link": "https://www.printables.com/model/1903848-honeycomb-pen-holder-desk-cup",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chau-cay-tu-tuoi",
+    "ma": "P5-05",
+    "ten": "Chậu cây tự tưới",
+    "cauTa": "Hai lớp: lớp ngoài chứa nước, lớp trong chứa đất. Khe ở miệng chậu để châm thêm.",
+    "viSao": "Hợp người hay quên tưới cây ở bàn làm việc.",
+    "moTa": [
+      "Đất ở lớp trong hút nước dần từ lớp ngoài, nên vài hôm mới phải châm một lần. Khe ở miệng chậu cho thấy còn nước hay không.",
+      "Hợp với trầu bà, thường xuân, lưỡi hổ con. Cây trong ảnh là của tác giả, món chỉ có chậu."
+    ],
+    "seo": {
+      "tieuDe": "Chậu cây tự tưới có tên trên thân",
+      "moTa": "Chậu cây để bàn hai lớp in 3D, lớp ngoài chứa nước nên vài hôm mới phải tưới. Tên người nhận nằm trên thân chậu, tối đa 16 ký tự."
+    },
+    "luuY": [
+      "Cây ưa khô như xương rồng thì không hợp",
+      "Châm nước vừa tới khe, đừng đổ đầy",
+      "Để trên mặt gỗ thì kê thêm đĩa lót"
+    ],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 240000,
+    "kichThuocMm": [95, 95, 95],
+    "soDoTam": true,
+    "nhua": "PETG",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Tên trên thân chậu",
+      "toiDa": 16
+    },
+    "anh": [
+      {
+        "tep": "chau-cay-tu-tuoi-1",
+        "ta": "Chậu cây hai lớp màu xanh dương và trắng, trồng dây thường xuân, đặt trên bàn gỗ",
+        "loai": "tac-gia",
+        "viTri": "50% 55%"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-chau-cay-tu-tuoi",
+      "ta": "Chậu xanh lòng trắng trồng cây thường xuân",
+      "loai": "tac-gia",
+      "mau": "hong",
+      "canh": "tren"
+    },
+    "hopVoi": {
+      "ai": ["dong-nghiep", "ba", "me"],
+      "dip": ["tet", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Modern self-watering planter",
+      "tacGia": "tigert",
+      "link": "https://www.printables.com/model/701483-modern-self-watering-planter",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "danh-dau-sach-meo",
+    "ma": "P5-12",
+    "ten": "Đánh dấu sách mèo",
+    "cauTa": "Gập sách lại thì chú mèo ngó ra khỏi mép. Tên nằm trên thẻ, giữa những dấu chân.",
+    "viSao": "Cho người đọc sách hoặc người mê mèo.",
+    "moTa": [
+      "Đầu mèo và thẻ in riêng, cài vào nhau. Thẻ kẹp giữa hai trang, mèo nằm ngoài mép sách.",
+      "Hợp với sách bìa cứng, sổ dày. Tên ngắn thì chữ to, dễ đọc hơn."
+    ],
+    "seo": {
+      "tieuDe": "Đánh dấu sách hình mèo có tên",
+      "moTa": "Đánh dấu sách in 3D hình chú mèo ngó ra khỏi mép sách, tên nằm trên thẻ dấu chân, tối đa 8 ký tự. Quà nhỏ cho người đọc sách, mê mèo."
+    },
+    "luuY": ["Thẻ mỏng, đừng bẻ cong", "Sách quá mỏng thì mèo đứng không vững"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 60000,
+    "kichThuocMm": [130, 35, 30],
+    "soDoTam": true,
+    "nhua": "PLA mờ",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên trên thẻ",
+      "toiDa": 8
+    },
+    "anh": [
+      {
+        "tep": "danh-dau-sach-meo-1",
+        "ta": "Đầu mèo đen và hai chân trước bám mép cuốn sách bìa xanh",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "danh-dau-sach-meo-2",
+        "ta": "Mèo đen ngó ra từ giữa cuốn sách mở",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "danh-dau-sach-meo-3",
+        "ta": "Thẻ đánh dấu sách màu đen in dấu chân mèo trắng, đầu mèo ở trên",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-danh-dau-sach-meo",
+      "ta": "Thẻ đánh dấu sách màu đen, đầu mèo, in dấu chân trắng",
+      "loai": "tac-gia",
+      "mau": "troi"
+    },
+    "hopVoi": {
+      "ai": ["thay-co", "ban"],
+      "dip": ["20-11", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Peeking Cat Bookmark (3D)",
+      "tacGia": "Schrittmotor",
+      "link": "https://www.printables.com/model/346623-peeking-cat-bookmark-3d",
+      "giayPhep": "CC BY-SA 4.0",
+      "goc": [
+        {
+          "ten": "Thicker Bookmark Piece",
+          "tacGia": "AcrylicPlasma",
+          "link": "https://www.printables.com/model/369400-thicker-bookmark-piece",
+          "giayPhep": "CC BY-SA 4.0"
+        },
+        {
+          "ten": "猫（Cat）3Dデータ",
+          "tacGia": "YahooJAPAN",
+          "link": "https://www.thingiverse.com/thing:182091",
+          "giayPhep": "CC BY 4.0"
+        }
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-tim-van-song",
+    "ma": "P5-07",
+    "ten": "Hộp tim vân sóng",
+    "cauTa": "Nắp hộp gợn sóng chạy dọc trái tim, rọi đèn nghiêng là thấy từng gân.",
+    "viSao": "Nhỏ gọn, bỏ vài viên kẹo vào là thành quà.",
+    "moTa": [
+      "Các gân chạy chéo suốt nắp, sờ thấy rõ và bắt sáng theo từng góc nhìn. Tên nằm bên hông nên mặt nắp giữ nguyên hoa văn.",
+      "Vừa kẹo có vỏ, nhẫn, tai nghe nhỏ hoặc một tờ giấy gấp."
+    ],
+    "seo": {
+      "tieuDe": "Hộp trái tim vân sóng có tên bên hông",
+      "moTa": "Hộp trái tim nhỏ in 3D, nắp gợn sóng, tên người nhận nằm bên hông, tối đa 13 ký tự. Đựng nhẫn, kẹo có vỏ, thư gấp. Đặt từ một chiếc."
+    },
+    "luuY": ["Bụi dễ bám trong khe gân, quét bằng cọ mềm", "Không kín nước", "Đựng kẹo thì để nguyên giấy gói"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 160000,
+    "kichThuocMm": [100, 95, 45],
+    "soDoTam": true,
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên bên hông hộp",
+      "toiDa": 13
+    },
+    "anh": [
+      {
+        "tep": "hop-tim-van-song-1",
+        "ta": "Hộp tim màu hồng đậm mở nắp, nắp vân sóng gác lên thân hộp",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-tim-van-song-2",
+        "ta": "Hộp tim và nắp đặt rời, thấy lòng hộp trơn",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-tim-van-song-3",
+        "ta": "Hộp tim đóng nắp, gân sóng chạy chéo trên mặt",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-hop-tim-van-song",
+      "ta": "Hộp trái tim màu đỏ mận vân sóng, nắp để nghiêng bên thân hộp",
+      "loai": "tac-gia",
+      "mau": "mo"
+    },
+    "hopVoi": {
+      "ai": ["nguoi-yeu", "me", "ban"],
+      "dip": ["valentine", "tet", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Ribbed Heart Gift Box - Striped Pattern",
+      "tacGia": "Mateusz Tokarz",
+      "link": "https://www.printables.com/model/1557855-ribbed-heart-gift-box-striped-pattern",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "the-ten",
+    "ma": "P5-09",
+    "ten": "Thẻ tên",
+    "cauTa": "Thẻ nhựa trắng, tên màu đen nổi trên mặt. Đầu thẻ có sẵn lỗ xỏ dây.",
+    "viSao": "Buộc vào quà hay túi đều được, xong rồi vẫn giữ lại.",
+    "moTa": [
+      "Tên in nổi bằng nhựa màu khác nền, sờ thấy được và không phai như mực trên giấy.",
+      "Buộc vào túi xách, giỏ quà, chậu cây, hoặc đặt trước mỗi chỗ ngồi trong bữa tiệc."
+    ],
+    "seo": {
+      "tieuDe": "Thẻ tên in 3D, chữ nổi, có lỗ xỏ dây",
+      "moTa": "Thẻ tên in 3D màu trắng, chữ nổi màu đen, tối đa 12 ký tự. Buộc vào quà, túi xách hoặc làm thẻ chỗ ngồi trong tiệc. Đặt từ một thẻ."
+    },
+    "luuY": [
+      "Chưa kèm dây buộc",
+      "Kiểu chữ theo hình shop gửi duyệt, không giống hệt ảnh của tác giả",
+      "Giá tính cho một thẻ"
+    ],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 45000,
+    "kichThuocMm": [100, 45, 3],
+    "soDoTam": true,
+    "nhua": "PLA",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên trên thẻ",
+      "toiDa": 12
+    },
+    "anh": [
+      {
+        "tep": "the-qua-khac-ten-1",
+        "ta": "Bốn thẻ quà màu trắng có tên viết màu đen, xếp trên lát gỗ tròn còn vỏ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "the-qua-khac-ten-2",
+        "ta": "Ba thẻ trắng có lời nhắn viết tay, lồng trong khung ảnh nền xám",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-the-ten",
+      "ta": "Bốn thẻ tên trắng chữ đen: Dad, Mom, Mason, Livia",
+      "loai": "tac-gia",
+      "mau": "do"
+    },
+    "hopVoi": {
+      "ai": ["ban", "dong-nghiep", "ba"],
+      "dip": ["tet", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Gift Tag, Ornament",
+      "tacGia": "abela4point5",
+      "link": "https://www.printables.com/model/1946148-gift-tag-ornament",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chan-sach-hoa-hong",
+    "ma": "P5-08",
+    "ten": "Chặn sách hoa hồng",
+    "cauTa": "Một cặp hoa hồng đối nhau giữ hàng sách đứng thẳng, nét hoa viền màu trên thân đen.",
+    "viSao": "Cho người có kệ sách và thích hoa.",
+    "moTa": [
+      "Hai bông hồng quay mặt vào nhau, thanh đế nằm dưới sách nên hàng sách tự giữ chân.",
+      "Tên chạy dọc thanh đế, đủ chỗ cho cả họ tên. Giá trên web là một cặp."
+    ],
+    "seo": {
+      "tieuDe": "Chặn sách hoa hồng có tên, một cặp",
+      "moTa": "Một cặp chặn sách hoa hồng in 3D, tên nằm trên thanh đế, tối đa 17 ký tự. Quà cho cô giáo, cho người có kệ sách và thích hoa."
+    },
+    "luuY": ["Hàng sách dày và nặng thì dán thêm miếng chống trượt dưới đế", "Không kèm sách"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 240000,
+    "kichThuocMm": [150, 110, 90],
+    "soDoTam": true,
+    "nhua": "PLA mờ",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Tên trên thanh đế",
+      "toiDa": 17
+    },
+    "anh": [
+      {
+        "tep": "chan-sach-hoa-hong-1",
+        "ta": "Cặp chặn sách hoa hồng thân đen viền cam đứng đối nhau",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chan-sach-hoa-hong-2",
+        "ta": "Một chiếc chặn sách hoa hồng nằm nghiêng, thấy độ dày của thân",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-chan-sach-hoa-hong",
+      "ta": "Đôi chặn sách hoa hồng nét cam viền đen",
+      "loai": "tac-gia",
+      "mau": "nga"
+    },
+    "hopVoi": {
+      "ai": ["thay-co", "ban", "me"],
+      "dip": ["20-11", "20-10", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Rose Bookends 2 color or single",
+      "tacGia": "Triple G Workshop",
+      "link": "https://www.printables.com/model/448527-rose-bookends-2-color-or-single",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "gia-dien-thoai",
+    "ma": "P5-06",
+    "ten": "Giá điện thoại",
+    "cauTa": "Một dải nhựa gấp khúc, đặt điện thoại lên là xem được. Tên nằm ở mép trước.",
+    "viSao": "Món dễ tặng, ai cũng có điện thoại để đặt lên.",
+    "moTa": [
+      "Không khớp, không ốc, đặt máy lên là đứng. Để dọc hay ngang đều được.",
+      "Tên ở mép trước nên lúc nào cũng nhìn thấy, kể cả khi đang để điện thoại."
+    ],
+    "seo": {
+      "tieuDe": "Giá đỡ điện thoại có tên, để bàn",
+      "moTa": "Giá đỡ điện thoại in 3D một khối, tên ở mép trước, tối đa 11 ký tự. Để dọc hoặc ngang trên bàn làm việc, quà dễ tặng cho đồng nghiệp."
+    },
+    "luuY": ["Điện thoại có ốp dày thì nhắn shop để nới rãnh", "Không để trong xe hơi đóng kín giữa trưa"],
+    "capNhat": "2026-12-30",
+    "trangThai": "nhan-dat",
+    "gia": 90000,
+    "kichThuocMm": [90, 80, 80],
+    "soDoTam": true,
+    "nhua": "PLA mờ",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên ở mép trước",
+      "toiDa": 11
+    },
+    "anh": [
+      {
+        "tep": "gia-dien-thoai-1",
+        "ta": "Giá điện thoại một mảnh màu xám đen trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "gia-dien-thoai-2",
+        "ta": "Giá điện thoại nhìn thẳng, mép trước là chỗ khắc tên",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "gia-dien-thoai-3",
+        "ta": "Giá điện thoại nhìn từ phía sau bên hông",
+        "loai": "tac-gia"
+      }
+    ],
+    "hinh": {
+      "tep": "tach-gia-dien-thoai",
+      "ta": "Giá để điện thoại màu xanh xám",
+      "loai": "tac-gia",
+      "mau": "hong"
+    },
+    "hopVoi": {
+      "ai": ["ba", "dong-nghiep", "ban"],
+      "dip": ["tet", "sinh-nhat"]
+    },
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Minimalist Phone Stand",
+      "tacGia": "Črt",
+      "link": "https://www.printables.com/model/1858775-minimalist-phone-stand",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  }
+]

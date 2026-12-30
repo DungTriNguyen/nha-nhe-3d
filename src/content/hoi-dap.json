@@ -1,0 +1,26 @@
+[
+  {
+    "hoi": "Shop bán những gì?",
+    "dap": "Chỉ bán đồ in 3D có tên người nhận. Shop không bán giấy gói, nơ hay thiệp. Muốn có tên buộc ngoài món quà của bạn thì xem thẻ tên in 3D."
+  },
+  {
+    "hoi": "Tên có dấu tiếng Việt in được không?",
+    "dap": "Được. Bạn gõ đủ dấu. Mỗi món có giới hạn chữ riêng, dài quá thì web báo ngay tại món đó."
+  },
+  {
+    "hoi": "Món nhận được có giống ảnh không?",
+    "dap": "Ảnh trên web đang là bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. Shop gửi hình duyệt có đúng tên và màu của bạn trước khi in, sửa {suaHinhLan} lần không tính thêm tiền."
+  },
+  {
+    "hoi": "Có phải trả tiền ngay trên web không?",
+    "dap": "Không. Web chỉ soạn sẵn lời nhắn. Bạn duyệt hình và chốt giá với shop rồi mới cọc {datCocPhanTram}%."
+  },
+  {
+    "hoi": "Gửi thẳng tới người nhận được không?",
+    "dap": "Được, và không kèm giá. Đơn gửi thẳng thì bạn trả đủ trước, vì shop không thu tiền người nhận. Địa chỉ bạn gửi riêng cho shop trong khung chat, web không hỏi."
+  },
+  {
+    "hoi": "Món gãy hoặc sai tên thì sao?",
+    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì shop làm lại."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "cho-me",
+    "ten": "Cho mẹ",
+    "tieuDe": "Quà in 3D tặng mẹ",
+    "cauTa": "Bình hoa trái tim, cành tulip cắm sẵn vào đó, và một thẻ tên viền hoa.",
+    "moTa": [
+      "Bình và tulip đi thành một cặp: cắm cành tulip vào ống là có chỗ bày ngay. Hôm nào mẹ có hoa tươi thì lồng thêm ống nghiệm vào bình.",
+      "Bạn gọi mẹ là gì ở nhà thì gõ đúng như vậy: Mẹ, Má, U, Bầm. Mỗi món có thể ghi một chữ khác nhau."
+    ],
+    "seo": {
+      "tieuDe": "Quà tặng mẹ in 3D, có tên mẹ trên từng món",
+      "moTa": "Quà tặng mẹ in 3D: bình hoa trái tim, cành tulip không tàn và thẻ tên viền hoa, món nào cũng ghi tên mẹ. Gõ tên, chọn món rồi nhắn shop."
+    },
+    "tenMau": "Mẹ",
+    "mon": ["binh-hoa-trai-tim", "hoa-tulip", "the-ten-vien-hoa"],
+    "mau": "hong",
+    "dip": ["20-10"],
+    "capNhat": "2026-12-30",
+    "demo": true
+  },
+  {
+    "slug": "cho-nguoi-yeu",
+    "ten": "Cho người yêu",
+    "tieuDe": "Quà in 3D tặng người yêu",
+    "cauTa": "Hộp tim hoa hồng cất được nhẫn, một cành tulip và móc khóa mang tên.",
+    "moTa": [
+      "Nắp hộp tim ghi được biệt danh, hoặc ngày hai bạn quen nhau. Bên trong để nhẫn, bông tai hay một mẩu giấy viết tay.",
+      "Móc khóa là món mang theo mỗi ngày. Đặt hai chiếc, mỗi người một tên thì nhắn shop thêm một dòng."
+    ],
+    "seo": {
+      "tieuDe": "Quà tặng người yêu in 3D, ghi tên riêng",
+      "moTa": "Quà tặng người yêu in 3D: hộp trái tim hoa hồng, cành tulip và móc khóa tên. Ghi biệt danh hoặc ngày kỷ niệm lên từng món rồi nhắn shop."
+    },
+    "tenMau": "Em",
+    "mon": ["hop-tim-hoa-hong", "hoa-tulip", "moc-khoa-ten"],
+    "mau": "mo",
+    "dip": ["20-10"],
+    "capNhat": "2026-12-30",
+    "demo": true
+  },
+  {
+    "slug": "cho-thay-co",
+    "ten": "Cho thầy cô",
+    "tieuDe": "Quà in 3D tặng thầy cô",
+    "cauTa": "Ống bút, cặp chặn sách hoa hồng và đánh dấu sách, đều dùng được ở bàn làm việc.",
+    "moTa": [
+      "Ba món này nằm trên bàn, trên kệ và trong sách, không cần đoán sở thích. Cả lớp góp chung thì chọn đủ bộ, tặng riêng thì một món là vừa.",
+      "Nhớ hỏi kỹ cách viết tên có dấu trước khi đặt. Tên trên chặn sách dài được tới 17 ký tự, đủ cho cả họ tên."
+    ],
+    "seo": {
+      "tieuDe": "Quà tặng thầy cô in 3D, ghi tên thầy cô",
+      "moTa": "Quà tặng thầy cô in 3D: ống bút tổ ong, cặp chặn sách hoa hồng, đánh dấu sách mèo. Tên thầy cô nằm trên từng món, đặt lẻ hoặc cả bộ."
+    },
+    "tenMau": "Cô Hạnh",
+    "mon": ["ong-but-to-ong", "chan-sach-hoa-hong", "danh-dau-sach-meo"],
+    "mau": "troi",
+    "dip": ["20-10"],
+    "capNhat": "2026-12-30",
+    "demo": true
+  },
+  {
+    "slug": "cho-dong-nghiep",
+    "ten": "Cho đồng nghiệp",
+    "tieuDe": "Quà in 3D tặng đồng nghiệp",
+    "cauTa": "Chậu cây tự tưới, giá điện thoại và móc khóa, gọn trong một góc bàn.",
+    "moTa": [
+      "Chia tay, sinh nhật hay lên chức đều tặng được. Không cần đoán cỡ áo hay mùi nước hoa.",
+      "Tặng cả nhóm thì mỗi người một chiếc cùng kiểu, khác tên. Từ mười món bạn nhắn shop danh sách, shop báo giá và ngày giao."
+    ],
+    "seo": {
+      "tieuDe": "Quà tặng đồng nghiệp in 3D, mỗi người một tên",
+      "moTa": "Quà tặng đồng nghiệp in 3D: chậu cây tự tưới, giá điện thoại, móc khóa tên. Hợp sinh nhật, chia tay, lên chức. Mỗi món ghi một tên riêng."
+    },
+    "tenMau": "Chị Hà",
+    "mon": ["chau-cay-tu-tuoi", "gia-dien-thoai", "moc-khoa-ten"],
+    "mau": "ma",
+    "dip": ["20-10"],
+    "capNhat": "2026-12-30",
+    "demo": true
+  }
+]

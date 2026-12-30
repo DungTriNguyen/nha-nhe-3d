@@ -1,0 +1,53 @@
+# gift-3d
+
+Web bán quà in 3D có tên người nhận. Khách gõ tên, hoa văn cả trang in tên đó, rồi chọn món, sửa chữ trên từng món và nhắn tin cho shop để chốt. Không giỏ hàng, không thanh toán.
+
+**Trạng thái:** bản chạy thử. Có trang chủ, 12 trang món, bốn bộ quà theo người nhận, trang 20/10, trang xem lại phần quà, nguồn mẫu; tiếng Việt và tiếng Anh; giao diện sáng và tối. Món, giá, số đo còn là số tạm nên mọi trang đang chặn Google.
+
+**Techstack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, chạy trên Cloudflare Workers qua OpenNext.
+
+## Chạy trên máy
+
+Cần Node.js 22 trở lên.
+
+```bash
+npm install
+cp .env.example .env
+npm run dev          # http://localhost:3000
+```
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Mở web để sửa, sửa là thấy ngay |
+| `npm run preview` | Build rồi chạy trên trình giả lập Cloudflare, http://localhost:8787 |
+| `npm run typecheck`, `npm run lint`, `npm test` | Kiểm kiểu, quy tắc code, luật và dữ liệu |
+| `npm run kiem-seo` | Đi hết các trang của bản preview đang chạy, kiểm luật SEO |
+| `npm run e2e` | Kiểm bằng trình duyệt ở sáu cỡ màn hình, kiểm tiếp cận |
+| `npm run anh` | Thu nhỏ ảnh trong `assets-src/`, tạo ảnh chia sẻ |
+| `npm run hoa-van` | Vẽ sẵn hoa văn cho các tên mặc định, chạy lại khi đổi phông hay đổi tên mẫu |
+
+## Biến lúc build
+
+| Biến | Lúc xem thử | Khi mở web thật |
+|---|---|---|
+| `SITE_URL` | địa chỉ `workers.dev` của Worker | `https://` cộng tên miền thật |
+| `DEPLOY_ENV` | `preview`, chặn Google | `production` |
+
+Trên Cloudflare đặt ở **Settings → Build → Build variables and secrets**. Hai biến ghi cứng vào trang lúc build, đổi xong phải build lại.
+
+## Sửa dữ liệu
+
+Chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sai thì build dừng và báo đúng chỗ. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
+
+| Tệp | Có gì |
+|---|---|
+| `mon.json` | Món in 3D: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `hopVoi`: hợp với ai, dịp nào. Thứ tự trong tệp là thứ tự trên trang chủ |
+| `bo.json` | Bộ quà theo người nhận: tên mẫu, các món trong bộ, màu ô |
+| `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt. Đủ ba bộ quà mới hiện |
+| `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình |
+
+Món thật thì đổi `demo` thành `false` và thay ảnh tác giả bằng ảnh món shop in. Bộ quà chỉ lên Google khi mọi món bên trong đều là món thật.
+
+Link Zalo, Messenger, Instagram, Telegram ghi ở `src/shared/config/lien-he.ts`. Câu chữ ở `chu-giao-dien.ts` và `chu-trang.ts` cùng thư mục.
+
+Vì sao làm như vậy: `docs/adr/`. Quy tắc khi sửa: `AGENTS.md`. Nhận diện: `brand/README.md`.

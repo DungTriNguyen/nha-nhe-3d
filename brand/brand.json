@@ -1,0 +1,217 @@
+{
+  "id": "nhan-nhe",
+  "status": "active",
+  "name": "Nhận Nhé",
+  "tagline": "Quà có tên người nhận",
+  "positioning": "Quà in 3D có tên người nhận",
+  "meaning": "“Mẹ nhận nhé!” là câu người ta nói lúc trao quà. Các dấu là ruy băng: dấu mũ là hai đuôi nơ, dấu nặng là nút thắt. Viết không dấu, nhannhe còn đọc được thành “nhắn nhé”.",
+  "symbol": "Chiếc nơ hai đuôi, chỉ là dấu hiệu nhận diện. Shop bán đồ in 3D, không bán giấy gói, nơ hay thiệp.",
+  "colors": [
+    {
+      "name": "Lá đậm",
+      "use": "Đầu trang, chân trang",
+      "hex": "#114b3a",
+      "text": "#fbf1df"
+    },
+    {
+      "name": "Kem giấy",
+      "use": "Chữ trên nền đậm",
+      "hex": "#fbf1df",
+      "text": "#0f3d30"
+    },
+    {
+      "name": "Đỏ nơ",
+      "use": "Nơ, nút chính",
+      "hex": "#c8202a",
+      "text": "#ffffff"
+    },
+    {
+      "name": "Hồng phấn",
+      "use": "Màu phụ",
+      "hex": "#f6c9d3",
+      "text": "#4d0d14"
+    },
+    {
+      "name": "Vàng mơ",
+      "use": "Nền đầu trang, chân trang",
+      "hex": "#f6cb52",
+      "text": "#4a1410"
+    }
+  ],
+  "defaultTheme": "mo",
+  "themes": {
+    "mo": {
+      "label": "Vàng mơ",
+      "scheme": "light",
+      "tokens": {
+        "nen": "#fffaf0",
+        "o": "#fbf0d6",
+        "chu": "#4a1410",
+        "phu": "#7c5140",
+        "ke": "#eee0c0",
+        "ke-dam": "#94733f",
+        "nhan": "#b3161f",
+        "tren-nhan": "#ffffff",
+        "diem": "#b3161f",
+        "hop": "#fffdf7",
+        "vien-focus": "#4a1410",
+        "man": "rgba(60, 24, 6, 0.6)"
+      },
+      "dai": "#f6cb52"
+    },
+    "la": {
+      "label": "Lá",
+      "scheme": "light",
+      "tokens": {
+        "nen": "#f3f6ea",
+        "o": "#e4ecd6",
+        "chu": "#0f3d30",
+        "phu": "#4f6d5f",
+        "ke": "#d5dfc8",
+        "ke-dam": "#6b8776",
+        "nhan": "#c8202a",
+        "diem": "#c8202a",
+        "hop": "#fbfcf6",
+        "vien-focus": "#0f3d30",
+        "man": "rgba(6, 34, 26, 0.62)"
+      }
+    },
+    "toi": {
+      "label": "Tối",
+      "scheme": "dark",
+      "tokens": {
+        "nen": "#241a12",
+        "o": "#33261a",
+        "chu": "#fbeed6",
+        "phu": "#cfb99a",
+        "ke": "#463729",
+        "ke-dam": "#9a8263",
+        "nhan": "#f6cb52",
+        "tren-nhan": "#3a1a0c",
+        "diem": "#f6cb52",
+        "hop": "#33261a",
+        "vien-focus": "#f6cb52",
+        "man": "rgba(14, 9, 5, 0.7)"
+      }
+    }
+  },
+  "fonts": {
+    "display": {
+      "family": "Sansita Swashed",
+      "weight": 800,
+      "file": [
+        "sansitaswashed.woff2"
+      ]
+    },
+    "body": {
+      "family": "Livvic",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "file": [
+        "livvic-bold.woff2",
+        "livvic-medium.woff2",
+        "livvic-regular.woff2",
+        "livvic-semibold.woff2"
+      ]
+    },
+    "license": "SIL Open Font License 1.1"
+  },
+  "logo": {
+    "main": {
+      "minWidthPx": 160,
+      "minWidthMm": 42,
+      "file": "logo/svg/logo-nhan-nhe-<nen>.svg"
+    },
+    "small": {
+      "minWidthPx": 84,
+      "minWidthMm": 22,
+      "file": "logo/svg/logo-nhan-nhe-ban-nho-<nen>.svg"
+    },
+    "stacked": {
+      "minWidthPx": 60,
+      "minWidthMm": 16,
+      "file": "logo/svg/logo-nhan-nhe-hai-dong-<nen>.svg"
+    }
+  },
+  "logoBackgrounds": {
+    "nen-toi": {
+      "text": "#fbf1df",
+      "accent": "#ee4a4f",
+      "sample": "#114b3a"
+    },
+    "nen-sang": {
+      "text": "#114b3a",
+      "accent": "#c8202a",
+      "sample": "#fbf1df"
+    },
+    "nen-vang": {
+      "text": "#4a1410",
+      "accent": "#c8202a",
+      "sample": "#f6cb52"
+    }
+  },
+  "voice": {
+    "rules": [
+      "Như người nhà dặn nhau.",
+      "Nhắc tên người nhận trước, nhắc món sau.",
+      "Vui nhẹ thì được, không nũng nịu."
+    ],
+    "examples": {
+      "Đầu trang": "Quà in 3D có tên người nhận",
+      "Tả món": "Gõ tên một người, chọn món, shop in tên đó lên từng món.",
+      "Dặn khách": "Tên in ra là không sửa được, nên phải đúng dấu, đúng cách gọi ở nhà.",
+      "Nút bấm": "Nhắn shop cả phần quà"
+    },
+    "avoid": [
+      "món quà ý nghĩa",
+      "trao gửi yêu thương",
+      "quà độc lạ"
+    ]
+  },
+  "photography": "Chụp món in thật dưới ánh sáng ban ngày, nền sáng, nhìn rõ tên trên món. Chụp thêm một ảnh cận chữ và một ảnh đang dùng trong nhà.",
+  "papers": {
+    "note": "Nền in tên người nhận, dùng sau ô món và các dải màu. Là hình nền của web, không phải giấy gói để bán.",
+    "pattern": "Tên người nhận xen chiếc nơ, hàng dưới lệch nửa nhịp. Mực là 82% màu nền pha 18% màu mực.",
+    "colors": {
+      "hong": {
+        "nen": "#f6c9d3",
+        "muc": "#c8202a",
+        "chu": "#4a1410"
+      },
+      "mo": {
+        "nen": "#f6cb52",
+        "muc": "#b3161f",
+        "chu": "#4a1410"
+      },
+      "ma": {
+        "nen": "#cddf9d",
+        "muc": "#17543f",
+        "chu": "#123c2f"
+      },
+      "troi": {
+        "nen": "#b5d5ec",
+        "muc": "#1d4f91",
+        "chu": "#132f55"
+      },
+      "do": {
+        "nen": "#c8202a",
+        "muc": "#ffd9cf",
+        "chu": "#ffffff"
+      },
+      "la": {
+        "nen": "#1f6a51",
+        "muc": "#cbe8b4",
+        "chu": "#ffffff"
+      },
+      "nga": {
+        "nen": "#f7ebd2",
+        "muc": "#c8202a",
+        "chu": "#4a1410"
+      }
+    }
+  }
+}
