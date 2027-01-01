@@ -8,6 +8,7 @@ import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NenMon } from "@/shared/ui/o-mon";
 import type { MonHien } from "./bo-mon";
+import { goiQua } from "./goi-qua";
 import { useTenHien } from "./hoa-van";
 import { useQua } from "./kho";
 
@@ -23,13 +24,16 @@ export function LuoiMon({ chi }: { chi?: string[] }) {
   const [bao, datBao] = useState("");
   const hien = chi ? chi.flatMap((s) => ds.find((m) => m.slug === s) ?? []) : ds;
 
-  const bam = (m: MonHien, co: boolean) => {
+  const bam = (m: MonHien, co: boolean, nut: Element) => {
     if (co) {
       doi(boMon(qua, m.slug));
       return datBao(t.daBo(m.ten));
     }
     const moi = themMon(qua, [m.slug], ds);
-    if (!moi.thua.length) doi(moi.qua);
+    if (!moi.thua.length) {
+      doi(moi.qua);
+      goiQua([m], nut);
+    }
     datBao(moi.thua.length ? t.duMon(MON_TOI_DA) : t.daThem(m.ten));
   };
 
@@ -65,7 +69,7 @@ export function LuoiMon({ chi }: { chi?: string[] }) {
                 className="nut-chon"
                 aria-pressed={Boolean(chon)}
                 aria-label={t.them(m.ten)}
-                onClick={() => bam(m, Boolean(chon))}
+                onClick={(e) => bam(m, Boolean(chon), e.currentTarget)}
               >
                 <BieuTuong ten={chon ? "check" : "plus"} className="size-5" />
               </button>

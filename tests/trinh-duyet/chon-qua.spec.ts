@@ -115,6 +115,40 @@ test("nhắn riêng món đang xem, không kèm món đã chọn trước đó",
   expect(tin).not.toContain("P5-09");
 });
 
+test("chọn món thì hộp quà hiện tên người nhận, không chắn nút, rồi tự tan", async ({ page }) => {
+  await mo(page);
+  await oTen(page).fill("Dì Sáu");
+  // Món bay bằng chính ảnh đang hiện, nên đợi ảnh của ô đó tải xong như khách đang nhìn thấy.
+  const anh = page
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("button", { name: "Chọn thẻ tên", exact: true }) })
+    .locator("img");
+  await anh.scrollIntoViewIfNeeded();
+  await expect.poll(() => anh.evaluate((a: HTMLImageElement) => a.complete && a.naturalWidth > 0)).toBe(true);
+  await chon(page, "Chọn thẻ tên");
+  const goi = page.locator(".goi");
+  await expect(goi.locator("b")).toHaveText("Dì Sáu");
+  await expect(goi.locator(".goi-mon")).toHaveCount(1);
+  await xemLai(page);
+  await expect(bang(page).getByText(/không kèm hộp hay nơ/)).toBeVisible();
+  await expect(goi).toHaveCount(0);
+});
+
+test("chọn cả bộ thì ba món cùng vào hộp rồi bảng xem lại mới mở", async ({ page }) => {
+  await mo(page, "/qua/cho-me");
+  await chon(page, "Chọn cả 3 món");
+  await expect(page.locator(".goi .goi-mon")).toHaveCount(3);
+  await expect(bang(page)).toBeVisible();
+});
+
+test("máy giảm chuyển động thì không có hộp quà, bảng mở ngay", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mo(page, "/qua/cho-me");
+  await chon(page, "Chọn cả 3 món");
+  await expect(bang(page)).toBeVisible({ timeout: 800 });
+  await expect(page.locator(".goi")).toHaveCount(0);
+});
+
 test("đổi giao diện tối và đổi ngôn ngữ, tải lại vẫn giữ", async ({ page }) => {
   await mo(page, "/qua/cho-me");
   await page.locator("footer").getByRole("button", { name: "Giao diện tối" }).click();
