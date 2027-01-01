@@ -52,6 +52,7 @@ describe("bản tiếng Anh đang dùng", () => {
       bo: await k.dsBo(),
       dip: await k.dsDip(),
       hoi: await k.hoiDap(),
+      chinhSach: await Promise.all(DS_TRANG.filter((t) => t !== "nguon-mau").map((t) => k.chinhSach(t))),
     };
     expect(cacChu(nd, /\.(tenMau$|tacGia|thietKe)/).filter(([, x]) => VIET.test(x))).toEqual([]);
   });

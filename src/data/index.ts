@@ -1,5 +1,16 @@
 import { z } from "zod";
-import { dienSo, dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "@/domain/dieu-khoan";
+import {
+  chinhSachSchema,
+  conThieuTruocKhiMo,
+  dienSo,
+  dieuKhoanSchema,
+  hoiDapSchema,
+  nguoiBanSchema,
+  type ChinhSach,
+  type DieuKhoan,
+  type HoiDap,
+  type NguoiBan,
+} from "@/domain/dieu-khoan";
 import { xetMon } from "@/domain/chon-qua";
 import {
   boSchema,
@@ -16,11 +27,14 @@ import { dipKyToi, xepDip } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import bangAnh from "@/content/anh.json";
 import bo from "@/content/bo.json";
+import chinhSach from "@/content/chinh-sach.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
 import dip from "@/content/dip.json";
 import hoiDap from "@/content/hoi-dap.json";
 import mon from "@/content/mon.json";
+import nguoiBan from "@/content/nguoi-ban.json";
 import boEn from "@/content/en/bo.json";
+import chinhSachEn from "@/content/en/chinh-sach.json";
 import dipEn from "@/content/en/dip.json";
 import hoiDapEn from "@/content/en/hoi-dap.json";
 import monEn from "@/content/en/mon.json";
@@ -41,9 +55,15 @@ export interface Kho {
   dip(slug: string): Promise<DipDayDu | null>;
   hoiDap(): Promise<HoiDap[]>;
   dieuKhoan(): Promise<DieuKhoan>;
+  /** slug là địa chỉ trang, ví dụ chinh-sach/giao-hang. Các con số đã điền sẵn. */
+  chinhSach(slug: string): Promise<ChinhSach>;
+  nguoiBan(): Promise<NguoiBan>;
 }
 
-export type DuLieuTho = Record<"mon" | "bo" | "dip" | "anh" | "hoiDap" | "dieuKhoan", unknown>;
+export type DuLieuTho = Record<
+  "mon" | "bo" | "dip" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "nguoiBan",
+  unknown
+>;
 
 /** Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. */
 export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
@@ -56,6 +76,16 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     .array(hoiDapSchema)
     .parse(tho.hoiDap)
     .map((x) => ({ ...x, dap: dienSo(x.dap, khoan, nn) }));
+  const dsChinhSach = z
+    .array(chinhSachSchema)
+    .parse(tho.chinhSach)
+    .map((c) => ({
+      ...c,
+      muc: c.muc.map((m) => ({ ...m, y: m.y.map((y) => ({ ...y, chu: dienSo(y.chu, khoan, nn) })) })),
+    }));
+  const nhaBan = nguoiBanSchema.parse(tho.nguoiBan);
+  const thieu = khoan.demo ? [] : conThieuTruocKhiMo(dsChinhSach, nhaBan);
+  if (thieu.length) throw new Error(`Chưa bỏ demo ở dieu-khoan.json được: ${thieu.join("; ")}`);
 
   const coSeo = [...dsMon, ...dsBo, ...dsDip];
   for (const [ten, ds] of [
@@ -106,10 +136,16 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     dip: async (slug) => dipDayDu.find((d) => d.slug === slug) ?? null,
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
+    chinhSach: async (slug) => {
+      const c = dsChinhSach.find((x) => x.slug === slug);
+      if (!c) throw new Error(`Không có trang ${slug} trong chinh-sach.json`);
+      return c;
+    },
+    nguoiBan: async () => nhaBan,
   };
 }
 
-const thoVi = { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan };
+const thoVi = { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, nguoiBan };
 
 /** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
 const doc: Record<NgonNgu, () => DuLieuTho> = {
@@ -120,6 +156,7 @@ const doc: Record<NgonNgu, () => DuLieuTho> = {
     bo: ghepBanDich("bộ quà", bo, boEn, "slug"),
     dip: ghepBanDich("dịp", dip, dipEn, "slug"),
     hoiDap: ghepBanDich("hỏi đáp", hoiDap, hoiDapEn, "hoi"),
+    chinhSach: ghepBanDich("chính sách", chinhSach, chinhSachEn, "slug"),
   }),
 };
 const daTao: Partial<Record<NgonNgu, Kho>> = {};

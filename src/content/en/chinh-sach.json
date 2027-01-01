@@ -1,0 +1,276 @@
+{
+  "chinh-sach/giao-hang": {
+    "tieuDe": "Delivery and payment",
+    "moDau": "From approving the image to the gift arriving: when you pay and how long delivery takes.",
+    "muc": [
+      {
+        "de": "Price and delivery fee",
+        "y": [
+          {
+            "chu": "Prices on this site are per item and do not include delivery."
+          },
+          {
+            "chu": "We tell you the delivery fee in the chat before you pay a deposit."
+          },
+          {
+            "chu": "You pay exactly what the carrier charges, with nothing added."
+          },
+          {
+            "chu": "Item prices are final, with no tax added on top."
+          }
+        ]
+      },
+      {
+        "de": "Payment",
+        "y": [
+          {
+            "chu": "This site does not take payments. You pay only after approving the image and the price with us."
+          },
+          {
+            "chu": "A {datCocPhanTram}% deposit starts the printing."
+          },
+          {
+            "chu": "For gifts sent straight to the recipient you pay in full first. We never collect money from them."
+          },
+          {
+            "chu": "Pay the deposit by bank transfer. Pay the rest by transfer before we ship, or in cash on delivery."
+          }
+        ]
+      },
+      {
+        "de": "Where and how long",
+        "y": [
+          {
+            "chu": "We deliver anywhere in Vietnam."
+          },
+          {
+            "chu": "After printing, delivery takes about {giaoHangNgay}. It can take longer around holidays."
+          },
+          {
+            "chu": "We give you a shipping date when you approve the image, then the carrier and tracking code when it ships."
+          },
+          {
+            "chu": "Tell us early if you need it by a date. If we cannot make it, we say so before taking a deposit."
+          }
+        ]
+      },
+      {
+        "de": "Straight to the recipient",
+        "y": [
+          {
+            "chu": "Nothing in the parcel shows the price."
+          },
+          {
+            "chu": "The courier may call the recipient first, so we cannot promise a complete surprise."
+          },
+          {
+            "chu": "Send the recipient's address and phone number to us in the chat. This site does not ask for them."
+          }
+        ]
+      },
+      {
+        "de": "On delivery",
+        "y": [
+          {
+            "chu": "You may open the parcel and check the items before paying the rest."
+          },
+          {
+            "chu": "If delivery fails because of a wrong address or an unanswered call, we message you. You pay for the second delivery."
+          },
+          {
+            "chu": "If the parcel is lost, we print it again or refund you without waiting for the carrier."
+          }
+        ]
+      }
+    ]
+  },
+  "chinh-sach/doi-tra": {
+    "tieuDe": "Returns and refunds",
+    "moDau": "Every item carries a name, so we cannot resell it. But when the mistake is ours, we fix it.",
+    "muc": [
+      {
+        "de": "When we make it again",
+        "y": [
+          {
+            "chu": "The name, accents, item or colour differ from the image you approved."
+          },
+          {
+            "chu": "Something arrives broken, cracked or missing."
+          },
+          {
+            "chu": "If you cannot wait for a new one, we refund that item."
+          }
+        ]
+      },
+      {
+        "de": "How to report it",
+        "y": [
+          {
+            "chu": "Message us within {baoLoiNgay} days of delivery with photos of the item and the parcel."
+          },
+          {
+            "chu": "Include the reference code from your order message so we can find the order."
+          },
+          {
+            "chu": "If it is our mistake or shipping damage, we pay all shipping. You usually do not need to send the item back."
+          }
+        ]
+      },
+      {
+        "de": "What we cannot change",
+        "y": [
+          {
+            "chu": "You change your mind about an item that matches the approved image. Please check the name and accents first. {suaHinhLan} rounds of changes are free."
+          },
+          {
+            "chu": "Visible print layers, or a slight colour difference from your screen. All 3D prints have these."
+          },
+          {
+            "chu": "Damage from flames, a hot car or a fall after delivery."
+          }
+        ]
+      },
+      {
+        "de": "Cancelling",
+        "y": [
+          {
+            "chu": "Cancel before printing starts and you get the full deposit back."
+          },
+          {
+            "chu": "Once printing has started, the deposit is not refunded."
+          },
+          {
+            "chu": "If we cannot complete an order we accepted, we refund everything you paid."
+          }
+        ]
+      },
+      {
+        "de": "Refunds",
+        "y": [
+          {
+            "chu": "We send a bank transfer within {hoanTienNgay} days of agreeing on the refund."
+          },
+          {
+            "chu": "Nothing here reduces your rights under Vietnam's Law on Protection of Consumer Rights."
+          }
+        ]
+      }
+    ]
+  },
+  "chinh-sach/du-lieu-khach": {
+    "tieuDe": "Your data",
+    "moDau": "This site has no accounts and does not ask for phone numbers or addresses. This page lists what stays on your device and what reaches us.",
+    "muc": [
+      {
+        "de": "Kept on your device",
+        "y": [
+          {
+            "chu": "The recipient's name, chosen items, the text on them, the date you need and whether to ship straight to the recipient. Your browser remembers them so you can pick up where you left off."
+          },
+          {
+            "chu": "Light or dark theme."
+          },
+          {
+            "chu": "To delete them, clear this site's data in your browser settings."
+          }
+        ]
+      },
+      {
+        "de": "What the server receives",
+        "y": [
+          {
+            "chu": "As with any website, the server receives your IP address, browser type and the page you open. The site runs on Cloudflare, which processes this."
+          },
+          {
+            "chu": "The link to your gift list contains the recipient's name, the items and their text. Anyone with the link can see them, and the server receives them when the link is opened."
+          },
+          {
+            "chu": "The date you need and the direct shipping choice are not in the link."
+          },
+          {
+            "chu": "This site has no advertising or tracking tools."
+          }
+        ]
+      },
+      {
+        "de": "What we receive in the chat",
+        "y": [
+          {
+            "chu": "Your order message, and the name, phone number and delivery address you send in the chat."
+          },
+          {
+            "chu": "We use them only to approve the image, print, deliver and fix problems."
+          },
+          {
+            "chu": "If the gift goes to someone else, please ask them before sharing their address and phone number."
+          },
+          {
+            "chu": "We do not post photos showing the recipient's name without asking you."
+          }
+        ]
+      },
+      {
+        "de": "Who can see it",
+        "y": [
+          {
+            "chu": "The people at the shop working on your order."
+          },
+          {
+            "chu": "The carrier gets the name, phone number and address for delivery."
+          },
+          {
+            "chu": "The chat app you use keeps messages under its own policy."
+          },
+          {
+            "chu": "We do not sell this information or let anyone use it for advertising."
+          }
+        ]
+      },
+      {
+        "de": "How long we keep it",
+        "y": [
+          {
+            "chu": "Addresses and phone numbers are deleted after delivery, once the {baoLoiNgay} day reporting period ends."
+          },
+          {
+            "chu": "Invoices and accounts are kept as long as tax and accounting law requires."
+          }
+        ]
+      },
+      {
+        "de": "Your rights",
+        "y": [
+          {
+            "chu": "You can ask what we hold, have it corrected or deleted, or ask us to stop using it. So can the recipient of the gift."
+          },
+          {
+            "chu": "Message us through a channel on the Contact page. We reply within {phanHoiNgay} working days."
+          }
+        ]
+      }
+    ]
+  },
+  "lien-he": {
+    "tieuDe": "Contact and seller",
+    "moDau": "Message us on the app you already use. Seller details and how we handle complaints are below.",
+    "muc": [
+      {
+        "de": "If something is wrong",
+        "y": [
+          {
+            "chu": "Message us with your reference code, and photos if you have them."
+          },
+          {
+            "chu": "We confirm we got it within {phanHoiNgay} working days."
+          },
+          {
+            "chu": "We offer a solution within {giaiQuyetNgay} working days after that."
+          },
+          {
+            "chu": "If we cannot agree, you can turn to a consumer protection agency or association, mediation, arbitration or the courts."
+          }
+        ]
+      }
+    ]
+  }
+}
