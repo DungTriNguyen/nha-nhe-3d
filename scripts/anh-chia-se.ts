@@ -33,13 +33,14 @@ async function main() {
   const [mon, bo, dip, bang, brand, hoaVan] = await Promise.all([
     doc<Mon[]>("src/content/mon.json"),
     doc<{ slug: string; mon: string[]; mau: string; tenMau: string; dip: string[] }[]>("src/content/bo.json"),
-    doc<{ slug: string }[]>("src/content/dip.json"),
+    doc<{ slug: string; boDau?: string }[]>("src/content/dip.json"),
     doc<Bang>("src/content/anh.json"),
     doc<Brand>("brand/brand.json"),
     doc<HoaVan>("src/content/hoa-van.json"),
   ]);
   const tim = (slug: string) => mon.find((m) => m.slug === slug)!;
-  const boDau = (dipSlug: string) => bo.find((b) => b.dip.includes(dipSlug))!;
+  const boDau = (d: { slug: string; boDau?: string }) =>
+    bo.find((b) => (d.boDau ? b.slug === d.boDau : b.dip.includes(d.slug)))!;
   const viec: Viec[] = [
     {
       ten: "trang-chu",
@@ -50,7 +51,7 @@ async function main() {
     ...mon.map((m) => ({ ten: `mon-${m.slug}`, mau: m.hinh?.mau ?? "mo", hoaVan: "Mẹ", mon: [m] })),
     ...bo.map((b) => ({ ten: `qua-${b.slug}`, mau: b.mau, hoaVan: b.tenMau, mon: b.mon.slice(0, 3).map(tim) })),
     ...dip.map((d) => {
-      const b = boDau(d.slug);
+      const b = boDau(d);
       return { ten: `dip-${d.slug}`, mau: b.mau, hoaVan: b.tenMau, mon: b.mon.slice(0, 3).map(tim) };
     }),
   ];

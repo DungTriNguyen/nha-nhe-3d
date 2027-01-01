@@ -23,6 +23,8 @@ describe("trang nào được lên Google", () => {
     expect(trangChungLenGoogle([that, mau], { demo: false })).toBe(true);
   });
   it("dữ liệu tạm hiện tại chưa trang nào được lên", async () => {
-    expect((await getKho("vi").dsMon()).some(monLenGoogle)).toBe(false);
+    const k = getKho("vi");
+    expect((await k.dsMon()).some(monLenGoogle)).toBe(false);
+    for (const d of await k.dsDip()) expect([d.slug, dipLenGoogle(d.slug, d.bo)]).toEqual([d.slug, false]);
   });
 });
