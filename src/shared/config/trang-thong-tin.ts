@@ -5,6 +5,33 @@ import type { NgonNgu } from "@/domain/ngon-ngu";
  * Sửa nội dung trang nào thì sửa capNhat của trang đó, vì sitemap báo ngày này cho Google.
  */
 export const trangThongTin = {
+  "so-luong": {
+    ten: "Đặt số lượng",
+    seo: {
+      tieuDe: "Quà tặng doanh nghiệp in 3D, mỗi bộ một tên",
+      moTa: "Đặt quà in 3D số lượng cho công ty, lớp học, cả nhóm. Dán danh sách tên, web đếm số bộ và chỉ ra tên dài quá, từ mười bộ shop báo giá riêng.",
+    },
+    anhChiaSe: "qua-cho-dong-nghiep",
+    capNhat: "2027-01-02",
+  },
+  "cach-dat": {
+    ten: "Cách đặt",
+    seo: {
+      tieuDe: "Cách đặt quà in 3D có tên người nhận",
+      moTa: "Năm bước đặt bộ quà in 3D: gõ tên, nhắn shop, duyệt hình, cọc, nhận quà. Kèm lời nhắn mẫu và nên nhắn shop trước bao nhiêu ngày.",
+    },
+    anhChiaSe: "trang-chu",
+    capNhat: "2027-01-02",
+  },
+  "hoi-dap": {
+    ten: "Hỏi đáp",
+    seo: {
+      tieuDe: "Hỏi đáp về quà in 3D có tên",
+      moTa: "Tên có dấu in được không, món có giống ảnh không, trả tiền lúc nào, phí giao ra sao, gửi thẳng người nhận được không, món gãy thì sao.",
+    },
+    anhChiaSe: "trang-chu",
+    capNhat: "2027-01-02",
+  },
   "chinh-sach/giao-hang": {
     ten: "Giao hàng và thanh toán",
     seo: {
@@ -30,7 +57,7 @@ export const trangThongTin = {
       moTa: "Thứ gì nằm trên máy bạn, thứ gì shop nhận qua tin nhắn, ai xem được, giữ bao lâu và cách nhờ shop sửa hoặc xóa.",
     },
     anhChiaSe: "trang-chu",
-    capNhat: "2027-01-01",
+    capNhat: "2027-01-02",
   },
   "lien-he": {
     ten: "Liên hệ và người bán",
@@ -55,6 +82,27 @@ export const trangThongTin = {
 type ChuTrangTin = Record<keyof typeof trangThongTin, { ten: string; seo: { tieuDe: string; moTa: string } }>;
 
 const tiengAnh: ChuTrangTin = {
+  "so-luong": {
+    ten: "Bulk orders",
+    seo: {
+      tieuDe: "3D printed corporate gifts, a name on each",
+      moTa: "3D printed gift sets for a company, class or team. Paste the list of names, see which ones are too long, and get a separate price from ten sets.",
+    },
+  },
+  "cach-dat": {
+    ten: "How to order",
+    seo: {
+      tieuDe: "How to order 3D printed name gifts",
+      moTa: "Five steps: type a name, message us, approve the image, pay a deposit, get the gift. With a sample message and how many days ahead to write.",
+    },
+  },
+  "hoi-dap": {
+    ten: "FAQ",
+    seo: {
+      tieuDe: "Questions about 3D printed name gifts",
+      moTa: "Can you print accents, will it look like the photos, when do I pay, how much is delivery, can it go straight to the recipient, what if it breaks.",
+    },
+  },
   "chinh-sach/giao-hang": {
     ten: "Delivery and payment",
     seo: {
@@ -99,3 +147,5 @@ export const chuTrangTin = (trang: TrangThongTin, nn: NgonNgu): ChuTrangTin[Tran
   nn === "en" ? tiengAnh[trang] : trangThongTin[trang];
 
 export const DS_TRANG = Object.keys(trangThongTin) as TrangThongTin[];
+
+export const laTrang = (x: string): x is TrangThongTin => x in trangThongTin;

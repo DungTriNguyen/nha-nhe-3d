@@ -1,26 +1,101 @@
 [
   {
+    "nhom": "mon",
     "hoi": "Shop bán những gì?",
-    "dap": "Chỉ bán đồ in 3D có tên người nhận, theo bộ ba món cho từng người: mẹ, người yêu, thầy cô, đồng nghiệp. Shop không bán lẻ từng món, cũng không bán giấy gói, nơ hay thiệp."
+    "dap": "Chỉ bán đồ in 3D có tên người nhận, theo bộ ba món cho từng người: mẹ, người yêu, thầy cô, đồng nghiệp. Shop không bán lẻ từng món, cũng không bán giấy gói, nơ hay thiệp.",
+    "trangChu": true
   },
   {
-    "hoi": "Tên có dấu tiếng Việt in được không?",
-    "dap": "Được. Bạn gõ đủ dấu. Mỗi món có giới hạn chữ riêng, dài quá thì web báo ngay tại món đó."
-  },
-  {
+    "nhom": "mon",
     "hoi": "Món nhận được có giống ảnh không?",
-    "dap": "Ảnh trên web đang là bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. Shop gửi hình duyệt có đúng tên và màu của bạn trước khi in, sửa {suaHinhLan} lần không tính thêm tiền."
+    "dap": "Ảnh trên web đang là bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. Shop gửi hình duyệt có đúng tên và màu của bạn trước khi in, sửa {suaHinhLan} lần không tính thêm tiền.",
+    "trangChu": true
   },
   {
+    "nhom": "mon",
+    "hoi": "Quà có kèm hộp hay giấy gói không?",
+    "dap": "Không. Bạn nhận ba món in, không kèm hộp quà, giấy gói, nơ hay thiệp. Hoa văn in tên trên web chỉ là hình nền."
+  },
+  {
+    "nhom": "mon",
+    "hoi": "Đồ in 3D có bền không?",
+    "dap": "Món in bằng nhựa PLA hoặc PETG, dùng trong nhà thì ổn. Tránh để gần lửa, trong xe phơi nắng hay làm rơi. Mỗi trang món có phần cần biết trước, ghi rõ món đó kỵ gì."
+  },
+  {
+    "nhom": "mon",
+    "hoi": "Mẫu in lấy ở đâu?",
+    "dap": "Phần lớn là mẫu của các tác giả chia sẻ trên mạng, loại giấy phép cho in bán và cho chỉnh sửa. Shop ghi tên từng tác giả.",
+    "xem": "nguon-mau"
+  },
+  {
+    "nhom": "chu",
+    "hoi": "Tên có dấu tiếng Việt in được không?",
+    "dap": "Được. Bạn gõ đủ dấu. Mỗi món có giới hạn chữ riêng, dài quá thì web báo ngay tại món đó.",
+    "trangChu": true
+  },
+  {
+    "nhom": "chu",
+    "hoi": "Mỗi món ghi một chữ khác nhau được không?",
+    "dap": "Được. Chọn bộ xong bạn bấm Xem lại rồi sửa chữ ở từng món. Xóa trống ô chữ thì món đó để trơn."
+  },
+  {
+    "nhom": "chu",
+    "hoi": "Chọn màu được không?",
+    "dap": "Được. Bạn nói màu mình thích trong khung chat, shop ghép vào hình duyệt để bạn xem trước khi in."
+  },
+  {
+    "nhom": "dat",
     "hoi": "Có phải trả tiền ngay trên web không?",
-    "dap": "Không. Web chỉ soạn sẵn lời nhắn. Bạn duyệt hình và chốt giá với shop rồi mới cọc {datCocPhanTram}%."
+    "dap": "Không. Web chỉ soạn sẵn lời nhắn. Bạn duyệt hình và chốt giá với shop rồi mới cọc {datCocPhanTram}%.",
+    "xem": "cach-dat",
+    "trangChu": true
   },
   {
+    "nhom": "dat",
+    "hoi": "Cần nhắn shop trước bao lâu?",
+    "dap": "Tờ lịch ở trang chủ ghi hạn nhắn của từng dịp, sinh nhật thì bạn chọn ngày là web tính ra. Gấp hơn hạn đó thì bạn cứ nhắn hỏi trước.",
+    "xem": "cach-dat"
+  },
+  {
+    "nhom": "dat",
+    "hoi": "Đặt rồi có đổi tên được không?",
+    "dap": "Được, miễn là bạn chưa duyệt hình. Shop sửa hình {suaHinhLan} lần không tính thêm tiền. Duyệt xong là shop in, nên bạn soi kỹ từng dấu trước khi gật."
+  },
+  {
+    "nhom": "dat",
+    "hoi": "Đặt cho cả công ty hay cả lớp thì làm sao?",
+    "dap": "Bạn dán danh sách tên, mỗi dòng một người. Web đếm số bộ và chỉ ra tên nào dài quá. Từ mười bộ shop báo giá riêng.",
+    "xem": "so-luong"
+  },
+  {
+    "nhom": "giao",
     "hoi": "Gửi thẳng tới người nhận được không?",
-    "dap": "Được, và không kèm giá. Đơn gửi thẳng thì bạn trả đủ trước, vì shop không thu tiền người nhận. Địa chỉ bạn gửi riêng cho shop trong khung chat, web không hỏi."
+    "dap": "Được, và không kèm giá. Đơn gửi thẳng thì bạn trả đủ trước, vì shop không thu tiền người nhận. Địa chỉ bạn gửi riêng cho shop trong khung chat, web không hỏi.",
+    "trangChu": true
   },
   {
+    "nhom": "giao",
+    "hoi": "Phí giao bao nhiêu?",
+    "dap": "Giá trên web chưa gồm phí giao. Shop báo phí trong khung chat trước khi bạn cọc.",
+    "xem": "chinh-sach/giao-hang"
+  },
+  {
+    "nhom": "giao",
+    "hoi": "Shop giao tới đâu?",
+    "dap": "Shop giao toàn quốc, chưa gửi ra nước ngoài.",
+    "xem": "chinh-sach/giao-hang"
+  },
+  {
+    "nhom": "loi",
     "hoi": "Món gãy hoặc sai tên thì sao?",
-    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì shop làm lại."
+    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì shop làm lại.",
+    "xem": "chinh-sach/doi-tra",
+    "trangChu": true
+  },
+  {
+    "nhom": "rieng",
+    "hoi": "Web có lưu thông tin của tôi không?",
+    "dap": "Tên, món và ngày cần chỉ nằm trên máy bạn. Web không có tài khoản, không hỏi số điện thoại hay địa chỉ. Riêng link xem lại có tên và món, ai có link thì xem được.",
+    "xem": "chinh-sach/du-lieu-khach"
   }
 ]

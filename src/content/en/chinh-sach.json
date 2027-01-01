@@ -168,6 +168,9 @@
             "chu": "The recipient's name, chosen items, the text on them, the date you need and whether to ship straight to the recipient. Your browser remembers them so you can pick up where you left off."
           },
           {
+            "chu": "The list of names you paste on the Bulk orders page. It is not in any link, and Delete the list removes it."
+          },
+          {
             "chu": "Light or dark theme."
           },
           {
@@ -268,6 +271,64 @@
           },
           {
             "chu": "If we cannot agree, you can turn to a consumer protection agency or association, mediation, arbitration or the courts."
+          }
+        ]
+      }
+    ]
+  },
+  "cach-dat": {
+    "tieuDe": "How to order",
+    "moDau": "Five steps from typing a name to the gift arriving. This site takes no payments, everything is settled with us in the chat.",
+    "muc": [
+      {
+        "de": "Type a name, pick a set",
+        "y": [
+          {
+            "chu": "Type the recipient's name and pick a set of three. If the name is too long for an item, the site says so right there."
+          },
+          {
+            "chu": "To put different text on each item, tap Review and edit them one by one."
+          }
+        ]
+      },
+      {
+        "de": "Message us",
+        "y": [
+          {
+            "chu": "The site writes a message with the name, item codes, text and date. Copy it and send it on the app you use."
+          },
+          {
+            "chu": "We tell you the delivery fee in the chat before you pay a deposit."
+          }
+        ]
+      },
+      {
+        "de": "Approve the image",
+        "y": [
+          {
+            "chu": "We send an image with the right name and colours. Check every letter and accent. {suaHinhLan} rounds of changes are free."
+          }
+        ]
+      },
+      {
+        "de": "Pay a deposit, we print",
+        "y": [
+          {
+            "chu": "Once you approve, a {datCocPhanTram}% deposit starts the printing."
+          },
+          {
+            "chu": "For gifts sent straight to the recipient you pay in full first, because we never collect money from them."
+          }
+        ]
+      },
+      {
+        "de": "The gift arrives",
+        "y": [
+          {
+            "chu": "We deliver anywhere in Vietnam. Nothing in the parcel shows the price."
+          },
+          {
+            "chu": "If something is broken or misspelled, send us a photo within {baoLoiNgay} days. If it is our mistake or shipping damage, we make it again."
           }
         ]
       }

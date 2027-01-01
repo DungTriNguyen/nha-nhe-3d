@@ -9,6 +9,45 @@ export const chuTrangEn: ChuTrang = {
     tieuDe: "Your gift list",
     moTa: "The gifts saved in this link: the recipient's name, the 3D printed items, the text on each one and a reference code for messaging us.",
   },
+  soLuong: {
+    tieuDe: "A set for everyone, a name on each",
+    moDau:
+      "For a company, a class or a group of friends. Paste the list of names, see which ones are too long, and we reply with a price.",
+    dipDe: "When people order in bulk",
+    dip: {
+      "8-3": "One set for each woman in the team, with her own name, so nobody picks up the wrong one.",
+      "20-10": "The whole office chips in and orders once for every woman there.",
+      "20-11": "One set from each class, or one order for every teacher in the school.",
+      "sinh-nhat": "Put everyone born in the same month into one order.",
+    },
+    canDe: "What we need for a price",
+    can: [
+      "The names with every accent, because we copy them as written onto the approval image.",
+      "The day you need the gifts in hand.",
+      "One delivery address or several.",
+      "Colours, if you have some in mind.",
+    ],
+    cachDat: "See how ordering and payment work",
+  },
+  cachDat: {
+    hanDe: "How early to message us",
+    hanTa:
+      "This covers the approval image, printing and delivery. Carriers stop early before Lunar New Year, so allow more time.",
+    mauDe: "The message this site writes",
+    mauTa: "An example for the set for Mum. The name, items and text follow what you pick.",
+  },
+  hoiDap: {
+    tieuDe: "Common questions",
+    moDau: "What people ask before ordering. If your question is not here, just ask us.",
+    nhom: {
+      mon: "About the gifts",
+      chu: "Names and colours",
+      dat: "Ordering and payment",
+      giao: "Delivery",
+      loi: "If something is wrong",
+      rieng: "Your data",
+    },
+  },
   chinhSach: {
     capNhat: (ngay) => `Updated ${ngay}`,
     deXuat: "Proposed",

@@ -9,6 +9,44 @@ export const chuTrangVi = {
     tieuDe: "Xem lại phần quà",
     moTa: "Phần quà bạn vừa mở từ link: tên người nhận, các món in 3D, chữ trên từng món và mã đối chiếu để nhắn shop cho đúng.",
   },
+  soLuong: {
+    tieuDe: "Mỗi\u00a0người\u00a0một\u00a0bộ, mỗi\u00a0bộ\u00a0một\u00a0tên",
+    moDau:
+      "Công ty tặng nhân viên, lớp tặng thầy cô, nhóm bạn tặng nhau. Bạn dán danh sách tên, web chỉ ra tên nào dài quá, rồi shop báo giá.",
+    dipDe: "Hay đặt vào dịp nào",
+    dip: {
+      "8-3": "Mỗi chị em trong phòng một bộ có tên mình, không ai cầm nhầm của ai.",
+      "20-10": "Cả phòng góp chung, đặt một lần cho mọi chị em.",
+      "20-11": "Mỗi lớp một bộ cho cô chủ nhiệm, hoặc cả trường đặt chung cho các thầy cô.",
+      "sinh-nhat": "Gom những người sinh cùng tháng rồi đặt một lần.",
+    },
+    canDe: "Shop cần biết gì để báo giá",
+    can: [
+      "Danh sách tên đúng dấu, vì shop chép y như vậy lên hình duyệt.",
+      "Ngày bạn cần có quà trong tay.",
+      "Giao về một chỗ hay nhiều chỗ.",
+      "Màu bạn muốn, nếu đã có ý.",
+    ],
+    cachDat: "Xem cách đặt và trả tiền",
+  },
+  cachDat: {
+    hanDe: "Nên nhắn trước bao lâu",
+    hanTa: "Đã tính duyệt hình, in và giao. Tết các đơn vị giao hàng nghỉ sớm nên cần lâu hơn.",
+    mauDe: "Lời nhắn web soạn sẵn",
+    mauTa: "Đây là ví dụ cho bộ tặng mẹ. Tên, món và chữ trên món đổi theo bạn chọn.",
+  },
+  hoiDap: {
+    tieuDe: "Hỏi đáp",
+    moDau: "Những câu khách hay hỏi trước khi đặt. Chưa thấy câu bạn cần thì hỏi thẳng shop.",
+    nhom: {
+      mon: "Về món quà",
+      chu: "Tên và màu",
+      dat: "Đặt và trả tiền",
+      giao: "Giao hàng",
+      loi: "Khi có lỗi",
+      rieng: "Dữ liệu của bạn",
+    },
+  },
   chinhSach: {
     capNhat: (ngay: string) => `Cập nhật ${ngay}`,
     deXuat: "Đề xuất",

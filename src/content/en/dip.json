@@ -118,5 +118,39 @@
     "anhBia": {
       "ta": "White face-shaped stand holding black glasses on a round base on a wooden table"
     }
+  },
+  "sinh-nhat": {
+    "ten": "Birthday",
+    "tieuDe": "3D printed birthday gifts with their name",
+    "cauTa": "Orders open all year, message us 8 days before the birthday.",
+    "moDau": [
+      "The candles go out and the cake is gone in two days. Something with a name on it stays on the desk, and next year they still know who gave it.",
+      "Put the birthday on the calendar sheet at the top and we work out when to message us. Print whatever name you really call them."
+    ],
+    "goiY": [
+      {
+        "de": "For your mum or dad",
+        "ta": "Mum has daisy coasters and a necklace stand. If your dad reads a lot, the set for a teacher suits him better: a glasses stand and a book stand."
+      },
+      {
+        "de": "For your partner",
+        "ta": "The infinity sign takes two names, and the lid of the heart box takes the date you met. What goes inside the box is up to you."
+      },
+      {
+        "de": "For a friend or colleague",
+        "ta": "A desk calendar, a sticky note box and a card box, useful to anyone with a desk. No guessing about sizes or scents."
+      },
+      {
+        "de": "For the whole team, month by month",
+        "ta": "Order together for everyone born in the same month, one set each with its own name. Paste the list of names and the site flags the long ones."
+      }
+    ],
+    "seo": {
+      "tieuDe": "3D printed birthday gifts with their name",
+      "moTa": "3D printed birthday gifts with a name for your mum, dad, partner, friend or colleague. Pick a set of three, see the price and when to message us."
+    },
+    "anhBia": {
+      "ta": "Two red twisting heart boxes, one open and one closed with the words I Love You"
+    }
   }
 }

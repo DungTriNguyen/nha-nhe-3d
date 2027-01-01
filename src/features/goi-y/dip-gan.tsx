@@ -27,7 +27,9 @@ export function DipGan({ lucDung, coTrang }: { lucDung: number; coTrang: string[
       {leSapToi(luc ?? lucDung, 3).map((x) => (
         <TheLe key={x.le} x={x} luc={luc} coTrang={coTrang.includes(x.le)} />
       ))}
-      <TheSinhNhat luc={luc ?? lucDung} />
+      <li className="to">
+        <NoiDungSinhNhat luc={luc ?? lucDung} coTrang={coTrang.includes("sinh-nhat")} />
+      </li>
     </ul>
   );
 }
@@ -70,8 +72,17 @@ function HanNhan({ han, luc }: { han: string; luc: number | null }) {
   );
 }
 
+/** Tờ sinh nhật đứng riêng, ở đầu trang dịp sinh nhật. */
+export function ToSinhNhat({ lucDung }: { lucDung: number }) {
+  return (
+    <div className="to gap-y-1.5 [&>.to-lich]:rotate-2">
+      <NoiDungSinhNhat luc={useLuc() ?? lucDung} cap="h2" />
+    </div>
+  );
+}
+
 /** Ngày sinh nhật dùng chung với ô "Cần trước ngày", chỉ nằm trên máy khách (AGENTS.md). */
-function TheSinhNhat({ luc }: { luc: number }) {
+function NoiDungSinhNhat({ luc, coTrang, cap: Cap = "h3" }: { luc: number; coTrang?: boolean; cap?: "h2" | "h3" }) {
   const t = useChu().lich;
   const nn = useNn();
   const id = useId();
@@ -83,7 +94,7 @@ function TheSinhNhat({ luc }: { luc: number }) {
   if (ngay && conBaoNhieuNgay(ngay, luc) < 0) duoi = t.qua;
   else if (han && conBaoNhieuNgay(han, luc) < 0) duoi = t.gap;
   return (
-    <li className="to">
+    <>
       {ngay ? (
         <ToLich ngay={ngay} nn={nn} />
       ) : (
@@ -91,22 +102,33 @@ function TheSinhNhat({ luc }: { luc: number }) {
           <strong>{t.chuaNgay}</strong>
         </ToLichTrong>
       )}
-      <h3>{t.sinhNhat(qua.ten.trim() || ten)}</h3>
+      <Cap>{t.sinhNhat(qua.ten.trim() || ten)}</Cap>
       {han && duoi === t.luuMay ? <HanNhan han={han} luc={luc} /> : <p>{duoi}</p>}
       <label htmlFor={id} className="sr-only">
         {t.ngaySinh}
       </label>
-      <input
-        id={id}
-        type="date"
-        className="o-nhap"
-        min={ngayHomNay(luc)}
-        value={rieng.ngay}
-        onChange={(e) => {
-          doiRieng({ ngay: e.target.value });
-          if (e.target.value) chonDip("sinh-nhat");
-        }}
-      />
-    </li>
+      <span className="grid max-w-full justify-items-center">
+        <input
+          id={id}
+          type="date"
+          className="o-nhap"
+          min={ngayHomNay(luc)}
+          value={rieng.ngay}
+          onChange={(e) => {
+            doiRieng({ ngay: e.target.value });
+            if (e.target.value) chonDip("sinh-nhat");
+          }}
+        />
+        {coTrang && (
+          <LienKet
+            href="/dip/sinh-nhat"
+            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+            aria-label={t.xemCho(t.sinhNhat(""))}
+          >
+            {t.xem}
+          </LienKet>
+        )}
+      </span>
+    </>
   );
 }

@@ -1,6 +1,5 @@
 import type { MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
-import { TIN_MO } from "@/domain/tin-nhan";
 import { bayGio, getKho } from "@/data";
 import { CauNenTen, LuoiMon, NutXuongBo, OTen } from "@/features/chon-qua";
 import { CauChon, DipGan } from "@/features/goi-y";
@@ -12,6 +11,8 @@ import { danhSachLd, pageMetadata, shopLd, webLd } from "@/shared/lib/seo";
 import { chungLenGoogle } from "@/shared/lib/seo-trang";
 import { Anh } from "@/shared/ui/anh";
 import { DauDoan } from "@/shared/ui/dau-doan";
+import { HoiDapMo } from "@/shared/ui/hoi-dap-mo";
+import { LienKet } from "@/shared/ui/lien-ket";
 import { LuoiBo } from "@/shared/ui/luoi-bo";
 import { NhanAnh } from "@/shared/ui/nhan-anh";
 
@@ -87,9 +88,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         <div className="bien py-14 lg:py-24">
           <h2>{t.nhieu}</h2>
           <p className="mt-4 mb-7 max-w-[42ch] text-[1.1rem]">{t.nhieuTa}</p>
-          <NutNhan loi={TIN_MO[nn].nhieu} className="nut nut-nguoc max-sm:w-full">
+          <LienKet href="/so-luong" className="nut nut-nguoc max-sm:w-full">
             {t.nhieuNut}
-          </NutNhan>
+          </LienKet>
         </div>
         <div className="nhieu-canh">
           <Anh anh={nhieu1!} sizes="(min-width: 1024px) 29vw, 62vw" trangTri className="nhieu-mot" />
@@ -102,16 +103,14 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         <div>
           <h2>{t.hoiDap}</h2>
           <p className="mt-4 mb-5 max-w-[32ch] text-[1.1rem] text-phu">{t.hoiDapTa}</p>
-          <NutNhan className="nut nut-vien">{t.hoiShop}</NutNhan>
+          <div className="flex flex-wrap gap-3">
+            <LienKet href="/hoi-dap" className="nut nut-vien">
+              {t.hoiHet}
+            </LienKet>
+            <NutNhan className="nut nut-vien">{t.hoiShop}</NutNhan>
+          </div>
         </div>
-        <div>
-          {hoi.map((h) => (
-            <details key={h.hoi} className="gap-mo">
-              <summary>{h.hoi}</summary>
-              <p>{h.dap}</p>
-            </details>
-          ))}
-        </div>
+        <HoiDapMo ds={hoi.filter((h) => h.trangChu)} nn={nn} />
       </section>
     </>
   );

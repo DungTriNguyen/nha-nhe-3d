@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import { dipLenGoogle } from "@/domain/len-google";
 import { MAC_DINH, type NgonNgu } from "@/domain/ngon-ngu";
-import { TIN_MO } from "@/domain/tin-nhan";
 import { bayGio, getKho } from "@/data";
 import { LichDip, ToLichDip } from "@/features/dip";
-import { NutNhan } from "@/features/nhan-tin";
+import { ToSinhNhat } from "@/features/goi-y";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { danhSachLd, duongDanLd, pageMetadata } from "@/shared/lib/seo";
 import { DuongDan } from "@/shared/ui/duong-dan";
+import { LienKet } from "@/shared/ui/lien-ket";
 import { LuoiBo } from "@/shared/ui/luoi-bo";
 
 /** Địa chỉ giống nhau ở mọi ngôn ngữ. */
@@ -56,6 +56,11 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
               <ToLichDip lich={lich} lucDung={bayGio()} />
             </div>
           )}
+          {dip.slug === "sinh-nhat" && (
+            <div className="w-[min(100%,300px)] max-lg:mx-auto lg:w-full">
+              <ToSinhNhat lucDung={bayGio()} />
+            </div>
+          )}
         </div>
       </header>
       <div className="dai-ten hoa-van" aria-hidden="true" />
@@ -77,9 +82,9 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
           {dip.moDau.slice(1).map((d) => (
             <p key={d}>{d}</p>
           ))}
-          <NutNhan loi={TIN_MO[nn].nhieu} className="nut nut-son justify-self-start max-sm:w-full">
+          <LienKet href="/so-luong" className="nut nut-son justify-self-start max-sm:w-full">
             {chu.trangChu.nhieuNut}
-          </NutNhan>
+          </LienKet>
         </div>
       </section>
     </>

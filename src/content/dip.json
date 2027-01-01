@@ -153,5 +153,45 @@
     "hanDat": "2027-11-12",
     "thuTu": 4,
     "boDau": "cho-thay-co"
+  },
+  {
+    "slug": "sinh-nhat",
+    "ten": "Sinh nhật",
+    "tieuDe": "Quà sinh nhật in 3D, có tên người nhận",
+    "cauTa": "Nhận đặt quanh năm, nhắn trước ngày sinh 8 ngày.",
+    "moDau": [
+      "Nến thổi xong là hết, bánh ăn hai hôm cũng hết. Món có ghi tên thì còn nằm trên bàn, năm sau nhìn vẫn nhớ ai tặng.",
+      "Bạn ghi ngày sinh lên tờ lịch ở đầu trang, web tính giúp hạn nhắn shop. Tên trên món cứ ghi đúng cái tên bạn vẫn gọi hằng ngày."
+    ],
+    "goiY": [
+      {
+        "de": "Cho mẹ, cho ba",
+        "ta": "Mẹ có bộ lót ly hoa cúc và giá treo dây chuyền. Ba hay đọc báo, đọc sách thì bộ cho thầy cô hợp hơn: có giá để kính và giá dựng sách."
+      },
+      {
+        "de": "Cho người yêu, cho vợ, cho chồng",
+        "ta": "Dấu vô cực ghi được hai tên, nắp hộp tim ghi được ngày hai bạn quen nhau. Trong hộp để thêm gì là tùy bạn."
+      },
+      {
+        "de": "Cho bạn thân, cho đồng nghiệp",
+        "ta": "Lịch để bàn, hộp giấy nhớ và hộp danh thiếp, ai ngồi bàn giấy cũng dùng tới. Không phải đoán cỡ áo hay mùi nước hoa."
+      },
+      {
+        "de": "Cho cả phòng, mỗi tháng một lần",
+        "ta": "Gom những người sinh cùng tháng lại đặt chung, mỗi người một bộ khác tên. Bạn dán danh sách tên, web kiểm giúp tên nào dài quá."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Quà sinh nhật in 3D có tên người nhận",
+      "moTa": "Quà sinh nhật in 3D ghi tên mẹ, ba, người yêu, bạn thân hay đồng nghiệp. Chọn bộ ba món, xem giá ngay, ghi ngày sinh để biết hạn nhắn shop."
+    },
+    "capNhat": "2027-01-02",
+    "anhBia": {
+      "tep": "hop-tim-xoay-1",
+      "ta": "Hai hộp tim đỏ thân xoắn, một hộp mở, một hộp đậy nắp có chữ I Love You",
+      "loai": "tac-gia"
+    },
+    "thuTu": 5,
+    "boDau": "cho-nguoi-yeu"
   }
 ]

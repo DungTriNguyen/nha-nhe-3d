@@ -8,7 +8,7 @@ import { trangThongTin, type TrangThongTin } from "@/shared/config/trang-thong-t
 import { buocTrang, seoTrang } from "@/shared/lib/seo-trang";
 import { KhungDoc, MucDoc } from "@/shared/ui/khung-doc";
 
-export type TrangChinhSach = Exclude<TrangThongTin, "nguon-mau">;
+export type TrangChinhSach = Extract<TrangThongTin, `chinh-sach/${string}` | "lien-he">;
 
 export const seo = (trang: TrangChinhSach, nn: NgonNgu) => seoTrang(trang, getKho(nn), nn);
 
