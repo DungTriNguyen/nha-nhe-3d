@@ -26,8 +26,8 @@ export const banChaySchema = z.object({
 });
 export type BanChay = z.infer<typeof banChaySchema>;
 
-/** Một lần đăng, là thứ nằm ở R2 cho máy dựng web đọc. */
-export const banDangSchema = banChaySchema.extend({ noiDung: noiDungSchema });
+/** Một lần đăng, là thứ nằm ở R2 cho máy dựng web đọc. Tệp nào chưa có thì lấy bản trong repo. */
+export const banDangSchema = banChaySchema.extend({ noiDung: noiDungSchema.partial() });
 export type BanDang = z.infer<typeof banDangSchema>;
 
 /** Chỗ đặt bản đang đăng trong kho R2. */

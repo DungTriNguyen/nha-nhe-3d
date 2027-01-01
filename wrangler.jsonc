@@ -11,6 +11,9 @@
   // Đổi thành false khi web chạy trên tên miền thật.
   "workers_dev": true,
   "preview_urls": false,
+  // Trang quản trị (ADR-008). Chưa có thì Cloudflare tự tạo ở lần deploy đầu, không cần ghi mã số vào đây.
+  "d1_databases": [{ "binding": "DB", "database_name": "gift-3d" }],
+  "r2_buckets": [{ "binding": "KHO", "bucket_name": "gift-3d-kho" }],
   // Phải có khối này thì Cloudflare mới dựng thử được nhánh chưa gộp. Để trống vì bản thử không cần gì riêng.
   "previews": {},
   // SITE_URL và DEPLOY_ENV đọc lúc build, đặt trong .env, không đặt ở đây.
