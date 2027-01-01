@@ -120,7 +120,12 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     return { ...b, mon: trong, gia: trong.reduce((t, m) => t + m.gia, 0), hoaVan: hoaVanSan(b.tenMau) };
   });
   const dipDayDu = dsDip
-    .map((d): DipDayDu => ({ ...d, anhBia: anh(d.anhBia), bo: boDayDu.filter((b) => b.dip.includes(d.slug)) }))
+    .map((d): DipDayDu => {
+      const hop = boDayDu.filter((b) => b.dip.includes(d.slug));
+      const dau = hop.filter((b) => b.slug === d.boDau);
+      if (d.boDau && !dau.length) throw new Error(`Dịp ${d.slug}: bộ đứng đầu ${d.boDau} không có trong dịp này`);
+      return { ...d, anhBia: anh(d.anhBia), bo: [...dau, ...hop.filter((b) => b.slug !== d.boDau)] };
+    })
     .filter((d) => d.bo.length >= BO_TOI_THIEU);
 
   return {
@@ -164,6 +169,9 @@ const daTao: Partial<Record<NgonNgu, Kho>> = {};
 export function getKho(nn: NgonNgu): Kho {
   return (daTao[nn] ??= taoKho(doc[nn](), nn));
 }
+
+/** Dữ liệu tiếng Việt chưa kiểm, để bài thử sửa hỏng một chỗ rồi xem taoKho có chặn không. */
+export const duLieuThoVi = (): DuLieuTho => doc.vi();
 
 /** Giờ lúc dựng trang. Trình duyệt sẽ tính lại theo giờ thật. */
 export const bayGio = (): number => Date.now();

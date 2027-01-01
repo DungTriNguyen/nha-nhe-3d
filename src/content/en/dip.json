@@ -28,5 +28,95 @@
     "anhBia": {
       "ta": "3D printed red tulip and white daffodil against a grey wall"
     }
+  },
+  "valentine": {
+    "ten": "Valentine's Day",
+    "tieuDe": "Valentine's gifts with their name",
+    "cauTa": "Orders open 14 December, message us before 6 February.",
+    "moDau": [
+      "Anyone can give roses and chocolate. A gift with their name on it, or a nickname only the two of you know, belongs to one person.",
+      "Each item can say something different: a name on one, the date you met on another. We send you a preview to check before anything is printed."
+    ],
+    "goiY": [
+      {
+        "de": "For your partner, wife or husband",
+        "ta": "Use the name you say at home, not the one on their ID. If it is a silly nickname, print the silly nickname."
+      },
+      {
+        "de": "For your mum",
+        "ta": "Few people think of their mum on this day. Something small that says Mum will do."
+      },
+      {
+        "de": "For friends at work",
+        "ta": "One style, a different name for each person, left on the desks early. Nobody has to sit and watch others get flowers."
+      }
+    ],
+    "seo": {
+      "tieuDe": "3D printed Valentine's gifts with their name",
+      "moTa": "3D printed Valentine's gifts with a name, a nickname or a date on each item. Type the name, pick a set of three, see the price and message us in time."
+    },
+    "anhBia": {
+      "ta": "Three heart boxes in red, blue and white with raised roses, two lids reading Je t'aime and Mi amore"
+    }
+  },
+  "8-3": {
+    "ten": "Women's Day",
+    "tieuDe": "Women's Day gifts with her name",
+    "cauTa": "Orders open 8 January, message us before 28 February.",
+    "moDau": [
+      "On 8 March there is your mum, your wife, a teacher and the women you work with. One name on each gift, and everyone gets one of their own.",
+      "The day comes soon after Lunar New Year, and many people remember it late. Send us the names first, you can pick the items after."
+    ],
+    "goiY": [
+      {
+        "de": "For your mum or wife",
+        "ta": "Print whatever you call her at home. A word you say every day feels closer than a full name."
+      },
+      {
+        "de": "For your child's teacher",
+        "ta": "Add Ms before her name if that is what the class says. Ask how her name is spelled, accents included."
+      },
+      {
+        "de": "For the women in your team",
+        "ta": "Pick one style and send us the list of names. From ten pieces, message us early so we can plan the printing and give you a price."
+      }
+    ],
+    "seo": {
+      "tieuDe": "3D printed Women's Day gifts with her name",
+      "moTa": "3D printed gifts for 8 March with a name on each one, for your mum, wife, teacher or team. Pick a set of three, see the price and message us in time."
+    },
+    "anhBia": {
+      "ta": "One red tulip with a green leaf, held in front of a grey wall"
+    }
+  },
+  "20-11": {
+    "ten": "Teachers' Day",
+    "tieuDe": "Teachers' Day gifts with their name",
+    "cauTa": "Orders open 20 September, message us before 12 November.",
+    "moDau": [
+      "On 20 November a teacher's desk fills with flowers that fade in a few days. A gift with their name on it stays on the desk.",
+      "Give every subject teacher the same item with a different name, and no one is left out. Parents send the list once, we check each name and show you a preview before printing."
+    ],
+    "goiY": [
+      {
+        "de": "For your child's teacher",
+        "ta": "Use the name the class uses. If everyone chips in, take the whole set. On your own, one item is enough."
+      },
+      {
+        "de": "For a mum who teaches",
+        "ta": "At school everyone calls her teacher. On a gift from you, it can just say Mum."
+      },
+      {
+        "de": "For colleagues at school",
+        "ta": "One small desk item for each person in the department. From ten pieces, ask us for a price."
+      }
+    ],
+    "seo": {
+      "tieuDe": "3D printed Teachers' Day gifts with a name",
+      "moTa": "3D printed gifts for Vietnamese Teachers' Day, each with the teacher's name. Good for a whole class or one family. Pick a set and message us in time."
+    },
+    "anhBia": {
+      "ta": "A facing pair of rose bookends, black with an orange outline"
+    }
   }
 }

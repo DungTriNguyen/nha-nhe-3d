@@ -141,6 +141,8 @@ export const dipSchema = z
     moTu: ngaySchema.optional(),
     hanDat: ngaySchema.optional(),
     thuTu: z.number().int(),
+    /** Bộ quà đứng đầu trang và lên ảnh chia sẻ. Bỏ trống thì theo thứ tự trong bo.json. */
+    boDau: slugSchema.optional(),
   })
   .superRefine((d, ctx) => {
     const loi = (path: string, message: string) =>

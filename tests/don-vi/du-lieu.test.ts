@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getKho } from "@/data";
+import { duLieuThoVi, getKho, taoKho } from "@/data";
+import bo from "@/content/bo.json";
+import dip from "@/content/dip.json";
 import { tienQua, themMon, xetMon } from "@/domain/chon-qua";
 import { taoBoMon } from "@/features/chon-qua";
 
@@ -23,6 +25,19 @@ describe("dữ liệu món và bộ quà", () => {
           ),
         ]).toEqual([x.slug, null]);
     }
+  });
+  it("bốn dịp có trang riêng, bộ hợp nhất đứng đầu", async () => {
+    const dau = Object.fromEntries((await k.dsDip()).map((d) => [d.slug, d.bo[0]!.slug]));
+    expect(dau).toEqual({
+      "20-10": bo[0]!.slug,
+      valentine: "cho-nguoi-yeu",
+      "8-3": "cho-me",
+      "20-11": "cho-thay-co",
+    });
+  });
+  it("bộ đứng đầu không thuộc dịp đó thì dừng", () => {
+    const sai = dip.map((d) => (d.slug === "valentine" ? { ...d, boDau: "cho-thay-co" } : d));
+    expect(() => taoKho({ ...duLieuThoVi(), dip: sai })).toThrow(/Dịp valentine.*cho-thay-co/);
   });
   it("còn là mẫu thì phải ghi demo", async () => {
     for (const m of await k.dsMon()) if (m.soDoTam) expect(m.demo).toBe(true);

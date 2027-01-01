@@ -43,7 +43,7 @@ Chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sa
 |---|---|
 | `mon.json` | Món in 3D: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `hopVoi`: hợp với ai, dịp nào. Thứ tự trong tệp là thứ tự trên trang chủ |
 | `bo.json` | Bộ quà theo người nhận: tên mẫu, các món trong bộ, màu ô |
-| `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt. Đủ ba bộ quà mới hiện |
+| `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt. Đủ ba bộ quà mới hiện, `boDau` là bộ đứng đầu trang |
 | `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình |
 
 Món thật thì đổi `demo` thành `false` và thay ảnh tác giả bằng ảnh món shop in. Bộ quà chỉ lên Google khi mọi món bên trong đều là món thật.
