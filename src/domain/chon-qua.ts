@@ -1,16 +1,17 @@
 import { chuanHoa, kyTuKhongKhacDuoc } from "./chu-khac";
 import { ma4 } from "./ma-doi-chieu";
 
-/** Luật của một phần quà: tên người nhận, các món in 3D, chữ trên từng món, và cách biến thành link. */
+/** Luật của một phần quà: tên người nhận, một bộ ba món in 3D, chữ trên từng món, và cách biến thành link. */
 
 export const TEN_TOI_DA = 14;
 /** Chữ riêng của một món được dài hơn tên, ví dụ một câu ngắn trên bình hoa. */
 export const CHU_TOI_DA = 20;
-/** Nhiều hơn chừng này thì khách nhắn shop đặt số lượng, lời nhắn cũng khỏi dài quá. */
-export const MON_TOI_DA = 6;
+/** Shop chỉ bán theo bộ, mỗi bộ đúng chừng này món (ADR-007). */
+export const SO_MON_BO = 3;
 
 /** chu: null là lấy theo tên người nhận, chuỗi rỗng là để trơn, còn lại là chữ khách gõ riêng cho món đó. */
 export type MonChon = { slug: string; chu: string | null };
+/** mon: trống, hoặc đủ món của đúng một bộ, theo thứ tự trong bộ. */
 export type Qua = { ten: string; mon: MonChon[] };
 export const QUA_TRONG: Qua = { ten: "", mon: [] };
 
@@ -18,6 +19,7 @@ export const QUA_TRONG: Qua = { ten: "", mon: [] };
 export type RiengTu = { ngay: string; guiThang: boolean };
 export const RIENG_TU_TRONG: RiengTu = { ngay: "", guiThang: false };
 
+export type BoBan = { slug: string; mon: readonly string[] };
 export type MonBan = { slug: string; ma: string; ten: string; gia: number; khac: { toiDa: number } | null };
 
 /** Cắt theo ký tự nhìn thấy, để không cắt đôi một chữ có dấu gõ rời. */
@@ -38,17 +40,24 @@ export function xetMon(qua: Pick<Qua, "ten">, m: MonChon, mon: Pick<MonBan, "kha
   return dai > mon.khac.toiDa ? { loai: "qua-dai", dai, toiDa: mon.khac.toiDa } : null;
 }
 
-/** Thêm một hay nhiều món. thua: những món không thêm được vì đã đủ số, để giao diện báo cho khách. */
-export function themMon(qua: Qua, slug: readonly string[], ds: readonly MonBan[]): { qua: Qua; thua: string[] } {
-  const moi = [...new Set(slug)].filter((s) => ds.some((m) => m.slug === s) && !qua.mon.some((m) => m.slug === s));
-  const cho = Math.max(0, MON_TOI_DA - qua.mon.length);
-  return {
-    qua: { ...qua, mon: [...qua.mon, ...moi.slice(0, cho).map((s) => ({ slug: s, chu: null }))] },
-    thua: moi.slice(cho),
-  };
-}
+/** Chọn một bộ. Đang có bộ khác thì thay hẳn, đang có đúng bộ này thì giữ chữ riêng khách đã ghi. */
+export const chonBo = (qua: Qua, bo: BoBan): Qua => ({
+  ...qua,
+  mon: bo.mon.map((slug) => qua.mon.find((m) => m.slug === slug) ?? { slug, chu: null }),
+});
 
-export const boMon = (qua: Qua, slug: string): Qua => ({ ...qua, mon: qua.mon.filter((m) => m.slug !== slug) });
+export const boHetMon = (qua: Qua): Qua => ({ ...qua, mon: [] });
+
+const cungMon = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/** Bộ khách đang chọn. */
+export const boDangChon = <T extends BoBan>(qua: Pick<Qua, "mon">, dsBo: readonly T[]): T | undefined =>
+  dsBo.find((b) =>
+    cungMon(
+      b.mon,
+      qua.mon.map((m) => m.slug),
+    ),
+  );
 
 export const tienQua = (qua: Pick<Qua, "mon">, ds: readonly MonBan[]): number =>
   qua.mon.reduce((t, x) => t + (ds.find((m) => m.slug === x.slug)?.gia ?? 0), 0);
@@ -65,16 +74,14 @@ export function thamSoQua(qua: Qua): string {
   return p.toString();
 }
 
-/** Đọc phần quà từ link. Link do người khác gửi nên món lạ, món trùng thì bỏ. */
-export function docQua(tim: string, ds: readonly MonBan[]): Qua {
+/** Đọc phần quà từ link. Link do người khác gửi, và bộ quà có thể đã đổi món, nên không khớp bộ nào thì bỏ. */
+export function docQua(tim: string, dsBo: readonly BoBan[]): Qua {
   const p = new URLSearchParams(tim);
-  const mon: MonChon[] = [];
-  (p.get("mon") ?? "").split(".").forEach((slug, i) => {
-    if (mon.length >= MON_TOI_DA || mon.some((m) => m.slug === slug) || !ds.some((m) => m.slug === slug)) return;
+  const mon = (p.get("mon") ?? "").split(".").map((slug, i): MonChon => {
     const chu = p.get(`chu${i + 1}`);
-    mon.push({ slug, chu: chu === null ? null : sach(chu, CHU_TOI_DA) });
+    return { slug, chu: chu === null ? null : sach(chu, CHU_TOI_DA) };
   });
-  return { ten: sach(p.get("ten") ?? "", TEN_TOI_DA), mon };
+  return { ten: sach(p.get("ten") ?? "", TEN_TOI_DA), mon: boDangChon({ mon }, dsBo) ? mon : [] };
 }
 
 export const linkQua = (qua: Qua): string => `/xem-qua?${thamSoQua(qua)}`;

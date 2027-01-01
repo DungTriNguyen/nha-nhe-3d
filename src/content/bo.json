@@ -3,80 +3,84 @@
     "slug": "cho-me",
     "ten": "Cho mẹ",
     "tieuDe": "Quà in 3D tặng mẹ",
-    "cauTa": "Bình hoa trái tim, cành tulip cắm sẵn vào đó, và một thẻ tên viền hoa.",
+    "cauTa": "Bộ lót ly hoa cúc cho bàn trà, giá treo dây chuyền và một thẻ tên viền hoa.",
     "moTa": [
-      "Bình và tulip đi thành một cặp: cắm cành tulip vào ống là có chỗ bày ngay. Hôm nào mẹ có hoa tươi thì lồng thêm ống nghiệm vào bình.",
+      "Một món cho bàn trà, một món cho bàn trang điểm, và một thẻ tên để buộc vào bó hoa hôm tặng.",
       "Bạn gọi mẹ là gì ở nhà thì gõ đúng như vậy: Mẹ, Má, U, Bầm. Mỗi món có thể ghi một chữ khác nhau."
     ],
     "seo": {
       "tieuDe": "Quà tặng mẹ in 3D, có tên mẹ trên từng món",
-      "moTa": "Quà tặng mẹ in 3D: bình hoa trái tim, cành tulip không tàn và thẻ tên viền hoa, món nào cũng ghi tên mẹ. Gõ tên, chọn món rồi nhắn shop."
+      "moTa": "Bộ quà tặng mẹ in 3D gồm lót ly hoa cúc, giá treo dây chuyền và thẻ tên viền hoa, món nào cũng ghi tên mẹ. Gõ tên, xem giá rồi nhắn shop."
     },
     "tenMau": "Mẹ",
-    "mon": ["binh-hoa-trai-tim", "hoa-tulip", "the-ten-vien-hoa"],
+    "ai": ["me"],
+    "mon": ["lot-ly-hoa-cuc", "gia-treo-day-chuyen", "the-ten-vien-hoa"],
     "mau": "hong",
     "dip": ["20-10", "valentine", "8-3", "20-11"],
-    "capNhat": "2026-12-30",
+    "capNhat": "2027-01-01",
     "demo": true
   },
   {
     "slug": "cho-nguoi-yeu",
     "ten": "Cho người yêu",
     "tieuDe": "Quà in 3D tặng người yêu",
-    "cauTa": "Hộp tim hoa hồng cất được nhẫn, một cành tulip và móc khóa mang tên.",
+    "cauTa": "Hộp tim xoay để giấu quà, dấu vô cực ghi tên hai người và chân đứng cho tấm ảnh chung.",
     "moTa": [
       "Nắp hộp tim ghi được biệt danh, hoặc ngày hai bạn quen nhau. Bên trong để nhẫn, bông tai hay một mẩu giấy viết tay.",
-      "Móc khóa là món mang theo mỗi ngày. Đặt hai chiếc, mỗi người một tên thì nhắn shop thêm một dòng."
+      "Dấu vô cực thì nên ghi cả hai tên, ví dụ An & Bơ. Bạn sửa chữ riêng cho từng món ở bước xem lại."
     ],
     "seo": {
       "tieuDe": "Quà tặng người yêu in 3D, ghi tên riêng",
-      "moTa": "Quà tặng người yêu in 3D: hộp trái tim hoa hồng, cành tulip và móc khóa tên. Ghi biệt danh hoặc ngày kỷ niệm lên từng món rồi nhắn shop."
+      "moTa": "Bộ quà tặng người yêu in 3D: hộp tim xoay, dấu vô cực hai tên và chân đứng ảnh. Ghi biệt danh hoặc ngày kỷ niệm lên từng món rồi nhắn shop."
     },
     "tenMau": "Em",
-    "mon": ["hop-tim-hoa-hong", "hoa-tulip", "moc-khoa-ten"],
+    "ai": ["nguoi-yeu"],
+    "mon": ["hop-tim-xoay", "dau-vo-cuc", "chan-dung-anh"],
     "mau": "mo",
     "dip": ["20-10", "valentine", "8-3"],
-    "capNhat": "2026-12-30",
+    "capNhat": "2027-01-01",
     "demo": true
   },
   {
     "slug": "cho-thay-co",
     "ten": "Cho thầy cô",
     "tieuDe": "Quà in 3D tặng thầy cô",
-    "cauTa": "Ống bút, cặp chặn sách hoa hồng và đánh dấu sách, đều dùng được ở bàn làm việc.",
+    "cauTa": "Giá để kính, giá đọc sách gấp gọn và kẹp giữ trang, đều dùng được ở bàn soạn bài.",
     "moTa": [
-      "Ba món này nằm trên bàn, trên kệ và trong sách, không cần đoán sở thích. Cả lớp góp chung thì chọn đủ bộ, tặng riêng thì một món là vừa.",
-      "Nhớ hỏi kỹ cách viết tên có dấu trước khi đặt. Tên trên chặn sách dài được tới 17 ký tự, đủ cho cả họ tên."
+      "Ba món đi cùng nhau trên một bàn làm việc: kính có chỗ để, sách có chỗ dựng, trang sách có cái giữ. Cả lớp góp chung một bộ là vừa.",
+      "Nhớ hỏi kỹ cách viết tên có dấu trước khi đặt. Tên trên giá đọc sách dài được tới 18 ký tự, đủ cho cả họ tên."
     ],
     "seo": {
       "tieuDe": "Quà tặng thầy cô in 3D, ghi tên thầy cô",
-      "moTa": "Quà tặng thầy cô in 3D: ống bút tổ ong, cặp chặn sách hoa hồng, đánh dấu sách mèo. Tên thầy cô nằm trên từng món, đặt lẻ hoặc cả bộ."
+      "moTa": "Bộ quà tặng thầy cô in 3D: giá để kính, giá đọc sách gấp gọn và kẹp giữ trang sách. Tên thầy cô nằm trên từng món, hợp cả lớp góp chung."
     },
     "tenMau": "Cô Hạnh",
-    "mon": ["ong-but-to-ong", "chan-sach-hoa-hong", "danh-dau-sach-meo"],
+    "ai": ["thay-co", "ba"],
+    "mon": ["gia-de-kinh", "gia-doc-sach", "kep-trang-sach"],
     "mau": "troi",
     "dip": ["20-10", "8-3", "20-11"],
-    "capNhat": "2026-12-30",
+    "capNhat": "2027-01-01",
     "demo": true
   },
   {
     "slug": "cho-dong-nghiep",
     "ten": "Cho đồng nghiệp",
     "tieuDe": "Quà in 3D tặng đồng nghiệp",
-    "cauTa": "Chậu cây tự tưới, giá điện thoại và móc khóa, gọn trong một góc bàn.",
+    "cauTa": "Lịch để bàn dùng mãi, hộp giấy nhớ và hộp danh thiếp, gọn trong một góc bàn.",
     "moTa": [
       "Chia tay, sinh nhật hay lên chức đều tặng được. Không cần đoán cỡ áo hay mùi nước hoa.",
-      "Tặng cả nhóm thì mỗi người một chiếc cùng kiểu, khác tên. Từ mười món bạn nhắn shop danh sách, shop báo giá và ngày giao."
+      "Tặng cả nhóm thì mỗi người một bộ cùng kiểu, khác tên. Từ mười bộ bạn nhắn shop danh sách, shop báo giá và ngày giao."
     ],
     "seo": {
       "tieuDe": "Quà tặng đồng nghiệp in 3D, mỗi người một tên",
-      "moTa": "Quà tặng đồng nghiệp in 3D: chậu cây tự tưới, giá điện thoại, móc khóa tên. Hợp sinh nhật, chia tay, lên chức. Mỗi món ghi một tên riêng."
+      "moTa": "Bộ quà tặng đồng nghiệp in 3D: lịch để bàn, hộp giấy nhớ và hộp danh thiếp. Hợp sinh nhật, chia tay, lên chức. Mỗi bộ ghi một tên riêng."
     },
     "tenMau": "Chị Hà",
-    "mon": ["chau-cay-tu-tuoi", "gia-dien-thoai", "moc-khoa-ten"],
+    "ai": ["dong-nghiep", "ban"],
+    "mon": ["lich-de-ban", "hop-giay-nho", "hop-danh-thiep"],
     "mau": "ma",
     "dip": ["20-10", "valentine", "8-3", "20-11"],
-    "capNhat": "2026-12-30",
+    "capNhat": "2027-01-01",
     "demo": true
   }
 ]

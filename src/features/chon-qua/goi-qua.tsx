@@ -8,7 +8,7 @@ import type { MonHien } from "./bo-mon";
 import { useQua } from "./kho";
 
 /**
- * Hiệu ứng gói quà: bấm chọn món thì món bay vào hộp, nắp đóng, chiếc nơ hiện cùng tên người nhận rồi tất cả tự tan.
+ * Hiệu ứng gói quà: bấm chọn bộ thì ba món bay vào hộp, nắp đóng, chiếc nơ hiện cùng tên người nhận rồi tất cả tự tan.
  * Chỉ là hình vui của web, shop không bán hộp hay nơ (ADR-005, ADR-006). Chuyển động nằm hết ở CSS (lớp .goi).
  */
 

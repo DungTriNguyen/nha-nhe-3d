@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { boMon, linkQua, maQua, tienQua, xetMon } from "@/domain/chon-qua";
+import { boHetMon, linkQua, maQua, tienQua, xetMon } from "@/domain/chon-qua";
 import { dinhDangTien } from "@/domain/gia";
 import { duongTheo, tachNgonNgu } from "@/domain/ngon-ngu";
 import { soanTinQua } from "@/domain/tin-nhan";
@@ -91,21 +91,8 @@ function NoiDung() {
                   <HinhMon mon={m} sizes="72px" trangTri />
                 </span>
               </span>
-              <div className="flex items-start justify-between gap-2">
-                <p>
-                  <b className="block font-semibold">{m.ten}</b>
-                  <span className="tabular-nums">{dinhDangTien(m.gia, nn)}</span>
-                </p>
-                <button
-                  type="button"
-                  className="nut-tron -mt-2 -mr-2"
-                  aria-label={t.bo(m.ten)}
-                  onClick={() => doi(boMon(qua, m.slug))}
-                >
-                  <BieuTuong ten="x" className="size-5" />
-                </button>
-              </div>
-              <div className="col-span-2">
+              <div className="grid gap-2">
+                <b className="font-semibold">{m.ten}</b>
                 <ChuMon mon={m} chon={x} />
               </div>
             </li>
@@ -136,7 +123,7 @@ function NoiDung() {
       </div>
       <div className="border-t border-ke pt-4">
         <p className="flex items-baseline justify-between gap-4 text-[1.15rem]">
-          {t.tamTinh} <b className="text-[1.5rem] tabular-nums">{dinhDangTien(tienQua(qua, ds), nn)}</b>
+          {t.tamTinhBo} <b className="text-[1.5rem] tabular-nums">{dinhDangTien(tienQua(qua, ds), nn)}</b>
         </p>
         <p className="text-phu">
           {t.chuaGiao}. {t.khongHop}
@@ -152,6 +139,11 @@ function NoiDung() {
       >
         {t.chepLink}
       </button>
+      {mon.length > 0 && (
+        <button type="button" className="nut nut-vien" onClick={() => doi(boHetMon(qua))}>
+          {t.boBo}
+        </button>
+      )}
       <p role="status" className="break-all empty:hidden">
         {bao}
       </p>

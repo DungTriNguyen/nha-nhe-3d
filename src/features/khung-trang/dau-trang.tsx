@@ -14,14 +14,14 @@ export function DauTrang({ nn, bo, dip }: { nn: NgonNgu; bo: BoDayDu[]; dip: Dip
   const chu = chuTheo(nn);
   const { dau } = chu.chung;
   const ngang = [
-    { ten: dau.mon, href: "/#mon" },
     { ten: dau.tangAi, href: "/#tang-ai" },
+    { ten: dau.mon, href: "/#mon" },
     { ten: dau.dip, href: "/#dip" },
     { ten: dau.hoiDap, href: "/#hoi-dap" },
   ];
   const doc = [
-    ngang[0]!,
     ...bo.map((b) => ({ ten: b.ten, href: `/qua/${b.slug}` })),
+    ngang[1]!,
     ...dip.map((d) => ({ ten: d.ten, href: `/dip/${d.slug}` })),
     ngang[3]!,
   ];

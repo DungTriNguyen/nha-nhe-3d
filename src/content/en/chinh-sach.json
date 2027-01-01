@@ -7,7 +7,7 @@
         "de": "Price and delivery fee",
         "y": [
           {
-            "chu": "Prices on this site are per item and do not include delivery."
+            "chu": "Prices on this site are for the whole set of three and do not include delivery."
           },
           {
             "chu": "We tell you the delivery fee in the chat before you pay a deposit."
@@ -16,7 +16,7 @@
             "chu": "You pay exactly what the carrier charges, with nothing added."
           },
           {
-            "chu": "Item prices are final, with no tax added on top."
+            "chu": "Set prices are final, with no tax added on top."
           }
         ]
       },

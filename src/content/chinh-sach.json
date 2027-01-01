@@ -8,7 +8,7 @@
         "de": "Giá và phí giao",
         "y": [
           {
-            "chu": "Giá ghi trên web là giá từng món, chưa gồm phí giao."
+            "chu": "Giá ghi trên web là giá cả bộ ba món, chưa gồm phí giao."
           },
           {
             "chu": "Shop báo phí giao trong khung chat trước khi bạn cọc."
@@ -18,7 +18,7 @@
             "choDuyet": true
           },
           {
-            "chu": "Giá món là giá cuối cùng, không cộng thêm thuế.",
+            "chu": "Giá bộ là giá cuối cùng, không cộng thêm thuế.",
             "choDuyet": true
           }
         ]

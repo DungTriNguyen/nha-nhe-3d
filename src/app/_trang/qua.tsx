@@ -53,8 +53,9 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
               <p className="max-w-[52ch] text-[1.12rem]">{bo.cauTa}</p>
             </div>
             <div className="hop-dat">
-              <DatMon slug={bo.mon.map((m) => m.slug)} tenMau={nn === "vi" ? bo.tenMau : undefined} />
+              <DatMon bo={bo.slug} tenMau={nn === "vi" ? bo.tenMau : undefined} />
             </div>
+            {bo.demo && <p className="text-[.95rem] text-phu">{chu.bo.chuaInThu}</p>}
             <div className="grid max-w-[62ch] gap-4">
               {bo.moTa.map((d) => (
                 <p key={d}>{d}</p>

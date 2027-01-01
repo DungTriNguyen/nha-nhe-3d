@@ -4,7 +4,7 @@ export type NgonNgu = (typeof NGON_NGU)[number];
 
 export const MAC_DINH: NgonNgu = "vi";
 
-/** Địa chỉ của một trang trong ngôn ngữ đang xem. duong luôn ghi theo bản tiếng Việt, ví dụ /mon/hoa-tulip. */
+/** Địa chỉ của một trang trong ngôn ngữ đang xem. duong luôn ghi theo bản tiếng Việt, ví dụ /mon/hop-tim-xoay. */
 export function duongTheo(nn: NgonNgu, duong: string): string {
   if (nn === MAC_DINH || !duong.startsWith("/")) return duong;
   return `/${nn}${duong.replace(/^\/(?=$|[?#])/, "")}`;

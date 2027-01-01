@@ -56,13 +56,13 @@ export function OTen({ tenMau }: { tenMau?: string }) {
   );
 }
 
-/** Nút đưa khách từ ô tên xuống lưới món. */
-export function NutXuongMon() {
+/** Nút đưa khách từ ô tên xuống các bộ quà. */
+export function NutXuongBo() {
   const t = useChu().chon;
   const ten = useQua().qua.ten.trim();
   return (
-    <a href="#mon" className="nut nut-son max-sm:w-full">
-      {t.chonMonCho(ten)}
+    <a href="#tang-ai" className="nut nut-son max-sm:w-full">
+      {t.chonBoCho(ten)}
     </a>
   );
 }

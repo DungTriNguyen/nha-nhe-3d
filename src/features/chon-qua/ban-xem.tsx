@@ -29,8 +29,8 @@ export function BanXemQua() {
   const nn = useNn();
   const duong = useRouter();
   const [bao, datBao] = useState("");
-  const { ds, doi } = useQua();
-  const qua = docQua(useThamSo(), ds);
+  const { ds, dsBo, doi } = useQua();
+  const qua = docQua(useThamSo(), dsBo);
   useHoaVanTheoLink(qua.ten);
   const link = () => `${location.origin}${duongTheo(nn, linkQua(qua))}`;
 
@@ -50,7 +50,6 @@ export function BanXemQua() {
                   </LienKet>
                   <b className="font-semibold">{m.ten}</b>
                   <span className="text-phu">{dongChu ? t.chuLa(dongChu) : t.deTron}</span>
-                  <span className="tabular-nums">{dinhDangTien(m.gia, nn)}</span>
                 </li>
               );
             })}
@@ -63,7 +62,7 @@ export function BanXemQua() {
         {qua.mon.length > 0 && (
           <>
             <p className="flex items-baseline justify-between text-[1.15rem]">
-              {t.tamTinh} <b className="text-[1.5rem] tabular-nums">{dinhDangTien(tienQua(qua, ds), nn)}</b>
+              {t.tamTinhBo} <b className="text-[1.5rem] tabular-nums">{dinhDangTien(tienQua(qua, ds), nn)}</b>
             </p>
             <p className="-mt-3 text-phu">
               {t.chuaGiao}. {t.ma} <b className="text-chu">{maQua(qua)}</b>.
@@ -100,8 +99,8 @@ export function BanXemQua() {
           </>
         )}
         {!qua.mon.length && (
-          <LienKet href="/#mon" className="nut nut-son">
-            {chu.chung.xemMon}
+          <LienKet href="/#tang-ai" className="nut nut-son">
+            {chu.chung.xemBo}
           </LienKet>
         )}
       </div>

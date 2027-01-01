@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { CHU_TOI_DA, MON_TOI_DA, TEN_TOI_DA } from "./chon-qua";
-import { DIP_HOP, NGUOI_NHAN } from "./goi-y";
+import { CHU_TOI_DA, SO_MON_BO, TEN_TOI_DA } from "./chon-qua";
+import { NGUOI_NHAN } from "./goi-y";
 import type { HoaVanSan } from "./hoa-van";
 
 /** Kiểu và luật dữ liệu của món, bộ quà, dịp. Dữ liệu sai thì build dừng. */
@@ -71,6 +71,7 @@ export const monSchema = z
     luuY: z.array(z.string().min(8)).min(1),
     capNhat: ngaySchema,
     trangThai: z.enum(["nhan-dat", "sap-co"]),
+    /** Phần của món này trong giá bộ. Món không bán lẻ nên web chỉ hiện giá cả bộ. */
     gia: z.number().int().positive(),
     /** Dài, rộng, cao tính bằng mm. */
     kichThuocMm: baChieu,
@@ -83,8 +84,6 @@ export const monSchema = z
     anh: z.array(anhSchema).min(1),
     /** Chưa có thì ô món dùng ảnh chụp đầu tiên. */
     hinh: hinhSchema.optional(),
-    /** Câu chọn quà ở trang chủ dựa vào đây. */
-    hopVoi: z.object({ ai: z.array(z.enum(NGUOI_NHAN)).min(1), dip: z.array(z.enum(DIP_HOP)) }),
     quyenThietKe: z.enum(["tu-ve", "giay-phep-ban"]),
     thietKe: thietKeSchema.optional(),
     ngayInThu: ngaySchema.optional(),
@@ -106,7 +105,7 @@ export const monSchema = z
   });
 export type Mon = z.infer<typeof monSchema>;
 
-/** Bộ quà theo người nhận: vài món hợp nhau, khách lấy cả bộ hoặc lấy lẻ. */
+/** Bộ quà theo người nhận: ba món hợp nhau, chỉ bán cả bộ (ADR-007). */
 export const boSchema = z.object({
   slug: slugSchema,
   ten: z.string().min(2),
@@ -115,7 +114,9 @@ export const boSchema = z.object({
   moTa: z.array(z.string().min(40)).min(1),
   /** Tên ví dụ hiện mờ trong ô nhập khi khách chưa gõ. */
   tenMau: z.string().min(1).max(TEN_TOI_DA),
-  mon: z.array(slugSchema).min(2).max(MON_TOI_DA),
+  /** Câu chọn quà ở trang chủ dựa vào đây. */
+  ai: z.array(z.enum(NGUOI_NHAN)).min(1),
+  mon: z.array(slugSchema).length(SO_MON_BO),
   mau: z.enum(MAU_O),
   dip: z.array(slugSchema).min(1),
   seo: seoSchema,

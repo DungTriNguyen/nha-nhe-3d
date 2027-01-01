@@ -6,6 +6,7 @@ Trả lời chủ shop bằng tiếng Việt. Kế hoạch nằm ở `tai-lieu/k
 - **Repo công khai:** không để kế hoạch, giá vốn, lợi nhuận, nhà cung cấp, thông tin khách và người nhận quà, khóa bí mật.
 - Không bịa đánh giá, số đã bán, chứng nhận, thông số. Dữ liệu mẫu gắn `demo: true`, số đo chưa đo thật gắn `soDoTam: true`.
 - **Shop chỉ bán đồ in 3D** (ADR-005). Không thêm giấy gói, nơ, thẻ giấy hay thiệp vào web.
+- **Chỉ bán theo bộ ba món** (ADR-007). Không thêm nút mua lẻ, không hiện giá riêng của từng món.
 - **Ngày cần, gửi thẳng cho ai** chỉ nằm trên máy khách và trong tin nhắn. Không đưa vào link, mã đối chiếu, hay gửi lên máy chủ.
 - **Giao diện theo bộ nhận diện** (ADR-006): hoa văn in tên, ô màu, thẻ giá treo, tờ lịch bloc. Không chép bố cục hay ảnh từ web khác của chủ shop.
 - Không hỏi số điện thoại, địa chỉ người nhận trên web.
@@ -27,7 +28,7 @@ src/app → src/data → src/content/*.json
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. `chon-qua.ts` giữ luật chọn quà. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống.
 - Chính sách ở `content/chinh-sach.json`, người bán ở `content/nguoi-ban.json`. Dòng chủ shop chưa chốt gắn `choDuyet: true`, trang hiện nhãn "Đề xuất". Còn dòng nào hoặc còn thiếu tên, địa chỉ, mã số thuế thì không bỏ `demo` ở `dieu-khoan.json` được. Sửa trang nào thì sửa `capNhat` trong `trang-thong-tin.ts`.
-- `features/<tên>/`: chỉ dùng qua `index.ts`. `chon-qua` là phần gõ tên, hoa văn và chọn món, `goi-y` là tờ lịch dịp gần nhất và câu chọn quà, `dip` là tờ lịch, `nhan-tin` là hộp thoại nhắn shop.
+- `features/<tên>/`: chỉ dùng qua `index.ts`. `chon-qua` là phần gõ tên, hoa văn và chọn bộ, `goi-y` là tờ lịch dịp gần nhất và câu chọn quà, `dip` là tờ lịch, `nhan-tin` là hộp thoại nhắn shop.
 - `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
 - **Hai ngôn ngữ** (ADR-004): trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai. Sửa chữ tiếng Việt thì sửa luôn `src/content/en/*.json`, `src/shared/config/*.en.ts`.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.

@@ -8,7 +8,7 @@ import { taoKhoNho } from "@/shared/lib/kho-nho";
 
 /** Câu chọn quà khách đang đọc. dip null là chưa đụng tới, khi đó lấy ngày lễ gần nhất. */
 type Cau = Omit<CauChon, "dip"> & { dip: DipCau | null };
-const DAU: Cau = { ai: "me", dip: null, tam: "nao-cung-duoc" };
+const DAU: Cau = { ai: "me", dip: null };
 const kho = taoKhoNho<Cau>(() => DAU);
 
 export const doiCau = (sua: Partial<Cau>) => kho.ghi({ ...kho.doc(), ...sua });

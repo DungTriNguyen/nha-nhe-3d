@@ -12,6 +12,7 @@ import {
   type NguoiBan,
 } from "@/domain/dieu-khoan";
 import { xetMon } from "@/domain/chon-qua";
+import { NGUOI_NHAN } from "@/domain/goi-y";
 import {
   boSchema,
   dipSchema,
@@ -119,6 +120,10 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!b.demo && trong.some((m) => m.demo)) throw new Error(`Bộ ${b.slug}: còn món mẫu thì bộ cũng phải là mẫu`);
     return { ...b, mon: trong, gia: trong.reduce((t, m) => t + m.gia, 0), hoaVan: hoaVanSan(b.tenMau) };
   });
+  const le = dsMon.filter((m) => !dsBo.some((b) => b.mon.includes(m.slug)));
+  if (le.length) throw new Error(`Món không nằm trong bộ quà nào nên không mua được: ${le.map((m) => m.slug)}`);
+  const thieuBo = NGUOI_NHAN.filter((ai) => !dsBo.some((b) => b.ai.includes(ai)));
+  if (thieuBo.length) throw new Error(`Chưa có bộ quà nào cho: ${thieuBo.join(", ")}`);
   const dipDayDu = dsDip
     .map((d): DipDayDu => {
       const hop = boDayDu.filter((b) => b.dip.includes(d.slug));

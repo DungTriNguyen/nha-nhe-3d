@@ -46,7 +46,7 @@ async function main() {
       ten: "trang-chu",
       mau: "hong",
       hoaVan: "Mẹ",
-      mon: ["binh-hoa-trai-tim", "hoa-tulip", "hop-tim-van-song"].map(tim),
+      mon: ["lot-ly-hoa-cuc", "gia-de-kinh", "hop-tim-xoay"].map(tim),
     },
     ...mon.map((m) => ({ ten: `mon-${m.slug}`, mau: m.hinh?.mau ?? "mo", hoaVan: "Mẹ", mon: [m] })),
     ...bo.map((b) => ({ ten: `qua-${b.slug}`, mau: b.mau, hoaVan: b.tenMau, mon: b.mon.slice(0, 3).map(tim) })),

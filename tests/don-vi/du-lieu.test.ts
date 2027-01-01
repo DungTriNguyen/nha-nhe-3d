@@ -2,18 +2,17 @@ import { describe, expect, it } from "vitest";
 import { duLieuThoVi, getKho, taoKho } from "@/data";
 import bo from "@/content/bo.json";
 import dip from "@/content/dip.json";
-import { tienQua, themMon, xetMon } from "@/domain/chon-qua";
-import { taoBoMon } from "@/features/chon-qua";
+import { chonBo, SO_MON_BO, tienQua, xetMon } from "@/domain/chon-qua";
+import { taoBoMon, taoDsBo } from "@/features/chon-qua";
 
 const k = getKho("vi");
 
 describe("dữ liệu món và bộ quà", () => {
   it("tên mẫu vừa mọi món trong bộ, và giá trên trang bằng tổng tiền khi chọn cả bộ", async () => {
     const ds = taoBoMon(await k.dsMon());
-    for (const b of await k.dsBo()) {
-      const slug = b.mon.map((m) => m.slug);
-      const { qua, thua } = themMon({ ten: b.tenMau, mon: [] }, slug, ds);
-      expect(thua).toEqual([]);
+    for (const b of taoDsBo(await k.dsBo())) {
+      const qua = chonBo({ ten: (await k.bo(b.slug))!.tenMau, mon: [] }, b);
+      expect(qua.mon).toHaveLength(SO_MON_BO);
       expect(tienQua(qua, ds)).toBe(b.gia);
       for (const x of qua.mon)
         expect([
@@ -25,6 +24,14 @@ describe("dữ liệu món và bộ quà", () => {
           ),
         ]).toEqual([x.slug, null]);
     }
+  });
+  it("món nào cũng chỉ nằm trong một bộ, vì shop không bán lẻ", async () => {
+    const trong = (await k.dsBo()).flatMap((b) => b.mon.map((m) => m.slug)).sort();
+    expect(trong).toEqual((await k.dsMon()).map((m) => m.slug).sort());
+  });
+  it("mỗi mẫu in chỉ dùng cho một món", async () => {
+    const link = (await k.dsMon()).flatMap((m) => m.thietKe?.link ?? []);
+    expect(new Set(link).size).toBe(link.length);
   });
   it("bốn dịp có trang riêng, bộ hợp nhất đứng đầu", async () => {
     const dau = Object.fromEntries((await k.dsDip()).map((d) => [d.slug, d.bo[0]!.slug]));

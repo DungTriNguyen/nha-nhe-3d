@@ -10,10 +10,10 @@ const CAU = {
       ten ? `Chào shop, mình muốn đặt quà in 3D tặng ${ten}:` : "Chào shop, mình muốn đặt quà in 3D:",
     chu: (chu: string) => `chữ "${chu}"`,
     tron: "để trơn, không có chữ",
-    chuaChon: "Mình chưa chọn món, nhờ shop gợi ý.",
+    chuaChon: "Mình chưa chọn bộ nào, nhờ shop gợi ý.",
     ngay: "Cần trước",
     guiThang: "Gửi thẳng người nhận, không kèm giá. Mình trả đủ trước.",
-    tong: "Tạm tính",
+    tong: "Tạm tính cả bộ",
     chua: "chưa gồm phí giao",
     ma: "Mã đối chiếu",
     xem: "Xem lại",
@@ -27,7 +27,7 @@ const CAU = {
     chuaChon: "I have not picked anything yet, please suggest something.",
     ngay: "Needed by",
     guiThang: "Ship straight to the recipient, no price inside. I pay in full first.",
-    tong: "Estimate",
+    tong: "Estimate for the set",
     chua: "delivery not included",
     ma: "Reference code",
     xem: "See the gift",
@@ -39,13 +39,12 @@ const CAU = {
 export const TIN_MO: Record<NgonNgu, { chung: string; nhieu: string }> = {
   vi: {
     chung: "Chào shop, mình muốn hỏi về ",
-    nhieu:
-      "Chào shop, mình muốn đặt nhiều món, mỗi món một tên.\nSố lượng: \nDịp: \nCần trước ngày: \nMón mình thích: ",
+    nhieu: "Chào shop, mình muốn đặt nhiều bộ quà, mỗi bộ một tên.\nSố bộ: \nDịp: \nCần trước ngày: \nBộ mình thích: ",
   },
   en: {
     chung: "Hi, I have a question about ",
     nhieu:
-      "Hi, I would like several items, each with its own name.\nHow many: \nOccasion: \nNeeded by: \nItems I like: ",
+      "Hi, I would like several gift sets, each with its own name.\nHow many sets: \nOccasion: \nNeeded by: \nThe set I like: ",
   },
 };
 
@@ -56,7 +55,7 @@ export function soanTinQua(qua: Qua, rieng: RiengTu, ds: readonly MonBan[], link
     const m = ds.find((y) => y.slug === x.slug);
     if (!m) return [];
     const chu = m.khac ? chuTrenMon(qua, x) : "";
-    return `${m.ten} (${m.ma}), ${chu ? c.chu(chu) : c.tron}, ${dinhDangTien(m.gia, nn)}`;
+    return `${m.ten} (${m.ma}), ${chu ? c.chu(chu) : c.tron}`;
   });
   const them = [
     ...(/^\d{4}-\d{2}-\d{2}$/.test(rieng.ngay) ? [`${c.ngay} ${ngayDu(rieng.ngay, nn)}.`] : []),
