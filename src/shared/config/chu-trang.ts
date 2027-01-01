@@ -9,6 +9,22 @@ export const chuTrangVi = {
     tieuDe: "Xem lại phần quà",
     moTa: "Phần quà bạn vừa mở từ link: tên người nhận, các món in 3D, chữ trên từng món và mã đối chiếu để nhắn shop cho đúng.",
   },
+  chinhSach: {
+    capNhat: (ngay: string) => `Cập nhật ${ngay}`,
+    deXuat: "Đề xuất",
+    deXuatTa: "Shop chưa mở bán. Dòng nào gắn nhãn “Đề xuất” là shop còn cân nhắc, chưa phải cam kết.",
+  },
+  lienHe: {
+    kenhDe: "Nhắn shop",
+    kenhTa: "Web soạn sẵn lời nhắn, bạn chép rồi dán vào khung chat.",
+    nguoiBanDe: "Người bán",
+    ten: "Tên",
+    diaChi: "Địa chỉ",
+    maSoThue: "Mã số thuế",
+    dienThoai: "Điện thoại",
+    email: "Email",
+    dangCapNhat: "Đang cập nhật",
+  },
   nguonMau: {
     tieuDe: "Nguồn mẫu và ảnh",
     moDau:

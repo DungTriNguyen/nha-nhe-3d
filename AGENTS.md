@@ -26,6 +26,7 @@ src/app → src/data → src/content/*.json
 
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. `chon-qua.ts` giữ luật chọn quà. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống.
+- Chính sách ở `content/chinh-sach.json`, người bán ở `content/nguoi-ban.json`. Dòng chủ shop chưa chốt gắn `choDuyet: true`, trang hiện nhãn "Đề xuất". Còn dòng nào hoặc còn thiếu tên, địa chỉ, mã số thuế thì không bỏ `demo` ở `dieu-khoan.json` được. Sửa trang nào thì sửa `capNhat` trong `trang-thong-tin.ts`.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `chon-qua` là phần gõ tên, hoa văn và chọn món, `goi-y` là tờ lịch dịp gần nhất và câu chọn quà, `dip` là tờ lịch, `nhan-tin` là hộp thoại nhắn shop.
 - `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
 - **Hai ngôn ngữ** (ADR-004): trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai. Sửa chữ tiếng Việt thì sửa luôn `src/content/en/*.json`, `src/shared/config/*.en.ts`.
