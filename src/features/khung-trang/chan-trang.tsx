@@ -47,7 +47,7 @@ export function ChanTrang({ nn, mon, bo, dip, rongTen }: Props) {
           <p className="col-span-2 max-w-[34ch] text-[1.1rem] lg:col-span-1">{chu.chan.gioiThieu}</p>
           <Cot
             de={chu.chan.qua}
-            ds={[{ ten: chu.chan.tatCa, href: "/#mon" }, ...toi("/qua", bo), ...toi("/dip", dip)]}
+            ds={[...toi("/qua", bo), { ten: chu.chan.tatCa, href: "/#mon" }, ...toi("/dip", dip)]}
           />
           <Cot
             de={chu.chan.shop}

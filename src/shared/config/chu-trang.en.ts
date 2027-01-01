@@ -3,7 +3,7 @@ import type { ChuTrang } from "./chu-trang";
 /** Bản tiếng Anh của chu-trang.ts. */
 export const chuTrangEn: ChuTrang = {
   trangChu: {
-    moTa: "3D printed gifts with the name of the recipient: heart vase, tulip, rose heart box, name tags, keychains. Type a name, pick items and message us.",
+    moTa: "3D printed gift sets of three with the name of the recipient, for your mum, partner, teacher or colleague. Type a name, pick a set and message us.",
   },
   xemQua: {
     tieuDe: "Your gift list",

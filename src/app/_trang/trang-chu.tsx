@@ -2,7 +2,7 @@ import type { MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { TIN_MO } from "@/domain/tin-nhan";
 import { bayGio, getKho } from "@/data";
-import { CauNenTen, LuoiMon, NutXuongMon, OTen } from "@/features/chon-qua";
+import { CauNenTen, LuoiMon, NutXuongBo, OTen } from "@/features/chon-qua";
 import { CauChon, DipGan } from "@/features/goi-y";
 import { NutNhan } from "@/features/nhan-tin";
 import { thuongHieu } from "@/shared/config/brand";
@@ -38,28 +38,28 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
   const chu = chuTheo(nn);
   const t = chu.trangChu;
   const [mon, bo, dip, hoi] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip(), kho.hoiDap()]);
-  const [binh, hop, hoa] = ["binh-hoa-trai-tim", "hop-tim-hoa-hong", "hoa-tulip"].map((s) => hinhCua(mon, s));
-  const [moc, the] = ["moc-khoa-ten", "the-ten"].map((s) => hinhCua(mon, s));
+  const [chinh, phai, tren] = ["lot-ly-hoa-cuc", "hop-tim-xoay", "gia-de-kinh"].map((s) => hinhCua(mon, s));
+  const [nhieu1, nhieu2] = ["chan-dung-anh", "lich-de-ban"].map((s) => hinhCua(mon, s));
   const luc = bayGio();
 
   return (
     <>
       <JsonLd data={shopLd(nn)} />
       <JsonLd data={webLd(nn)} />
-      <JsonLd data={danhSachLd("/mon", mon, nn)} />
+      <JsonLd data={danhSachLd("/qua", bo, nn)} />
       <section data-mau="sau" className="mo-dau">
         <div className="mo-chu">
           <h1>{t.tieuDe}</h1>
           <p>{t.ta}</p>
           <OTen />
-          <NutXuongMon />
+          <NutXuongBo />
         </div>
         <div className="mo-canh">
           <span className="mo-to hoa-van" aria-hidden="true" />
-          <Anh anh={hoa!} sizes="(min-width: 1024px) 14vw, 26vw" className="mo-hoa" />
-          <Anh anh={binh!} sizes="(min-width: 1024px) 30vw, 56vw" uuTien className="mo-binh" />
-          <Anh anh={hop!} sizes="(min-width: 1024px) 42vw, 72vw" className="mo-hop" />
-          <NhanAnh loai={binh!.loai} chu={chu} />
+          <Anh anh={tren!} sizes="(min-width: 1024px) 24vw, 40vw" className="mo-tren" />
+          <Anh anh={chinh!} sizes="(min-width: 1024px) 32vw, 54vw" uuTien className="mo-chinh" />
+          <Anh anh={phai!} sizes="(min-width: 1024px) 32vw, 56vw" className="mo-phai" />
+          <NhanAnh loai={chinh!.loai} chu={chu} />
         </div>
       </section>
 
@@ -73,14 +73,14 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         <CauChon lucDung={luc} />
       </section>
 
-      <section id="mon" className="bien doan">
-        <DauDoan de={t.mon} ta={<CauNenTen />} />
-        <LuoiMon />
-      </section>
-
-      <section id="tang-ai" className="bien pb-[clamp(64px,8.4vw,128px)]">
+      <section id="tang-ai" className="bien doan">
         <DauDoan de={t.tangAi} ta={t.tangAiTa} />
         <LuoiBo ds={bo} nn={nn} />
+      </section>
+
+      <section id="mon" className="bien pb-[clamp(64px,8.4vw,128px)]">
+        <DauDoan de={t.mon} ta={<CauNenTen />} />
+        <LuoiMon />
       </section>
 
       <section className="dai-nhieu">
@@ -92,9 +92,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           </NutNhan>
         </div>
         <div className="nhieu-canh">
-          <Anh anh={moc!} sizes="(min-width: 1024px) 36vw, 70vw" trangTri className="nhieu-moc" />
-          <Anh anh={the!} sizes="(min-width: 1024px) 34vw, 64vw" trangTri className="nhieu-the" />
-          <NhanAnh loai={moc!.loai} chu={chu} />
+          <Anh anh={nhieu1!} sizes="(min-width: 1024px) 36vw, 70vw" trangTri className="nhieu-mot" />
+          <Anh anh={nhieu2!} sizes="(min-width: 1024px) 34vw, 64vw" trangTri className="nhieu-hai" />
+          <NhanAnh loai={nhieu1!.loai} chu={chu} />
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { dienSo, dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "@/domain/dieu-khoan";
 import { xetMon } from "@/domain/chon-qua";
+import { NGUOI_NHAN } from "@/domain/goi-y";
 import {
   boSchema,
   dipSchema,
@@ -89,6 +90,10 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!b.demo && trong.some((m) => m.demo)) throw new Error(`Bộ ${b.slug}: còn món mẫu thì bộ cũng phải là mẫu`);
     return { ...b, mon: trong, gia: trong.reduce((t, m) => t + m.gia, 0), hoaVan: hoaVanSan(b.tenMau) };
   });
+  const le = dsMon.filter((m) => !dsBo.some((b) => b.mon.includes(m.slug)));
+  if (le.length) throw new Error(`Món không nằm trong bộ quà nào nên không mua được: ${le.map((m) => m.slug)}`);
+  const thieu = NGUOI_NHAN.filter((ai) => !dsBo.some((b) => b.ai.includes(ai)));
+  if (thieu.length) throw new Error(`Chưa có bộ quà nào cho: ${thieu.join(", ")}`);
   const dipDayDu = dsDip
     .map((d): DipDayDu => ({ ...d, anhBia: anh(d.anhBia), bo: boDayDu.filter((b) => b.dip.includes(d.slug)) }))
     .filter((d) => d.bo.length >= BO_TOI_THIEU);

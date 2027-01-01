@@ -1,6 +1,6 @@
 # gift-3d
 
-Web bán quà in 3D có tên người nhận. Khách gõ tên, hoa văn cả trang in tên đó, rồi chọn món, sửa chữ trên từng món và nhắn tin cho shop để chốt. Không giỏ hàng, không thanh toán.
+Web bán quà in 3D có tên người nhận. Khách gõ tên, hoa văn cả trang in tên đó, rồi chọn một bộ ba món, sửa chữ trên từng món và nhắn tin cho shop để chốt. Không giỏ hàng, không thanh toán.
 
 **Trạng thái:** bản chạy thử. Có trang chủ, 12 trang món, bốn bộ quà theo người nhận, trang 20/10, trang xem lại phần quà, nguồn mẫu; tiếng Việt và tiếng Anh; giao diện sáng và tối. Món, giá, số đo còn là số tạm nên mọi trang đang chặn Google.
 
@@ -41,8 +41,8 @@ Chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sa
 
 | Tệp | Có gì |
 |---|---|
-| `mon.json` | Món in 3D: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `hopVoi`: hợp với ai, dịp nào. Thứ tự trong tệp là thứ tự trên trang chủ |
-| `bo.json` | Bộ quà theo người nhận: tên mẫu, các món trong bộ, màu ô |
+| `mon.json` | Món in 3D: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `gia`: phần cộng vào giá bộ, không hiện riêng. Thứ tự trong tệp là thứ tự trên trang chủ |
+| `bo.json` | Bộ quà theo người nhận: tên mẫu, hợp với ai (`ai`), đúng ba món trong bộ, màu ô |
 | `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt. Đủ ba bộ quà mới hiện |
 | `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình |
 

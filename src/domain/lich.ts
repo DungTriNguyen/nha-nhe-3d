@@ -146,6 +146,10 @@ export function leSapToi(luc: number, so: number): LeSapToi[] {
     .slice(0, so);
 }
 
+/** Hạn nhắn shop của một ngày lễ, lần gần nhất còn kịp đặt. */
+export const hanNhanLe = (le: NgayTang, luc: number): string =>
+  leSapToi(luc, NGAY_TANG.length * 2).find((x) => x.le === le)!.nhanTruoc;
+
 /**
  * Qua ngày lễ thì tính sang lần kế tiếp, để trang dịp dùng mãi mà không phải sửa ngày mỗi năm. Ngày mở và hạn đặt
  * dời theo đúng số ngày đó. Dịp không nằm trong NGAY_TANG thì giữ nguyên ngày đã ghi.

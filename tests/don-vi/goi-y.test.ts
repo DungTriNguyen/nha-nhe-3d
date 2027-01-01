@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { getKho } from "@/data";
-import { DIP_CAU, goiY, NGUOI_NHAN, TAM_GIA } from "@/domain/goi-y";
+import { goiY, NGUOI_NHAN } from "@/domain/goi-y";
+import { hanNhanLe } from "@/domain/lich";
 
 describe("câu chọn quà", async () => {
-  const ds = await getKho("vi").dsMon();
-  it("hợp người nhận đứng trước, hợp dịp xếp cao hơn", () => {
-    const g = goiY(ds, { ai: "me", dip: "8-3", tam: "nao-cung-duoc" });
-    expect(g.map((m) => m.slug)).toEqual(["binh-hoa-trai-tim", "hop-tim-hoa-hong", "the-ten-vien-hoa"]);
+  const ds = await getKho("vi").dsBo();
+  it("tặng ai thì ra đúng bộ hợp với người đó", () => {
+    expect(NGUOI_NHAN.map((ai) => [ai, goiY(ds, ai).slug])).toEqual([
+      ["me", "cho-me"],
+      ["ba", "cho-thay-co"],
+      ["nguoi-yeu", "cho-nguoi-yeu"],
+      ["ban", "cho-dong-nghiep"],
+      ["thay-co", "cho-thay-co"],
+      ["dong-nghiep", "cho-dong-nghiep"],
+    ]);
   });
-  it("không bao giờ gợi ý món ngoài tầm giá", () => {
-    expect(goiY(ds, { ai: "nguoi-yeu", dip: "valentine", tam: "duoi-100" }).every((m) => m.gia < 100_000)).toBe(true);
-    expect(goiY(ds, { ai: "ban", dip: "tet", tam: "tren-200" }).every((m) => m.gia >= 200_000)).toBe(true);
-  });
-  it("câu nào cũng ra đủ ba món", () => {
-    for (const ai of NGUOI_NHAN)
-      for (const dip of DIP_CAU) for (const tam of TAM_GIA) expect(goiY(ds, { ai, dip, tam })).toHaveLength(3);
-  });
-  it("ai cũng có ít nhất ba món hợp", () => {
-    for (const ai of NGUOI_NHAN) expect(ds.filter((m) => m.hopVoi.ai.includes(ai)).length).toBeGreaterThanOrEqual(3);
+  it("hạn nhắn shop là lần lễ gần nhất còn kịp, qua hạn thì sang năm sau", () => {
+    expect(hanNhanLe("20-10", Date.parse("2027-10-10T03:00:00Z"))).toBe("2027-10-10");
+    expect(hanNhanLe("20-10", Date.parse("2027-10-11T03:00:00Z"))).toBe("2028-10-10");
   });
 });

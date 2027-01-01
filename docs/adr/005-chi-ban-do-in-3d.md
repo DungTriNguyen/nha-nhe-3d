@@ -1,6 +1,6 @@
 # ADR-005: Chỉ bán đồ in 3D, bỏ hộp quà giấy
 
-- **Trạng thái:** Đã chấp nhận, 30/12/2026. Chủ shop quyết định.
+- **Trạng thái:** Đã chấp nhận, 30/12/2026. Chủ shop quyết định. Phần lấy lẻ ở điều 3 và điều 4 thay bằng ADR-007.
 
 ## Bối cảnh
 

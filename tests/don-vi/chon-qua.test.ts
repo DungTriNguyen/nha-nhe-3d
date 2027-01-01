@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  boDangChon,
+  boHetMon,
   catChu,
+  chonBo,
   docQua,
   linkQua,
   maQua,
-  MON_TOI_DA,
   QUA_TRONG,
   RIENG_TU_TRONG,
   thamSoQua,
-  themMon,
   tienQua,
   xetMon,
   type Qua,
@@ -22,15 +23,10 @@ const mon = (slug: string, gia: number, toiDa: number | null = 10) => ({
   gia,
   khac: toiDa === null ? null : { toiDa },
 });
-const ds = [
-  mon("binh", 220000),
-  mon("tulip", 85000, 6),
-  mon("dua", 90000, null),
-  mon("nho", 10000),
-  mon("a", 1),
-  mon("b", 1),
-  mon("c", 1),
-];
+const ds = [mon("binh", 220000), mon("tulip", 85000, 6), mon("dua", 90000, null), mon("nho", 10000)];
+const hoa = { slug: "hoa", mon: ["binh", "tulip"] };
+const khac = { slug: "khac", mon: ["dua", "nho"] };
+const dsBo = [hoa, khac];
 const qua: Qua = {
   ten: "Mẹ",
   mon: [
@@ -39,16 +35,22 @@ const qua: Qua = {
   ],
 };
 
-describe("thêm món", () => {
-  it("món đã có thì giữ nguyên chữ riêng, món lạ thì bỏ qua", () => {
-    const moi = themMon(qua, ["tulip", "khong-co", "nho"], ds);
-    expect(moi.qua.mon).toEqual([...qua.mon, { slug: "nho", chu: null }]);
-    expect(moi.thua).toEqual([]);
+describe("chọn bộ", () => {
+  it("chọn bộ nào thì có đủ món của đúng bộ đó, bộ cũ được thay hẳn", () => {
+    const moi = chonBo(qua, khac);
+    expect(moi).toEqual({
+      ten: "Mẹ",
+      mon: [
+        { slug: "dua", chu: null },
+        { slug: "nho", chu: null },
+      ],
+    });
+    expect(boDangChon(moi, dsBo)).toBe(khac);
   });
-  it("quá số món thì trả lại phần thừa để báo, không tự bỏ im lặng", () => {
-    const moi = themMon(qua, ["dua", "nho", "a", "b", "c"], ds);
-    expect(moi.qua.mon).toHaveLength(MON_TOI_DA);
-    expect(moi.thua).toEqual(["c"]);
+  it("chọn lại bộ đang có thì giữ chữ riêng, bỏ bộ thì giữ tên", () => {
+    expect(chonBo(qua, hoa)).toEqual(qua);
+    expect(boHetMon(qua)).toEqual({ ten: "Mẹ", mon: [] });
+    expect(boDangChon(boHetMon(qua), dsBo)).toBeUndefined();
   });
 });
 
@@ -77,11 +79,17 @@ describe("phần quà thành link và ngược lại", () => {
     for (const q of [
       qua,
       { ...qua, ten: "Bà Ngoại Út" },
-      { ten: "Mẹ", mon: [{ slug: "binh", chu: "Mẹ của bé Na nhé" }] },
-      { ten: "", mon: [{ slug: "tulip", chu: "" }] },
+      chonBo({ ten: "", mon: [] }, khac),
+      {
+        ten: "Mẹ",
+        mon: [
+          { slug: "binh", chu: "Mẹ của bé Na nhé" },
+          { slug: "tulip", chu: "" },
+        ],
+      },
       QUA_TRONG,
     ]) {
-      const lai = docQua(thamSoQua(q), ds);
+      const lai = docQua(thamSoQua(q), dsBo);
       expect(lai).toEqual(q);
       expect(maQua(lai)).toBe(maQua(q));
     }
@@ -91,15 +99,19 @@ describe("phần quà thành link và ngược lại", () => {
     expect(maQua({ ...qua, ten: "Me" })).not.toBe(maQua(qua));
     expect(maQua(qua)).toMatch(/^[0-9A-HJKMNP-TV-Z]{4}$/);
   });
+  it("link có món lẻ, thừa món, hay món của hai bộ thì không nhận, vì shop chỉ bán cả bộ", () => {
+    for (const m of ["binh", "binh.tulip.nho", "binh.nho", "tulip.binh", "binh.binh", "khong-co.tulip"])
+      expect(docQua(`?ten=An&mon=${m}`, dsBo)).toEqual({ ten: "An", mon: [] });
+  });
   it("giá trị lạ thì bỏ, không làm hỏng trang", () => {
-    const la = docQua(`?ten=${"<b>".repeat(50)}&mon=binh.binh.khong-co.tulip&chu4=An`, ds);
+    const la = docQua(`?ten=${"<b>".repeat(50)}&mon=binh.tulip&chu2=An&chu4=Lạ`, dsBo);
     expect([...la.ten].length).toBeLessThanOrEqual(14);
     expect(la.mon).toEqual([
       { slug: "binh", chu: null },
       { slug: "tulip", chu: "An" },
     ]);
-    expect(docQua("", ds)).toEqual(QUA_TRONG);
-    expect(docQua("?%E0%A4%A", ds)).toEqual(QUA_TRONG);
+    expect(docQua("", dsBo)).toEqual(QUA_TRONG);
+    expect(docQua("?%E0%A4%A", dsBo)).toEqual(QUA_TRONG);
   });
 });
 
@@ -110,16 +122,18 @@ describe("tiền và lời nhắn", () => {
     const tin = soanTinQua(qua, rieng, ds, "https://vi.du/xem-qua", "vi");
     for (const x of [
       "tặng Mẹ",
-      '1. binh (P5-01), chữ "Mẹ", 220.000đ',
+      '1. binh (P5-01), chữ "Mẹ"',
       'chữ "Mẹ ơi"',
       "Cần trước 18/10/2027.",
       "không kèm giá",
-      "Tạm tính: 305.000đ, chưa gồm phí giao.",
+      "Tạm tính cả bộ: 305.000đ, chưa gồm phí giao.",
       `Mã đối chiếu: ${maQua(qua)}`,
       "https://vi.du/xem-qua",
     ])
       expect(tin).toContain(x);
     expect(tin).not.toMatch(/giấy|nơ|thiệp/);
+    // Giá từng món không hiện, để khách khỏi nghĩ mua lẻ được.
+    expect(tin).not.toContain("220.000đ");
   });
   it("bản tiếng Anh không lẫn tiếng Việt", () => {
     const tin = soanTinQua({ ten: "Grace", mon: [] }, RIENG_TU_TRONG, ds, "x", "en");

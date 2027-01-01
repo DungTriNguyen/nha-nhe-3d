@@ -3,19 +3,19 @@
 import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { docQua, QUA_TRONG, RIENG_TU_TRONG, thamSoQua, type Qua, type RiengTu } from "@/domain/chon-qua";
 import { taoKhoNho, type KhoNho } from "@/shared/lib/kho-nho";
-import type { MonHien } from "./bo-mon";
+import type { BoHien, MonHien } from "./bo-mon";
 
 /** Phần quà đang chọn, nhớ trên máy khách và dùng chung cho mọi trang. Không gửi đi đâu. */
 type DangChon = { qua: Qua; rieng: RiengTu };
 const KHOA = "p5-qua";
 const TRONG: DangChon = { qua: QUA_TRONG, rieng: RIENG_TU_TRONG };
 
-function docMay(ds: MonHien[]): DangChon {
+function docMay(dsBo: BoHien[]): DangChon {
   try {
     const luu = JSON.parse(localStorage.getItem(KHOA) ?? "null") as Record<string, unknown> | null;
     if (!luu || typeof luu.q !== "string") return TRONG;
     return {
-      qua: docQua(luu.q, ds),
+      qua: docQua(luu.q, dsBo),
       rieng: { ngay: typeof luu.ngay === "string" ? luu.ngay : "", guiThang: luu.guiThang === true },
     };
   } catch {
@@ -36,21 +36,23 @@ let kho: KhoNho<DangChon> | undefined;
 /** Bảng xem lại đang mở hay đóng, nút ở trang nào cũng mở được. */
 export const khoBang = taoKhoNho<boolean>(() => false);
 
-const DsCtx = createContext<MonHien[] | null>(null);
+type Ds = { ds: MonHien[]; dsBo: BoHien[] };
+const DsCtx = createContext<Ds | null>(null);
 
-export function NguonQua({ ds, children }: { ds: MonHien[]; children: ReactNode }) {
-  return <DsCtx value={ds}>{children}</DsCtx>;
+export function NguonQua({ ds, dsBo, children }: Ds & { children: ReactNode }) {
+  const gt = useMemo(() => ({ ds, dsBo }), [ds, dsBo]);
+  return <DsCtx value={gt}>{children}</DsCtx>;
 }
 
-export function useDsMon(): MonHien[] {
-  const ds = useContext(DsCtx);
-  if (!ds) throw new Error("Thành phần này phải nằm trong NguonQua");
-  return ds;
+function useDs(): Ds {
+  const gt = useContext(DsCtx);
+  if (!gt) throw new Error("Thành phần này phải nằm trong NguonQua");
+  return gt;
 }
 
 export function useQua() {
-  const ds = useDsMon();
-  const k = (kho ??= taoKhoNho(() => docMay(ds), luuMay));
+  const { ds, dsBo } = useDs();
+  const k = (kho ??= taoKhoNho(() => docMay(dsBo), luuMay));
   const { qua, rieng } = useSyncExternalStore(k.nghe, k.doc, () => TRONG);
   const viec = useMemo(
     () => ({
@@ -65,5 +67,5 @@ export function useQua() {
     }),
     [k],
   );
-  return { ds, qua, rieng, ...viec };
+  return { ds, dsBo, qua, rieng, ...viec };
 }

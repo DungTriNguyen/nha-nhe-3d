@@ -1,314 +1,66 @@
 {
-  "binh-hoa-trai-tim": {
-    "ten": "Heart vase",
-    "cauTa": "A heart frame stands on the table with a tube for flowers through it. Your message runs along the base.",
-    "viSao": "New flowers any week, and the name stays.",
+  "lot-ly-hoa-cuc": {
+    "ten": "Daisy coaster set",
+    "cauTa": "Six daisy coasters that stack neatly in their own holder.",
+    "viSao": "Out on the table every time she makes tea.",
+    "moTa": [
+      "The petals and centres are printed apart and joined, so each daisy can have its own colour. A slot in the front lets you lift them out one by one.",
+      "The name goes on the side of the holder, where it stays in view on the table."
+    ],
+    "seo": {
+      "tieuDe": "3D printed daisy coasters with a name",
+      "moTa": "Six 3D printed daisy coasters in a holder that carries the name of the recipient. Each flower can have its own colour. A gift for a tea table."
+    },
     "luuY": [
-      "Fresh flowers need a test tube, not included",
-      "The flowers in the photo are the designer's props",
-      "Keep the message under 18 characters for larger letters"
-    ],
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Message along the base"
-    },
-    "anh": [
-      {
-        "ta": "Red heart vase holding a bunch of white and dark red artificial flowers"
-      },
-      {
-        "ta": "Red heart frame with a white tube on a wooden table"
-      },
-      {
-        "ta": "Red heart frame with a yellow tube on a wooden table"
-      }
-    ],
-    "moTa": [
-      "The heart frame stands firmly on a table, with a hexagon tube through the middle for one stem or a small bunch. Dried flowers, artificial ones or the printed tulip go straight in.",
-      "The text runs along the base, so there is room for a name or a short line."
-    ],
-    "seo": {
-      "tieuDe": "Heart vase with a name on it",
-      "moTa": "A 3D printed heart vase with text along the base: a name or a short line up to 17 characters. A gift for your mum or partner, made one at a time."
-    },
-    "hinh": {
-      "ta": "Red heart frame with a pink tube holding white and dark red flowers"
-    }
-  },
-  "hoa-tulip": {
-    "ten": "Tulip",
-    "cauTa": "One tulip that never wilts, with a name on the leaf.",
-    "viSao": "A flower that never wilts. It goes well with the heart vase.",
-    "luuY": ["Stem and leaf have hard edges, not a toy", "Keep out of strong sun so the colour lasts"],
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the leaf"
-    },
-    "anh": [
-      {
-        "ta": "One red tulip with a green leaf, held in front of a grey wall"
-      },
-      {
-        "ta": "The red tulip next to a white daffodil with a yellow centre"
-      },
-      {
-        "ta": "The red tulip from the side, its leaf around the stem"
-      }
-    ],
-    "moTa": [
-      "Petals, stem and leaf are printed in their own colours and put together, so nothing is painted. Use a single stem, or gather a few into a bunch.",
-      "The name is on the leaf, right where the hand holds it."
-    ],
-    "seo": {
-      "tieuDe": "3D printed tulip with a name on the leaf",
-      "moTa": "A 3D printed tulip that never wilts, with a name of up to 10 characters on the leaf. Use one stem or a bunch, it fits the heart vase."
-    },
-    "hinh": {
-      "ta": "Red tulip with a green stem and leaf"
-    }
-  },
-  "hop-tim-hoa-hong": {
-    "ten": "Rose heart box",
-    "cauTa": "Half the lid is raised roses, the other half is left plain for a name or a date.",
-    "viSao": "Room for a ring, earrings or a handwritten note.",
-    "luuY": ["Raised petals, clean with a soft brush", "Not for unwrapped food", "Not watertight"],
-    "nhua": "PETG",
-    "khac": {
-      "nhan": "Text on the lid"
-    },
-    "anh": [
-      {
-        "ta": "Three heart boxes in red, blue and white with raised roses, two lids reading Je t'aime and Mi amore"
-      }
-    ],
-    "moTa": [
-      "Raised roses cover half the lid and the other half stays flat for text. The two parts use different colours, so both read clearly.",
-      "It holds a ring, earrings, a small watch or a handwritten note."
-    ],
-    "seo": {
-      "tieuDe": "Rose heart box with a name on the lid",
-      "moTa": "A 3D printed heart box: raised roses on half the lid, a name or a date on the other. Holds a ring, earrings or a note. A gift for your partner."
-    },
-    "hinh": {
-      "ta": "Three heart boxes in red, blue and lilac with roses on the lids"
-    }
-  },
-  "ong-but-to-ong": {
-    "ten": "Honeycomb pen holder",
-    "cauTa": "10 cm tall, hexagon cut-outs, with a solid panel for a name or job title.",
-    "viSao": "Useful on a desk every single day.",
-    "luuY": ["Open walls, it cannot hold water", "Wipe with a damp cloth, keep ink pens capped"],
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the pen holder"
-    },
-    "anh": [
-      {
-        "ta": "White honeycomb pen holder full of pens on a wooden desk"
-      },
-      {
-        "ta": "The empty white pen holder showing its hexagon walls"
-      }
-    ],
-    "moTa": [
-      "The hexagon walls keep it light. One side is solid for the name, which reads from across the desk.",
-      "It is 10 cm tall and stands firmly with pens, scissors and a short ruler."
-    ],
-    "seo": {
-      "tieuDe": "Honeycomb pen holder with a name",
-      "moTa": "A 3D printed honeycomb pen holder with a solid panel for a name or job title, up to 10 characters. A gift for a teacher or colleague."
-    },
-    "hinh": {
-      "ta": "White honeycomb pen holder with five pens"
-    }
-  },
-  "chau-cay-tu-tuoi": {
-    "ten": "Self-watering planter",
-    "cauTa": "Two layers: water outside, soil inside. Top it up through the notch in the rim.",
-    "viSao": "For someone who forgets to water the desk plant.",
-    "luuY": [
-      "Not for plants that like it dry, such as cacti",
-      "Fill up to the notch, not to the brim",
-      "Use a saucer on wooden furniture"
+      "For cold and warm drinks, never a pot or a kettle straight off the heat",
+      "Hand wash in cool water, not dishwasher safe"
     ],
     "nhua": "PETG",
     "khac": {
-      "nhan": "Name on the pot"
+      "nhan": "Name on the holder"
     },
     "anh": [
       {
-        "ta": "Blue and white two-layer planter with ivy on a wooden table"
+        "ta": "Green holder stacked with white daisy coasters with yellow centres"
+      },
+      {
+        "ta": "Six daisy coasters with different coloured centres around a green holder"
+      },
+      {
+        "ta": "Two white daisy coasters, one with a purple centre and one with yellow"
       }
     ],
-    "moTa": [
-      "The soil in the inner pot draws water from the outer one, so you top it up every few days. The notch in the rim shows how much is left.",
-      "It suits pothos, ivy or a small snake plant. The plant in the photo belongs to the designer, you get the pot only."
-    ],
-    "seo": {
-      "tieuDe": "Self-watering planter with a name",
-      "moTa": "A two-layer 3D printed desk planter. The outer pot holds water, so it needs topping up only every few days. Name on the side, up to 16 characters."
-    },
     "hinh": {
-      "ta": "Teal planter with a white insert and an ivy plant"
+      "ta": "Green holder with a white and yellow daisy coaster on top"
     }
   },
-  "gia-dien-thoai": {
-    "ten": "Phone stand",
-    "cauTa": "One folded strip of plastic. Rest your phone on it and watch. The name sits on the front lip.",
-    "viSao": "An easy pick, since everyone has a phone to put on it.",
-    "luuY": ["Thick phone case? Tell us and we widen the slot", "Do not leave it in a closed car at noon"],
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the front lip"
-    },
-    "anh": [
-      {
-        "ta": "One-piece dark grey phone stand on a wooden desk"
-      },
-      {
-        "ta": "The phone stand from the front, with the lip where the name goes"
-      },
-      {
-        "ta": "The phone stand from the back and side"
-      }
-    ],
+  "gia-treo-day-chuyen": {
+    "ten": "Necklace stand",
+    "cauTa": "One post with two rows of round pegs that keep chains from tangling.",
+    "viSao": "No more untangling in the morning, everything is in view.",
     "moTa": [
-      "No hinges and no screws, just rest the phone on it, upright or sideways.",
-      "The name is on the front lip, so it stays visible even with a phone on the stand."
+      "The stand is printed in two parts and glued together. The pegs have round heads that suit fine chains.",
+      "The wide base has room for earrings or a ring. The name goes on the front of the base."
     ],
     "seo": {
-      "tieuDe": "Phone stand with a name",
-      "moTa": "A one-piece 3D printed phone stand with a name of up to 11 characters on the front lip. Holds a phone upright or sideways. An easy gift for a colleague."
+      "tieuDe": "3D printed necklace stand with a name",
+      "moTa": "A 3D printed necklace stand with two rows of pegs, a wide base for earrings and rings, and the name of the recipient on the front. For a dressing table."
     },
-    "hinh": {
-      "ta": "Blue grey phone stand"
-    }
-  },
-  "hop-tim-van-song": {
-    "ten": "Ribbed heart box",
-    "cauTa": "Deep ribs run across the lid. Light it from the side and every line shows.",
-    "viSao": "Small, and a few wrapped sweets make it a gift.",
-    "luuY": ["Dust can settle between the ribs, use a soft brush", "Not watertight", "Keep sweets in their wrappers"],
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the side of the box"
-    },
-    "anh": [
-      {
-        "ta": "Deep pink heart box, the ribbed lid resting on the open body"
-      },
-      {
-        "ta": "Heart box and lid side by side, smooth inside"
-      },
-      {
-        "ta": "Closed heart box with ribs running diagonally across the lid"
-      }
+    "luuY": [
+      "The necklaces in the photo belong to the designer, jewellery is not included",
+      "Made for light chains, heavy beads or bags can tip it over"
     ],
-    "moTa": [
-      "Diagonal ridges cover the whole lid. You can feel them, and they catch the light as you turn the box. The name goes on the side, so the pattern stays whole.",
-      "It fits wrapped sweets, a ring, small earbuds or a folded note."
-    ],
-    "seo": {
-      "tieuDe": "Rippled heart box with a name",
-      "moTa": "A small 3D printed heart box with a rippled lid and a name of up to 13 characters on the side. Holds a ring, wrapped sweets or a folded note."
-    },
-    "hinh": {
-      "ta": "Ribbed plum red heart box with the lid leaning on it"
-    }
-  },
-  "chan-sach-hoa-hong": {
-    "ten": "Rose bookends",
-    "cauTa": "A facing pair of roses keeps your books upright, outlined in colour on a black body.",
-    "viSao": "For someone with a bookshelf and a love of flowers.",
-    "luuY": ["For a long, heavy row, add an anti-slip pad under the base", "Books not included"],
-    "nhua": "Matte PLA",
+    "nhua": "PLA",
     "khac": {
       "nhan": "Name on the base"
     },
     "anh": [
       {
-        "ta": "A facing pair of rose bookends, black with an orange outline"
-      },
-      {
-        "ta": "One rose bookend lying at an angle, showing its depth"
+        "ta": "Black stand with two rows of pegs holding fine necklaces on a pale wooden table"
       }
     ],
-    "moTa": [
-      "Two roses face each other. The base plate slides under the books, so the row holds itself in place.",
-      "The text runs along the base, with room for a full name. The price is for a pair."
-    ],
-    "seo": {
-      "tieuDe": "Rose bookends with a name, one pair",
-      "moTa": "A pair of 3D printed rose bookends with a name of up to 17 characters on the base. A gift for a teacher, or anyone with a bookshelf who loves flowers."
-    },
     "hinh": {
-      "ta": "A pair of rose bookends in orange lines with black edges"
-    }
-  },
-  "the-ten": {
-    "ten": "Name tag",
-    "cauTa": "A white tag with the name raised in black. The hole for a string is already there.",
-    "viSao": "Tie it to a present or a bag, and it is still worth keeping afterwards.",
-    "luuY": [
-      "String not included",
-      "The lettering follows the approval image, not the designer's photo exactly",
-      "Price is for one tag"
-    ],
-    "nhua": "PLA",
-    "khac": {
-      "nhan": "Name on the tag"
-    },
-    "anh": [
-      {
-        "ta": "Four white gift tags with names in black script on a round slice of wood"
-      },
-      {
-        "ta": "Three white tags with handwritten notes in a picture frame with a grey backing"
-      }
-    ],
-    "moTa": [
-      "The name is printed raised in a second colour. You can feel it, and it does not fade like ink on paper.",
-      "Tie it to a bag, a hamper or a plant pot, or set one at each seat for a party."
-    ],
-    "seo": {
-      "tieuDe": "3D printed name tag with raised letters",
-      "moTa": "A white 3D printed tag with the name raised in black, up to 12 characters. Tie it to a present or a bag, or use it as a place card. Order from one."
-    },
-    "hinh": {
-      "ta": "Four white name tags with black letters: Dad, Mom, Mason, Livia"
-    }
-  },
-  "moc-khoa-ten": {
-    "ten": "Name keychain",
-    "cauTa": "The outline follows the letters, so every name has its own shape. Two colours, with a metal ring.",
-    "viSao": "Small, cheap and quick to make. Good for a group, one name each.",
-    "luuY": [
-      "Length depends on the name",
-      "The surface picks up scratches over time, like any keychain",
-      "The lettering follows the approval image, not the designer's photo exactly"
-    ],
-    "nhua": "PETG",
-    "khac": {
-      "nhan": "Name on the keychain"
-    },
-    "anh": [
-      {
-        "ta": "Eight two-colour name keychains with metal rings on black leather"
-      },
-      {
-        "ta": "A pile of name keychains in many colours"
-      }
-    ],
-    "moTa": [
-      "The base prints first and the letters go on top in another colour, so they do not peel like paint.",
-      "For a class or a team, send us the list and each keychain gets its own name."
-    ],
-    "seo": {
-      "tieuDe": "3D printed name keychain in two colours",
-      "moTa": "A PETG name keychain with an outline that follows the letters, in two colours, up to 10 characters. Order one, or send a list of names for a group."
-    },
-    "hinh": {
-      "ta": "Eight name keychains with white letters outlined in green, yellow and purple"
+      "ta": "Black stand hung with fine necklaces"
     }
   },
   "the-ten-vien-hoa": {
@@ -341,36 +93,268 @@
       "ta": "Moss green scalloped tag with the name Magnolia and three white flowers"
     }
   },
-  "danh-dau-sach-meo": {
-    "ten": "Cat bookmark",
-    "cauTa": "Close the book and a cat peeks over the edge. The name sits on the strip among the paw prints.",
-    "viSao": "For someone who reads, or someone who loves cats.",
-    "luuY": ["The strip is thin, do not bend it", "In a very thin book the cat will not stand firmly"],
-    "nhua": "Matte PLA",
+  "hop-tim-xoay": {
+    "ten": "Twisting heart box",
+    "cauTa": "A heart box with a spiral body that opens with a gentle turn.",
+    "viSao": "Opening it is half the fun, and what goes inside is up to you.",
+    "moTa": [
+      "Two layers fit inside each other. Turn the outer one and the inner one slowly appears, with room for a ring, earrings or a few sweets.",
+      "The lid takes a nickname, or the date you met."
+    ],
+    "seo": {
+      "tieuDe": "3D printed twisting heart box with a name",
+      "moTa": "A 3D printed heart box that opens with a twist, with a name or a date on the lid. Room for a ring, earrings or a few sweets for your partner."
+    },
+    "luuY": ["The walls are thin, so do not squeeze it or put weight on it", "What goes inside is not included"],
+    "nhua": "PLA",
     "khac": {
-      "nhan": "Name on the strip"
+      "nhan": "Text on the lid"
     },
     "anh": [
       {
-        "ta": "Black cat head and front paws holding on to the edge of a green book"
-      },
-      {
-        "ta": "Black cat peeking out of the middle of a book"
-      },
-      {
-        "ta": "Black bookmark strip with white paw prints and the cat head on top"
+        "ta": "Two red twisted heart boxes, one open and one with a lid that says I Love You"
       }
     ],
+    "hinh": {
+      "ta": "Two red twisted heart boxes, the lid says I Love You"
+    }
+  },
+  "dau-vo-cuc": {
+    "ten": "Infinity sign for two",
+    "cauTa": "An infinity loop with two hearts and both names where the lines cross.",
+    "viSao": "Two names side by side, wherever it stands.",
     "moTa": [
-      "The cat and the strip are printed separately and clip together. The strip goes between the pages and the cat stays outside.",
-      "It works best with hardcovers and thick notebooks. A short name prints larger."
+      "It sits on a desk or a shelf. Put both names in one line, for example An & Bo.",
+      "The small heart takes a date, like a wedding or the day you met. Add that date to your message."
     ],
     "seo": {
-      "tieuDe": "Cat bookmark with a name",
-      "moTa": "A 3D printed bookmark with a cat peeking over the edge of the book and a name of up to 8 characters on the strip. A small gift for readers."
+      "tieuDe": "3D printed infinity sign with two names",
+      "moTa": "A 3D printed infinity sign with two hearts, both names and a date. It sits on a desk or a shelf. For your partner or a wedding."
     },
+    "luuY": ["Add the date for the small heart to your message", "The letters are fine, wipe with a soft cloth"],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Both names on the loop"
+    },
+    "anh": [
+      {
+        "ta": "White infinity sign with two hearts, the names Jessa & Kat and a date, in front of cardboard"
+      }
+    ],
     "hinh": {
-      "ta": "Black bookmark with a cat head and white paw prints"
+      "ta": "White infinity sign with two hearts and the names Jessa & Kat"
+    }
+  },
+  "chan-dung-anh": {
+    "ten": "Photo stand",
+    "cauTa": "A small foot that holds one instant photo, leaning back a little.",
+    "viSao": "That photo of you two can finally leave the drawer.",
+    "moTa": [
+      "The slot fits instant photos such as Instax or Polaroid. To change the photo, lift it out and drop in another.",
+      "It is small, so short names work best, like Em or Bo."
+    ],
+    "seo": {
+      "tieuDe": "3D printed Instax photo stand with a name",
+      "moTa": "A 3D printed stand for Instax and Polaroid photos with a short name on the front. Small enough for any desk, and you can swap the photo any time."
+    },
+    "luuY": [
+      "One stand per set, the photos shown are not included",
+      "Made for instant photos, thin paper prints may bend"
+    ],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the front"
+    },
+    "anh": [
+      {
+        "ta": "Nine photo stands in several colours on a wooden table, two photos standing behind"
+      },
+      {
+        "ta": "An instant photo standing in a black stand, seen from the side"
+      }
+    ],
+    "hinh": {
+      "ta": "Nine photo stands in white, pink, yellow and teal"
+    }
+  },
+  "gia-de-kinh": {
+    "ten": "Glasses stand",
+    "cauTa": "A face in profile whose nose holds the glasses, on a small tray.",
+    "viSao": "After marking, the glasses have a place to go.",
+    "moTa": [
+      "The glasses rest on the nose, so the lenses never touch the desk. The tray takes a cloth, a ring or keys.",
+      "The name goes on the tray, and the face stays plain."
+    ],
+    "seo": {
+      "tieuDe": "3D printed glasses stand with a name",
+      "moTa": "A 3D printed glasses stand shaped like a face, with a tray for a cloth and the name of a teacher on the base. For anyone who reads or marks a lot."
+    },
+    "luuY": [
+      "The glasses and cloth in the photos are not included",
+      "Fits ordinary frames, large safety goggles will not fit"
+    ],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the tray"
+    },
+    "anh": [
+      {
+        "ta": "White face-shaped stand holding black glasses on a round base on a wooden table"
+      },
+      {
+        "ta": "Glasses stand from the side with a black cloth in the tray"
+      }
+    ],
+    "hinh": {
+      "ta": "White face-shaped stand holding black glasses"
+    }
+  },
+  "gia-doc-sach": {
+    "ten": "Folding book stand",
+    "cauTa": "Holds a book open at the page, tilts to suit, and folds flat for a bag.",
+    "viSao": "Plan a lesson without holding the page down.",
+    "moTa": [
+      "Two wings support the back of the book and two small arms hold the pages. Notches at the back set the angle.",
+      "Folded, it is as flat as a notebook. The name goes on the front bar."
+    ],
+    "seo": {
+      "tieuDe": "3D printed folding book stand with a name",
+      "moTa": "A 3D printed book stand with an adjustable angle and arms that hold the page. It folds flat, and the name of a teacher goes on the front bar."
+    },
+    "luuY": [
+      "It has several hinges, so open and fold it gently",
+      "The books, pen and calliper in the photos are not included"
+    ],
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Name on the front bar"
+    },
+    "anh": [
+      {
+        "ta": "Grey book stand open on a table, two frame wings and a front bar"
+      },
+      {
+        "ta": "The stand holding a thick book open in the middle"
+      },
+      {
+        "ta": "The stand folded flat next to a pen"
+      }
+    ],
+    "hinh": {
+      "ta": "Grey book stand, open"
+    }
+  },
+  "kep-trang-sach": {
+    "ten": "Page holder",
+    "cauTa": "Slip your thumb in and the two wings hold both pages, so you can read with one hand.",
+    "viSao": "That leaves a hand free for coffee.",
+    "moTa": [
+      "The oval opening fits a thumb and the long wings keep the pages open without cracking the spine.",
+      "The name goes on one wing, so short names work best."
+    ],
+    "seo": {
+      "tieuDe": "3D printed book page holder with a name",
+      "moTa": "A 3D printed page holder worn on the thumb that keeps a book open with one hand. A short name goes on the wing. A small gift for a reader."
+    },
+    "luuY": [
+      "The opening comes in one size, tell us first if the thumb is large or small",
+      "The book in the photo is not included"
+    ],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the wing"
+    },
+    "anh": [
+      {
+        "ta": "A thumb in a purple page holder keeping a book open"
+      },
+      {
+        "ta": "Purple wing-shaped page holder with a round hole in the middle"
+      }
+    ],
+    "hinh": {
+      "ta": "Purple wing-shaped page holder"
+    }
+  },
+  "lich-de-ban": {
+    "ten": "Perpetual desk calendar",
+    "cauTa": "Number cubes and month bars you turn each day, good for any year.",
+    "viSao": "One turn in the morning and the day begins.",
+    "moTa": [
+      "Two cubes make the date and two long bars show the month and weekday. When the year ends, start again with no new calendar to buy.",
+      "The name goes on the back, where the person opposite can see it."
+    ],
+    "seo": {
+      "tieuDe": "3D printed perpetual calendar with a name",
+      "moTa": "A 3D printed desk calendar you can use every year. Turn the cubes to set the date, with a name on the back. For a birthday, a farewell or New Year."
+    },
+    "luuY": [
+      "The photo shows the English version. We are still preparing the Vietnamese one",
+      "The blocks are loose, keep them away from small children"
+    ],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the back"
+    },
+    "anh": [
+      {
+        "ta": "Two blue and lime block calendars on a table, showing 23 August and Tuesday 15 February"
+      }
+    ],
+    "hinh": {
+      "ta": "Two block calendars in blue and lime green"
+    }
+  },
+  "hop-giay-nho": {
+    "ten": "Sticky note box",
+    "cauTa": "A square box for 76 mm sticky notes, open at the front to pull one out.",
+    "viSao": "The notes stop wandering, and borrowers know where to return them.",
+    "moTa": [
+      "It fits the 76 mm square notes sold in any stationery shop, several pads deep.",
+      "The name goes on the side in large, clear letters."
+    ],
+    "seo": {
+      "tieuDe": "3D printed sticky note box with a name",
+      "moTa": "A 3D printed box for 76 mm square sticky notes, open at the front, with a name on the side. A tidy desk gift for a colleague."
+    },
+    "luuY": ["Sticky notes are not included", "Fits 76 mm square notes only, ask us first about other sizes"],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the side"
+    },
+    "anh": [
+      {
+        "ta": "Purple square box with pink, blue and yellow sticky notes on a wooden desk"
+      }
+    ],
+    "hinh": {
+      "ta": "Purple square box full of pink sticky notes"
+    }
+  },
+  "hop-danh-thiep": {
+    "ten": "Business card box",
+    "cauTa": "A long tray for cards at the edge of the desk, cut out so one finger can lift a card.",
+    "viSao": "Visitors see the name as soon as they sit down.",
+    "moTa": [
+      "The cards lean back a little, so they can be read from across the desk. The cut-out lets you take one without tipping the rest.",
+      "The front is one long clear strip with room for a full name."
+    ],
+    "seo": {
+      "tieuDe": "3D printed business card box with a name",
+      "moTa": "A 3D printed desk box for business cards with a front wide enough for a full name. For a promotion or a new job."
+    },
+    "luuY": ["Business cards are not included", "Fits standard cards, ask us first about unusual sizes"],
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the front"
+    },
+    "anh": [
+      {
+        "ta": "Pink business card box with a plain front and a cut-out in the middle, on grey cloth"
+      }
+    ],
+    "hinh": {
+      "ta": "Pink business card box with a cut-out front"
     }
   }
 }

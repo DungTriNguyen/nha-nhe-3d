@@ -1,20 +1,8 @@
 {
-  "binh-hoa-khac-loi-nhan-1": {
-    "ma": "3a76a075",
-    "rong": 1200,
-    "cao": 1600,
-    "co": [
-      360,
-      540,
-      800,
-      1200
-    ],
-    "nen": "#d8d8d8"
-  },
-  "binh-hoa-khac-loi-nhan-2": {
-    "ma": "7c963d2a",
+  "chan-dung-anh-1": {
+    "ma": "f3fcc250",
     "rong": 1600,
-    "cao": 1200,
+    "cao": 1333,
     "co": [
       360,
       540,
@@ -22,12 +10,12 @@
       1200,
       1600
     ],
-    "nen": "#d8d8c8"
+    "nen": "#988888"
   },
-  "binh-hoa-khac-loi-nhan-3": {
-    "ma": "d39d50f8",
+  "chan-dung-anh-2": {
+    "ma": "a2143456",
     "rong": 1600,
-    "cao": 1200,
+    "cao": 1333,
     "co": [
       360,
       540,
@@ -35,7 +23,7 @@
       1200,
       1600
     ],
-    "nen": "#c8c8c8"
+    "nen": "#b8b8a8"
   },
   "chan-sach-hoa-hong-1": {
     "ma": "4b91ed81",
@@ -50,10 +38,10 @@
     ],
     "nen": "#f8f8f8"
   },
-  "chan-sach-hoa-hong-2": {
-    "ma": "5838d24d",
+  "dau-vo-cuc-1": {
+    "ma": "59a84db6",
     "rong": 1600,
-    "cao": 1151,
+    "cao": 831,
     "co": [
       360,
       540,
@@ -61,61 +49,34 @@
       1200,
       1600
     ],
-    "nen": "#f8f8e8"
+    "nen": "#b88868"
   },
-  "chau-cay-tu-tuoi-1": {
-    "ma": "5936e203",
-    "rong": 1600,
+  "gia-de-kinh-1": {
+    "ma": "cd07176f",
+    "rong": 1200,
     "cao": 1600,
     "co": [
       360,
       540,
       800,
-      1200,
-      1600
+      1200
     ],
-    "nen": "#080808"
+    "nen": "#c8d8d8"
   },
-  "danh-dau-sach-meo-1": {
-    "ma": "d830abdc",
-    "rong": 1440,
-    "cao": 1080,
-    "co": [
-      360,
-      540,
-      800,
-      1200,
-      1440
-    ],
-    "nen": "#e8d8e8"
-  },
-  "danh-dau-sach-meo-2": {
-    "ma": "742ba543",
-    "rong": 1256,
-    "cao": 942,
-    "co": [
-      360,
-      540,
-      800,
-      1200,
-      1256
-    ],
-    "nen": "#f8f8f8"
-  },
-  "danh-dau-sach-meo-3": {
-    "ma": "636446a0",
-    "rong": 1164,
+  "gia-de-kinh-2": {
+    "ma": "90b7964d",
+    "rong": 1200,
     "cao": 1600,
     "co": [
       360,
       540,
       800,
-      1164
+      1200
     ],
-    "nen": "#e8e8f8"
+    "nen": "#c8d8e8"
   },
-  "gia-dien-thoai-1": {
-    "ma": "aad8f6f1",
+  "gia-doc-sach-1": {
+    "ma": "08fa9477",
     "rong": 1600,
     "cao": 1200,
     "co": [
@@ -125,10 +86,10 @@
       1200,
       1600
     ],
-    "nen": "#d8b888"
+    "nen": "#b8b8b8"
   },
-  "gia-dien-thoai-2": {
-    "ma": "1f082bfa",
+  "gia-doc-sach-2": {
+    "ma": "7ca540af",
     "rong": 1600,
     "cao": 1200,
     "co": [
@@ -138,10 +99,10 @@
       1200,
       1600
     ],
-    "nen": "#181818"
+    "nen": "#888888"
   },
-  "gia-dien-thoai-3": {
-    "ma": "60a4f95a",
+  "gia-doc-sach-3": {
+    "ma": "f5c80a88",
     "rong": 1600,
     "cao": 1200,
     "co": [
@@ -151,7 +112,19 @@
       1200,
       1600
     ],
-    "nen": "#d8b888"
+    "nen": "#c8c8c8"
+  },
+  "gia-treo-day-chuyen-1": {
+    "ma": "e9dea3c4",
+    "rong": 1138,
+    "cao": 1600,
+    "co": [
+      360,
+      540,
+      800,
+      1138
+    ],
+    "nen": "#a8a8a8"
   },
   "hoa-tulip-1": {
     "ma": "f7d45c25",
@@ -166,23 +139,22 @@
     ],
     "nen": "#989898"
   },
-  "hoa-tulip-2": {
-    "ma": "92d23ad6",
-    "rong": 1600,
-    "cao": 1600,
+  "hop-danh-thiep-1": {
+    "ma": "ff57eae3",
+    "rong": 900,
+    "cao": 576,
     "co": [
       360,
       540,
       800,
-      1200,
-      1600
+      900
     ],
-    "nen": "#b8b8b8"
+    "nen": "#787878"
   },
-  "hoa-tulip-3": {
-    "ma": "4bfe960b",
+  "hop-giay-nho-1": {
+    "ma": "76cfd5f8",
     "rong": 1600,
-    "cao": 1600,
+    "cao": 1200,
     "co": [
       360,
       540,
@@ -190,7 +162,7 @@
       1200,
       1600
     ],
-    "nen": "#b8b8b8"
+    "nen": "#989888"
   },
   "hop-tim-hoa-hong-1": {
     "ma": "ab180ed5",
@@ -205,10 +177,10 @@
     ],
     "nen": "#d8c8a8"
   },
-  "hop-tim-van-song-1": {
-    "ma": "d342f8cf",
+  "hop-tim-xoay-1": {
+    "ma": "df2654b5",
     "rong": 1600,
-    "cao": 1200,
+    "cao": 912,
     "co": [
       360,
       540,
@@ -216,12 +188,12 @@
       1200,
       1600
     ],
-    "nen": "#c8c8b8"
+    "nen": "#d80808"
   },
-  "hop-tim-van-song-2": {
-    "ma": "c131de01",
+  "kep-trang-sach-1": {
+    "ma": "d07c720f",
     "rong": 1600,
-    "cao": 1200,
+    "cao": 901,
     "co": [
       360,
       540,
@@ -229,49 +201,12 @@
       1200,
       1600
     ],
-    "nen": "#c8c8b8"
+    "nen": "#b8b8a8"
   },
-  "hop-tim-van-song-3": {
-    "ma": "7845c32b",
+  "kep-trang-sach-2": {
+    "ma": "c42e7958",
     "rong": 1600,
-    "cao": 1200,
-    "co": [
-      360,
-      540,
-      800,
-      1200,
-      1600
-    ],
-    "nen": "#b8a8a8"
-  },
-  "moc-khoa-ten-1": {
-    "ma": "4aceec2d",
-    "rong": 1200,
-    "cao": 1600,
-    "co": [
-      360,
-      540,
-      800,
-      1200
-    ],
-    "nen": "#282828"
-  },
-  "moc-khoa-ten-2": {
-    "ma": "8371d38a",
-    "rong": 1200,
-    "cao": 1600,
-    "co": [
-      360,
-      540,
-      800,
-      1200
-    ],
-    "nen": "#181818"
-  },
-  "ong-but-to-ong-1": {
-    "ma": "e0c91b42",
-    "rong": 1600,
-    "cao": 1200,
+    "cao": 901,
     "co": [
       360,
       540,
@@ -281,8 +216,8 @@
     ],
     "nen": "#282828"
   },
-  "ong-but-to-ong-2": {
-    "ma": "b91c22f5",
+  "lich-de-ban-1": {
+    "ma": "442f7c28",
     "rong": 1600,
     "cao": 1200,
     "co": [
@@ -292,147 +227,194 @@
       1200,
       1600
     ],
-    "nen": "#282828"
+    "nen": "#888878"
   },
-  "tach-binh-hoa-trai-tim": {
-    "ma": "39d3f4fc",
-    "rong": 883,
-    "cao": 1430,
-    "co": [
-      360,
-      540,
-      800,
-      883
-    ],
-    "nen": "#d8d8d8",
-    "trong": true
-  },
-  "tach-chan-sach-hoa-hong": {
-    "ma": "0e34f4d9",
-    "rong": 1384,
-    "cao": 906,
+  "lot-ly-hoa-cuc-1": {
+    "ma": "7f6e1004",
+    "rong": 1600,
+    "cao": 1200,
     "co": [
       360,
       540,
       800,
       1200,
-      1384
+      1600
     ],
-    "nen": "#f8f8f8",
-    "trong": true
+    "nen": "#a88878"
   },
-  "tach-chau-cay-tu-tuoi": {
-    "ma": "eba36579",
-    "rong": 981,
-    "cao": 1523,
+  "lot-ly-hoa-cuc-2": {
+    "ma": "0aa2fa6e",
+    "rong": 1600,
+    "cao": 1200,
     "co": [
       360,
       540,
       800,
-      981
+      1200,
+      1600
+    ],
+    "nen": "#d8e8f8"
+  },
+  "lot-ly-hoa-cuc-3": {
+    "ma": "edf6e33d",
+    "rong": 1600,
+    "cao": 1200,
+    "co": [
+      360,
+      540,
+      800,
+      1200,
+      1600
+    ],
+    "nen": "#c8d8d8"
+  },
+  "tach-chan-dung-anh": {
+    "ma": "7e71b06e",
+    "rong": 1600,
+    "cao": 720,
+    "co": [
+      360,
+      540,
+      800,
+      1200,
+      1600
     ],
     "nen": "#080808",
     "trong": true
   },
-  "tach-danh-dau-sach-meo": {
-    "ma": "3ba83606",
-    "rong": 361,
-    "cao": 1325,
-    "co": [
-      360,
-      361
-    ],
-    "nen": "#e8e8f8",
-    "trong": true
-  },
-  "tach-gia-dien-thoai": {
-    "ma": "854326d4",
-    "rong": 1012,
-    "cao": 823,
-    "co": [
-      360,
-      540,
-      800,
-      1012
-    ],
-    "nen": "#182828",
-    "trong": true
-  },
-  "tach-hoa-tulip": {
-    "ma": "ffaa2567",
-    "rong": 437,
-    "cao": 1402,
-    "co": [
-      360,
-      437
-    ],
-    "nen": "#780808",
-    "trong": true
-  },
-  "tach-hop-tim-hoa-hong": {
-    "ma": "00370e1c",
-    "rong": 1571,
-    "cao": 741,
+  "tach-dau-vo-cuc": {
+    "ma": "6265696e",
+    "rong": 1600,
+    "cao": 832,
     "co": [
       360,
       540,
       800,
       1200,
-      1571
+      1600
     ],
-    "nen": "#d8c8a8",
+    "nen": "#080808",
     "trong": true
   },
-  "tach-hop-tim-van-song": {
-    "ma": "ce387718",
-    "rong": 1474,
-    "cao": 774,
+  "tach-gia-de-kinh": {
+    "ma": "ab1532e9",
+    "rong": 753,
+    "cao": 1046,
+    "co": [
+      360,
+      540,
+      753
+    ],
+    "nen": "#a89888",
+    "trong": true
+  },
+  "tach-gia-doc-sach": {
+    "ma": "3a6f43a0",
+    "rong": 1600,
+    "cao": 1341,
     "co": [
       360,
       540,
       800,
       1200,
-      1474
+      1600
     ],
-    "nen": "#981838",
+    "nen": "#080808",
     "trong": true
   },
-  "tach-moc-khoa-ten": {
-    "ma": "04940408",
-    "rong": 1152,
-    "cao": 1464,
+  "tach-gia-treo-day-chuyen": {
+    "ma": "9e8d18a9",
+    "rong": 1123,
+    "cao": 1600,
     "co": [
       360,
       540,
       800,
-      1152
+      1123
     ],
-    "nen": "#282828",
+    "nen": "#080808",
     "trong": true
   },
-  "tach-ong-but-to-ong": {
-    "ma": "b3fa4f76",
-    "rong": 514,
-    "cao": 934,
+  "tach-hop-danh-thiep": {
+    "ma": "1e1d8646",
+    "rong": 641,
+    "cao": 332,
     "co": [
       360,
-      514
+      540,
+      641
     ],
-    "nen": "#d8d8c8",
+    "nen": "#f8a8b8",
     "trong": true
   },
-  "tach-the-ten": {
-    "ma": "1bfd4360",
-    "rong": 1787,
-    "cao": 1306,
+  "tach-hop-giay-nho": {
+    "ma": "eebb588f",
+    "rong": 1600,
+    "cao": 1158,
     "co": [
       360,
       540,
       800,
       1200,
-      1787
+      1600
     ],
-    "nen": "#d8c8c8",
+    "nen": "#c8a8e8",
+    "trong": true
+  },
+  "tach-hop-tim-xoay": {
+    "ma": "6430419c",
+    "rong": 1600,
+    "cao": 798,
+    "co": [
+      360,
+      540,
+      800,
+      1200,
+      1600
+    ],
+    "nen": "#080808",
+    "trong": true
+  },
+  "tach-kep-trang-sach": {
+    "ma": "61f9d03c",
+    "rong": 1600,
+    "cao": 430,
+    "co": [
+      360,
+      540,
+      800,
+      1200,
+      1600
+    ],
+    "nen": "#080808",
+    "trong": true
+  },
+  "tach-lich-de-ban": {
+    "ma": "f4d9d719",
+    "rong": 1600,
+    "cao": 808,
+    "co": [
+      360,
+      540,
+      800,
+      1200,
+      1600
+    ],
+    "nen": "#080808",
+    "trong": true
+  },
+  "tach-lot-ly-hoa-cuc": {
+    "ma": "f11914ba",
+    "rong": 1600,
+    "cao": 1552,
+    "co": [
+      360,
+      540,
+      800,
+      1200,
+      1600
+    ],
+    "nen": "#080808",
     "trong": true
   },
   "tach-the-ten-vien-hoa": {
@@ -459,31 +441,5 @@
       1286
     ],
     "nen": "#987858"
-  },
-  "the-qua-khac-ten-1": {
-    "ma": "446caf0e",
-    "rong": 1920,
-    "cao": 1440,
-    "co": [
-      360,
-      540,
-      800,
-      1200,
-      1800,
-      1920
-    ],
-    "nen": "#d8c8c8"
-  },
-  "the-qua-khac-ten-2": {
-    "ma": "c0ffc78c",
-    "rong": 1080,
-    "cao": 1440,
-    "co": [
-      360,
-      540,
-      800,
-      1080
-    ],
-    "nen": "#e8d8c8"
   }
 }

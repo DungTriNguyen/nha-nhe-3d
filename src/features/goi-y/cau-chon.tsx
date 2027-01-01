@@ -1,20 +1,26 @@
 "use client";
 
 import { dinhDangTien } from "@/domain/gia";
-import { DIP_CAU, goiY, NGUOI_NHAN, TAM_GIA, type NguoiNhan } from "@/domain/goi-y";
+import { DIP_CAU, goiY, NGUOI_NHAN, type NguoiNhan } from "@/domain/goi-y";
+import { conBaoNhieuNgay, hanNhanLe, ngayGon, NGAY_TANG } from "@/domain/lich";
 import { useQua } from "@/features/chon-qua";
+import { useLuc } from "@/shared/lib/dung-trinh-duyet";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NenMon } from "@/shared/ui/o-mon";
 import { doiCau, useCau } from "./kho";
 
-/** Một câu ba chỗ trống: tặng ai, nhân dịp gì, tầm bao nhiêu. Đổi chỗ nào thì ba món bên dưới đổi theo. */
+/** Một câu hai chỗ trống: tặng ai thì ra bộ quà, nhân dịp gì thì ra hạn nhắn shop. */
 export function CauChon({ lucDung }: { lucDung: number }) {
   const chu = useChu();
   const t = chu.cau;
   const nn = useNn();
   const cau = useCau(lucDung);
-  const { ds, qua, doiTen } = useQua();
+  const { ds, dsBo, qua, doiTen } = useQua();
+  const bo = goiY(dsBo, cau.ai);
+  const luc = useLuc();
+  const le = NGAY_TANG.find((x) => x === cau.dip);
+  const han = le && hanNhanLe(le, luc ?? lucDung);
 
   const doiAi = (ai: NguoiNhan) => {
     doiCau({ ai });
@@ -28,23 +34,37 @@ export function CauChon({ lucDung }: { lucDung: number }) {
       <p className="cau-chu">
         {t.noi[0]} <Chon nhan={t.nhan[0]!} ds={NGUOI_NHAN} chu={t.ai} gt={cau.ai} doi={doiAi} /> {t.noi[1]}{" "}
         <Chon nhan={t.nhan[1]!} ds={DIP_CAU} chu={t.dip} gt={cau.dip} doi={(dip) => doiCau({ dip })} />
-        {t.noi[2]} <Chon nhan={t.nhan[2]!} ds={TAM_GIA} chu={t.tam} gt={cau.tam} doi={(tam) => doiCau({ tam })} />
-        {t.noi[3]}
+        {t.noi[2]}
       </p>
-      <ul className="goi-y" aria-live="polite">
-        {goiY(ds, cau).map((m) => (
-          <li key={m.slug}>
-            <LienKet href={`/mon/${m.slug}`} className="the-goi group">
-              <NenMon mon={m} chu={chu} sizes="(min-width: 1100px) 13vw, 40vw" trangTri />
-              <span className="grid content-start gap-1.5 p-4 lg:p-5">
-                <h3>{m.ten}</h3>
-                <b className="tabular-nums">{dinhDangTien(m.gia, nn)}</b>
-                <span>{m.viSao}</span>
-                <u>{t.xemMon}</u>
-              </span>
-            </LienKet>
-          </li>
-        ))}
+      <div className="goi-bo">
+        <p aria-live="polite">
+          <b>{t.bo(bo.ten, dinhDangTien(bo.gia, nn))}</b>
+          {han && (
+            <span>
+              {chu.lich.nhanTruoc(ngayGon(han, nn))}
+              {luc !== null && `, ${chu.lich.con(conBaoNhieuNgay(han, luc))}`}
+            </span>
+          )}
+        </p>
+        <LienKet href={`/qua/${bo.slug}`} className="nut nut-son max-sm:w-full">
+          {t.xemBo}
+        </LienKet>
+      </div>
+      <ul className="goi-y">
+        {bo.mon
+          .flatMap((s) => ds.find((m) => m.slug === s) ?? [])
+          .map((m) => (
+            <li key={m.slug}>
+              <LienKet href={`/mon/${m.slug}`} className="the-goi group">
+                <NenMon mon={m} chu={chu} sizes="(min-width: 1100px) 13vw, 40vw" trangTri />
+                <span className="grid content-start gap-1.5 p-4 lg:p-5">
+                  <h3>{m.ten}</h3>
+                  <span>{m.viSao}</span>
+                  <u>{t.xemMon}</u>
+                </span>
+              </LienKet>
+            </li>
+          ))}
       </ul>
     </>
   );

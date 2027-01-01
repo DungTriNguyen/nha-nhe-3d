@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { AnhDayDu, BoDayDu, MonDayDu } from "@/domain/mon";
+import type { AnhDayDu, BoDayDu } from "@/domain/mon";
 import { duongTheo, MAC_DINH, NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
 import { thuongHieu } from "@/shared/config/brand";
 import { lienHe } from "@/shared/config/lien-he";
@@ -110,16 +110,15 @@ export function duongDanLd(buoc: { ten: string; href: string }[], nn: NgonNgu) {
   };
 }
 
-type HangLd = { ten: string; moTa: string; anh: AnhDayDu[]; duong: string; gia: number; ma?: string };
+type HangLd = { ten: string; moTa: string; anh: AnhDayDu[]; duong: string; gia: number };
 
 /** Giá phải đúng như đang hiện trên trang. Không có đánh giá thật thì không khai điểm sao. */
-function hangLd({ ten, moTa, anh, duong, gia, ma }: HangLd, nn: NgonNgu) {
+function hangLd({ ten, moTa, anh, duong, gia }: HangLd, nn: NgonNgu) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: ten,
     description: moTa,
-    ...(ma && { sku: ma }),
     image: anh.map((a) => diaChi(duongDanAnh(a, 1200))),
     brand: { "@type": "Brand", name: thuongHieu.ten },
     offers: {
@@ -133,9 +132,6 @@ function hangLd({ ten, moTa, anh, duong, gia, ma }: HangLd, nn: NgonNgu) {
     },
   };
 }
-
-export const monLd = (m: MonDayDu, nn: NgonNgu) =>
-  hangLd({ ten: m.ten, moTa: m.seo.moTa, anh: m.anh, duong: `/mon/${m.slug}`, gia: m.gia, ma: m.ma }, nn);
 
 export const boLd = (b: BoDayDu, nn: NgonNgu) =>
   hangLd(

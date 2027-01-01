@@ -21,7 +21,7 @@ export default function KhongThay() {
               <p className="max-w-[52ch] text-[1.1rem] text-phu">{chu.loi.khongThayTa}</p>
               <div className="flex flex-wrap gap-3">
                 <a href={duongTheo(nn, "/")} className={`nut ${i === 0 ? "nut-son" : "nut-vien"}`}>
-                  {chu.chung.xemMon}
+                  {chu.chung.xemBo}
                 </a>
               </div>
             </section>

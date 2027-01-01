@@ -3,7 +3,7 @@ import type { Rong } from "./chu-giao-dien";
 /** Chữ của các trang chỉ máy chủ vẽ. Tách khỏi chu-giao-dien.ts để điện thoại không phải tải kèm. */
 export const chuTrangVi = {
   trangChu: {
-    moTa: "Quà in 3D có tên người nhận: bình hoa trái tim, cành tulip, hộp tim hoa hồng, thẻ tên, móc khóa. Gõ tên, chọn món rồi nhắn shop qua Zalo.",
+    moTa: "Bộ quà in 3D ba món có tên người nhận, cho mẹ, người yêu, thầy cô, đồng nghiệp. Gõ tên, chọn bộ rồi nhắn shop qua Zalo.",
   },
   xemQua: {
     tieuDe: "Xem lại phần quà",
