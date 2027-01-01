@@ -141,6 +141,15 @@ test("chọn cả bộ thì ba món cùng vào hộp rồi bảng xem lại mớ
   await expect(bang(page)).toBeVisible();
 });
 
+test("chọn cả bộ rồi sang trang khác ngay thì bảng xem lại không tự mở", async ({ page }) => {
+  await mo(page, "/qua/cho-me");
+  await chon(page, "Chọn cả 3 món");
+  await page.getByRole("banner").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/$/, { timeout: 1000 });
+  await page.waitForTimeout(1500);
+  await expect(bang(page)).toBeHidden();
+});
+
 test("máy giảm chuyển động thì không có hộp quà, bảng mở ngay", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await mo(page, "/qua/cho-me");
