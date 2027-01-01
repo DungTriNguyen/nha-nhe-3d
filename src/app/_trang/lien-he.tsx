@@ -1,14 +1,15 @@
+import { DS_KENH } from "@/domain/lien-he";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { chuTrangTheo } from "@/shared/config/chu-theo";
-import { DS_KENH, lienHe } from "@/shared/config/lien-he";
+import { kenhNhan } from "@/shared/config/lien-he";
 import { MucDoc } from "@/shared/ui/khung-doc";
 import { seo as seoChinhSach, Trang as TrangChinhSach } from "./chinh-sach";
 
 export const seo = (nn: NgonNgu) => seoChinhSach("lien-he", nn);
 
 export async function Trang({ nn }: { nn: NgonNgu }) {
-  const nb = await getKho(nn).nguoiBan();
+  const [nb, lienHe] = await Promise.all([getKho(nn).nguoiBan(), getKho(nn).lienHe()]);
   const t = chuTrangTheo(nn).lienHe;
   // Điện thoại và email có thì hiện. Ba dòng đầu luôn hiện, thiếu thì ghi đang cập nhật.
   const nguoiBan = [
@@ -23,9 +24,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <MucDoc de={t.kenhDe} ta={t.kenhTa}>
         <dl>
           {DS_KENH.map((k) => {
-            const { ten, link } = lienHe[k];
+            const link = lienHe[k];
             return (
-              <Dong key={k} ten={ten}>
+              <Dong key={k} ten={kenhNhan[k].ten}>
                 {link ? (
                   <a
                     href={link}

@@ -38,14 +38,20 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const chu = chuTheo(nn);
   const t = chu.trangChu;
-  const [mon, bo, dip, hoi] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip(), kho.hoiDap()]);
+  const [mon, bo, dip, hoi, lienHe] = await Promise.all([
+    kho.dsMon(),
+    kho.dsBo(),
+    kho.dsDip(),
+    kho.hoiDap(),
+    kho.lienHe(),
+  ]);
   const [chinh, phai, tren] = ["lot-ly-hoa-cuc", "hop-tim-xoay", "gia-de-kinh"].map((s) => hinhCua(mon, s));
   const [nhieu1, nhieu2] = ["chan-dung-anh", "lich-de-ban"].map((s) => hinhCua(mon, s));
   const luc = bayGio();
 
   return (
     <>
-      <JsonLd data={shopLd(nn)} />
+      <JsonLd data={shopLd(nn, lienHe)} />
       <JsonLd data={webLd(nn)} />
       <JsonLd data={danhSachLd("/qua", bo, nn)} />
       <section data-mau="sau" className="mo-dau">

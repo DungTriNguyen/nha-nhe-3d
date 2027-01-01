@@ -3,7 +3,7 @@ import type { NgonNgu } from "@/domain/ngon-ngu";
 import { TenLon } from "@/features/chon-qua";
 import { NutNhan } from "@/features/nhan-tin";
 import { chuTheo } from "@/shared/config/chu-theo";
-import { lienHe } from "@/shared/config/lien-he";
+import { kenhNhan } from "@/shared/config/lien-he";
 import { chuTrangTin, DS_TRANG } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
@@ -53,7 +53,7 @@ export function ChanTrang({ nn, mon, bo, dip, rongTen }: Props) {
           <div>
             <h2 className={DE}>{chu.chan.nhan}</h2>
             <ul>
-              {Object.values(lienHe).map((k) => (
+              {Object.values(kenhNhan).map((k) => (
                 <li key={k.ten}>
                   <NutNhan className={LK}>{k.ten}</NutNhan>
                 </li>

@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { boLenGoogle, dipLenGoogle, monLenGoogle } from "@/domain/len-google";
 import { MAC_DINH, NGON_NGU } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
-import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
+import { banChay } from "@/data/noi-dung";
+import { DS_TRANG, ngayCapNhat } from "@/shared/config/trang-thong-tin";
 import { cacBan, diaChi } from "@/shared/lib/seo";
 import { chungLenGoogle } from "@/shared/lib/seo-trang";
 import { duongDanAnh } from "@/shared/ui/anh";
@@ -32,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...boThat.map((b) => ({ duong: `/qua/${b.slug}`, lastModified: b.capNhat })),
     ...dipThat.map((d) => ({ duong: `/dip/${d.slug}`, lastModified: d.capNhat })),
-    ...(chung ? DS_TRANG.map((d) => ({ duong: `/${d}`, lastModified: trangThongTin[d].capNhat })) : []),
+    ...(chung ? DS_TRANG.map((d) => ({ duong: `/${d}`, lastModified: ngayCapNhat(d, banChay.sua) })) : []),
   ];
   return ds.flatMap(({ duong, ...con }) =>
     NGON_NGU.map((nn) => ({ url: diaChi(duong, nn), ...con, alternates: { languages: cacBan(duong) } })),

@@ -62,7 +62,7 @@ type Props = {
 /** Khung html chung cho cả hai ngôn ngữ và trang 404. */
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
-  const [mon, bo, dip] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip()]);
+  const [mon, bo, dip, lienHe] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip(), kho.lienHe()]);
   const chu = chuTheo(nn);
   const tenMau = hoaVanSan(chu.chon.tenMau);
   return (
@@ -85,7 +85,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
             <ChanTrang nn={nn} mon={mon} bo={bo} dip={dip} rongTen={tenMau.chuRong} />
             <BangChon />
             <GoiQua />
-            <HopNhanTin />
+            <HopNhanTin lienHe={lienHe} />
             <HoaVan />
           </NguonQua>{" "}
         </Nguon>

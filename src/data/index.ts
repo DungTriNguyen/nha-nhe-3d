@@ -13,6 +13,7 @@ import {
 } from "@/domain/dieu-khoan";
 import { xetMon } from "@/domain/chon-qua";
 import { NGUOI_NHAN } from "@/domain/goi-y";
+import { lienHeSchema, type LienHe } from "@/domain/lien-he";
 import {
   boSchema,
   dipSchema,
@@ -32,6 +33,7 @@ import chinhSach from "@/content/chinh-sach.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
 import dip from "@/content/dip.json";
 import hoiDap from "@/content/hoi-dap.json";
+import lienHe from "@/content/lien-he.json";
 import mon from "@/content/mon.json";
 import nguoiBan from "@/content/nguoi-ban.json";
 import boEn from "@/content/en/bo.json";
@@ -45,7 +47,7 @@ import { hoaVanSan } from "./hoa-van";
 /** Dịp có ít hơn chừng này bộ quà thì ẩn, để không có trang trống. */
 export const BO_TOI_THIEU = 3;
 
-/** Nơi duy nhất đọc dữ liệu. Sau này đổi sang D1 thì viết lại phần ruột, trang không phải sửa. */
+/** Nơi duy nhất đọc dữ liệu cho trang khách. Các tệp trang quản trị giữ thì máy dựng web đã chép bản mới vào (ADR-008). */
 export interface Kho {
   dsMon(): Promise<MonDayDu[]>;
   mon(slug: string): Promise<MonDayDu | null>;
@@ -59,10 +61,11 @@ export interface Kho {
   /** slug là địa chỉ trang, ví dụ chinh-sach/giao-hang. Các con số đã điền sẵn. */
   chinhSach(slug: string): Promise<ChinhSach>;
   nguoiBan(): Promise<NguoiBan>;
+  lienHe(): Promise<LienHe>;
 }
 
 export type DuLieuTho = Record<
-  "mon" | "bo" | "dip" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "nguoiBan",
+  "mon" | "bo" | "dip" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "nguoiBan" | "lienHe",
   unknown
 >;
 
@@ -85,6 +88,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       muc: c.muc.map((m) => ({ ...m, y: m.y.map((y) => ({ ...y, chu: dienSo(y.chu, khoan, nn) })) })),
     }));
   const nhaBan = nguoiBanSchema.parse(tho.nguoiBan);
+  const kenh = lienHeSchema.parse(tho.lienHe);
   const thieu = khoan.demo ? [] : conThieuTruocKhiMo(dsChinhSach, nhaBan);
   if (thieu.length) throw new Error(`Chưa bỏ demo ở dieu-khoan.json được: ${thieu.join("; ")}`);
 
@@ -152,10 +156,11 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       return c;
     },
     nguoiBan: async () => nhaBan,
+    lienHe: async () => kenh,
   };
 }
 
-const thoVi = { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, nguoiBan };
+const thoVi = { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, nguoiBan, lienHe };
 
 /** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
 const doc: Record<NgonNgu, () => DuLieuTho> = {
@@ -175,8 +180,8 @@ export function getKho(nn: NgonNgu): Kho {
   return (daTao[nn] ??= taoKho(doc[nn](), nn));
 }
 
-/** Dữ liệu tiếng Việt chưa kiểm, để bài thử sửa hỏng một chỗ rồi xem taoKho có chặn không. */
-export const duLieuThoVi = (): DuLieuTho => doc.vi();
+/** Dữ liệu chưa kiểm, để ghép thử phần sửa vào rồi hỏi taoKho. */
+export const duLieuTho = (nn: NgonNgu): DuLieuTho => doc[nn]();
 
 /** Giờ lúc dựng trang. Trình duyệt sẽ tính lại theo giờ thật. */
 export const bayGio = (): number => Date.now();

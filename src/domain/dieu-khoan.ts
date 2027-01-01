@@ -8,7 +8,10 @@ export const dieuKhoanSchema = z.object({
   baoLoiNgay: z.number().int().positive(),
   datCocPhanTram: z.number().int().min(0).max(100),
   suaHinhLan: z.number().int().positive(),
-  giaoHangNgay: z.tuple([z.number().int(), z.number().int()]),
+  /** Từ mấy ngày đến mấy ngày. */
+  giaoHangNgay: z
+    .tuple([z.number().int().positive(), z.number().int().positive()])
+    .refine(([tu, den]) => tu <= den, "Số ngày đầu phải nhỏ hơn số ngày sau"),
   hoanTienNgay: z.number().int().positive(),
   /** Báo đã nhận phản ánh, tính bằng ngày làm việc. */
   phanHoiNgay: z.number().int().positive(),
