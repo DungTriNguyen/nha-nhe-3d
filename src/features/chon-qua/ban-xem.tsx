@@ -7,12 +7,20 @@ import { dinhDangTien } from "@/domain/gia";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinQua } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
+import type { Khung } from "@/shared/lib/co-anh";
 import { useThamSo } from "@/shared/lib/dung-trinh-duyet";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NenMon } from "@/shared/ui/o-mon";
 import { useHoaVanTheoLink } from "./hoa-van";
 import { khoBang, useQua } from "./kho";
+
+/** Ô món đứng 4:5, hai ô một hàng, màn rộng ba ô. */
+const O_DOC: Khung = [
+  { tu: 1024, rong: 16, cao: 20 },
+  { tu: 640, rong: 30, cao: 37 },
+  { rong: 44, cao: 55 },
+];
 
 /** Phần quà mở từ link. Đọc ở trình duyệt, giá trị lạ thì bỏ. */
 export function BanXemQua() {
@@ -38,7 +46,7 @@ export function BanXemQua() {
               return (
                 <li key={x.slug} className="grid content-start gap-1">
                   <LienKet href={`/mon/${m.slug}`} className="group mb-1.5 block aspect-[4/5]">
-                    <NenMon mon={m} chu={chu} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 31vw, 46vw" />
+                    <NenMon mon={m} chu={chu} khung={O_DOC} />
                   </LienKet>
                   <b className="font-semibold">{m.ten}</b>
                   <span className="text-phu">{dongChu ? t.chuLa(dongChu) : t.deTron}</span>

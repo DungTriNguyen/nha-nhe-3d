@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import type { MonDayDu } from "@/domain/mon";
+import { KHUNG_LON } from "@/shared/lib/co-anh";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { Anh } from "./anh";
 import { NhanAnh } from "./nhan-anh";
 import { NenMon } from "./o-mon";
+
+/** Món ở khung lớn cao 84% khung, ở ô thường là 68%, nên bề cao tính thêm phần chênh. */
+const O_LON = KHUNG_LON.map((k) => ({ ...k, cao: k.cao * 1.24 }));
 
 /** Khung xem một món: món đứng trên hoa văn in tên, bấm ảnh nhỏ bên dưới để xem từng ảnh chụp. */
 export function KhungXem({ mon }: { mon: Pick<MonDayDu, "ten" | "anh" | "hinh"> }) {
@@ -29,7 +33,7 @@ export function KhungXem({ mon }: { mon: Pick<MonDayDu, "ten" | "anh" | "hinh"> 
             <NhanAnh loai={dang.loai} chu={chu} tren="anh" />
           </>
         ) : (
-          <NenMon mon={cho} chu={chu} sizes="(min-width: 1024px) 46vw, 86vw" uuTien />
+          <NenMon mon={cho} chu={chu} khung={O_LON} uuTien />
         )}
       </div>
       {nho.length > 0 && (

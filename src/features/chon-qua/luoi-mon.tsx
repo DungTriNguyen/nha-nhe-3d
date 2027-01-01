@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { boMon, MON_TOI_DA, themMon, xetMon } from "@/domain/chon-qua";
 import { dinhDangTien } from "@/domain/gia";
+import type { Khung } from "@/shared/lib/co-anh";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { LienKet } from "@/shared/ui/lien-ket";
@@ -10,6 +11,16 @@ import { NenMon } from "@/shared/ui/o-mon";
 import type { MonHien } from "./bo-mon";
 import { useTenHien } from "./hoa-van";
 import { useQua } from "./kho";
+
+/** Cỡ ô thứ i, khớp với .luoi-ghep và .luoi-deu trong globals.css. Điện thoại hai cột, có ô chiếm cả hàng. */
+const oLuoi = (rong: number, cao: number, caHang: boolean): Khung => [
+  { tu: 1024, rong, cao },
+  { tu: 640, rong: caHang ? 91 : 45, cao: 55 },
+  { rong: caHang ? 91 : 45, cao: 62 },
+];
+const COT = [4, 3, 5, 5, 3, 4, 4, 3, 5, 5, 4, 3];
+const oGhep = (i: number) => oLuoi(COT[i % 12]! * 7.6, 29, i % 12 === 2 || i % 12 === 9);
+const oDeu = (i: number, ba: boolean) => oLuoi(ba ? 30 : 22, 26, ba && i === 0);
 
 /**
  * Món nằm trên nền in tên người nhận, tên và giá ở thẻ treo góc dưới. Tên khách gõ dài quá thì thẻ báo ngay.
@@ -39,20 +50,13 @@ export function LuoiMon({ chi }: { chi?: string[] }) {
         {bao}
       </p>
       <ul className={chi ? "luoi-deu" : "luoi-ghep"} data-so={hien.length}>
-        {hien.map((m) => {
+        {hien.map((m, i) => {
           const chon = qua.mon.find((x) => x.slug === m.slug);
           const loi = xetMon(qua, chon ?? { slug: m.slug, chu: null }, m);
           return (
             <li key={m.slug} className="relative">
               <LienKet href={`/mon/${m.slug}`} className="group block h-full">
-                <NenMon
-                  mon={m}
-                  chu={chu}
-                  sizes={
-                    chi ? "(min-width: 1024px) 24vw, 46vw" : "(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 90vw"
-                  }
-                  trangTri
-                >
+                <NenMon mon={m} chu={chu} khung={chi ? oDeu(i, hien.length === 3) : oGhep(i)} trangTri>
                   <span className="the-gia">
                     <h3>{m.ten}</h3>
                     <b>{dinhDangTien(m.gia, nn)}</b>

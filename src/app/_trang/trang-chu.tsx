@@ -56,9 +56,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         </div>
         <div className="mo-canh">
           <span className="mo-to hoa-van" aria-hidden="true" />
-          <Anh anh={hoa!} sizes="(min-width: 1024px) 14vw, 26vw" className="mo-hoa" />
-          <Anh anh={binh!} sizes="(min-width: 1024px) 30vw, 56vw" uuTien className="mo-binh" />
-          <Anh anh={hop!} sizes="(min-width: 1024px) 42vw, 72vw" className="mo-hop" />
+          <Anh anh={hoa!} sizes="(min-width: 1024px) 12vw, 19vw" className="mo-hoa" />
+          <Anh anh={binh!} sizes="(min-width: 1024px) 31vw, 52vw" uuTien className="mo-binh" />
+          <Anh anh={hop!} sizes="(min-width: 1024px) 43vw, 68vw" className="mo-hop" />
           <NhanAnh loai={binh!.loai} chu={chu} />
         </div>
       </section>
@@ -92,8 +92,8 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           </NutNhan>
         </div>
         <div className="nhieu-canh">
-          <Anh anh={moc!} sizes="(min-width: 1024px) 36vw, 70vw" trangTri className="nhieu-moc" />
-          <Anh anh={the!} sizes="(min-width: 1024px) 34vw, 64vw" trangTri className="nhieu-the" />
+          <Anh anh={moc!} sizes="(min-width: 1024px) 31vw, 66vw" trangTri className="nhieu-moc" />
+          <Anh anh={the!} sizes="(min-width: 1024px) 32vw, 64vw" trangTri className="nhieu-the" />
           <NhanAnh loai={moc!.loai} chu={chu} />
         </div>
       </section>

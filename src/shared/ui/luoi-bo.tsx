@@ -3,27 +3,33 @@ import { dinhDangTien } from "@/domain/gia";
 import type { BoDayDu, MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { chuTheo } from "@/shared/config/chu-theo";
+import { coVuaKhung, type Khung } from "@/shared/lib/co-anh";
 import { kieuHoaVan } from "@/shared/lib/hoa-van";
 import { Anh } from "./anh";
 import { LienKet } from "./lien-ket";
 import { NhanAnh } from "./nhan-anh";
 
-type PropsBaMon = { bo: BoDayDu; nn: NgonNgu; sizes: string; uuTien?: boolean; trangTri?: boolean; className?: string };
+type PropsBaMon = { bo: BoDayDu; nn: NgonNgu; khung: Khung; uuTien?: boolean; trangTri?: boolean; className?: string };
 
 /** Món bị cắt mép trái ở ảnh gốc phải đứng ngoài cùng bên trái. Món sát mép trên, mép dưới đứng bên phải, né thẻ giá. */
 const cho = (m: MonDayDu) => ({ trai: 0, giua: 1, tren: 2, day: 2 })[m.hinh?.canh ?? "giua"];
+
+/** Món nằm ngang được chia chỗ rộng hơn món cao gầy. */
+const beNgang = (a: { rong: number; cao: number }) => Math.sqrt(a.rong / a.cao);
 
 /** Ba món của một bộ đứng chung trên nền in tên người nhận mẫu, khách gõ tên thì đổi thành tên đó. */
 export function BaMon({
   bo,
   nn,
-  sizes,
+  khung,
   uuTien,
   trangTri,
   className = "",
   children,
 }: PropsBaMon & { children?: ReactNode }) {
   const mon = [...bo.mon.slice(0, 3)].sort((a, b) => cho(a) - cho(b));
+  const phan = mon.map((m) => beNgang(m.hinh ?? m.anh[0]!));
+  const tong = phan.reduce((a, b) => a + b, 0);
   return (
     <span
       className={`o-mon hoa-van ${className}`}
@@ -34,8 +40,16 @@ export function BaMon({
         {mon.map((m, i) => {
           const a = m.hinh ?? m.anh[0]!;
           return (
-            <span key={m.slug} data-canh={m.hinh?.canh} style={{ flexGrow: Math.sqrt(a.rong / a.cao) }}>
-              <Anh anh={a} sizes={sizes} uuTien={uuTien && i === 0} trangTri={trangTri} />
+            <span key={m.slug} data-canh={m.hinh?.canh} style={{ flexGrow: phan[i] }}>
+              <Anh
+                anh={a}
+                sizes={coVuaKhung(a, khung, {
+                  rong: (0.92 * phan[i]!) / tong,
+                  cao: m.hinh?.canh === "day" ? 1 : 0.8,
+                })}
+                uuTien={uuTien && i === 0}
+                trangTri={trangTri}
+              />
             </span>
           );
         })}
@@ -45,6 +59,18 @@ export function BaMon({
     </span>
   );
 }
+
+/** Cỡ một ô bộ quà khi lưới có ba bộ (máy tính bảng: bộ cuối nằm cả hàng), và khi có bốn bộ. */
+const O_BA: Khung = [
+  { tu: 1024, rong: 30, cao: 23 },
+  { tu: 640, rong: 91, cao: 36 },
+  { rong: 91, cao: 68 },
+];
+const O_BON: Khung = [
+  { tu: 1024, rong: 45, cao: 26 },
+  { tu: 640, rong: 45, cao: 34 },
+  { rong: 91, cao: 68 },
+];
 
 /** Lưới bộ quà theo người nhận: tên và giá ở thẻ treo, các món ghi ngay dưới ô. */
 export function LuoiBo({ ds, nn, cap: Cap = "h3" }: { ds: BoDayDu[]; nn: NgonNgu; cap?: "h2" | "h3" }) {
@@ -59,7 +85,7 @@ export function LuoiBo({ ds, nn, cap: Cap = "h3" }: { ds: BoDayDu[]; nn: NgonNgu
             <BaMon
               bo={b}
               nn={nn}
-              sizes="(min-width: 640px) 20vw, 40vw"
+              khung={ba ? O_BA : O_BON}
               trangTri
               className={
                 ba ? "aspect-[4/3] sm:max-lg:in-[li:last-child]:aspect-[5/2]" : "aspect-[4/3] lg:aspect-[16/9]"
