@@ -24,8 +24,10 @@ export function chuanLink(kenh: Kenh, nhap: string): string | null {
   const { goc, may, ten } = LUAT[kenh];
   let chu = nhap.trim();
   if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+\//i.test(chu)) {
-    const url = URL.parse(/^https?:/i.test(chu) ? chu : `https://${chu}`);
-    if (!url || !may.includes(url.hostname.replace(/^www\./, ""))) return null;
+    const diaChi = /^https?:/i.test(chu) ? chu : `https://${chu}`;
+    if (!URL.canParse(diaChi)) return null;
+    const url = new URL(diaChi);
+    if (!may.includes(url.hostname.replace(/^www\./, ""))) return null;
     // messenger.com/t/<tên> và ig.me/m/<tên> có thêm một chữ cái ở giữa.
     const phan = url.pathname.split("/").filter(Boolean);
     if (phan.length === 2 && /^[tm]$/.test(phan[0]!)) phan.shift();

@@ -1,6 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { giaTrangThai } from "./may-quan-tri";
 import { RONG, TRANG } from "./trang";
+
+test.beforeEach(({ page }) => giaTrangThai(page));
 
 for (const rong of RONG) {
   test.describe(`${rong} px`, () => {

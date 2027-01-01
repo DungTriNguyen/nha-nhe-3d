@@ -196,6 +196,19 @@
   .o-nhap[aria-invalid="true"] {
     border-color: var(--diem);
   }
+  /* thẻ có viền trong trang quản trị */
+  .the-o {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid var(--ke);
+    border-radius: 16px;
+    background: var(--hop);
+  }
+  a.the-o:hover {
+    border-color: var(--ke-dam);
+  }
   /* ảnh chụp bản in */
   .the-anh {
     position: relative;

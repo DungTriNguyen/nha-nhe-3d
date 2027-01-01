@@ -18,7 +18,8 @@
 5. **Quay lại bản cũ** là lấy nội dung cũ về làm bản nháp, xem lại rồi đăng như thường.
 6. **Đăng nhập bằng Cloudflare Access** đặt trước `/quan-tri`. Worker tự kiểm lại chữ ký của Access ở mọi lượt gọi dữ liệu bằng thư viện `jose`. Thiếu cấu hình thì khóa.
 7. **Trang quản trị nằm chung Worker, chung repo** với web: một lần dựng, dùng chung luật và kiểu dữ liệu. Không có link nào từ trang khách, luôn `noindex`.
-8. **Ảnh** (đợt sau) lưu ở R2, mỗi ảnh có sẵn các cỡ như `scripts/anh.ts` đang làm.
+8. **Dữ liệu quản trị không đi qua Next.js.** `worker.ts` trả lời `/quan-tri/api` rồi mới giao phần còn lại cho OpenNext. Đo trên máy, lượt đầu qua Next.js mất khoảng 270 ms, đi thẳng còn khoảng 100 ms.
+9. **Ảnh** (đợt sau) lưu ở R2, mỗi ảnh có sẵn các cỡ như `scripts/anh.ts` đang làm.
 
 ## Đã cân nhắc
 
@@ -32,6 +33,7 @@
 ## Hệ quả
 
 - Worker cần ba secret: `ACCESS_TEAM`, `ACCESS_AUD`, `DEPLOY_HOOK`. Cách cài ở `docs/trang-quan-tri.md`.
-- Chìa khóa dựng web của Cloudflare phải có quyền D1 để lần deploy đầu tự tạo cơ sở dữ liệu.
+- Lượt đầu sau khi Worker ngủ, và lượt bấm Đăng, tốn khoảng 20 đến 50 ms tính toán, quá mức 10 ms của gói miễn phí. Cloudflare cho quá mức nếu thỉnh thoảng mới xảy ra. Nếu chủ shop hay gặp lỗi 1102 thì giảm phần kiểm lúc đăng, hoặc lên gói trả tiền.
+- Khóa build của Cloudflare phải có quyền D1 để lần deploy đầu tự tạo cơ sở dữ liệu.
 - Trang quản trị không có ô nào cho giá vốn, lợi nhuận, nhà cung cấp hay thông tin khách.
 - Đổi kiểu dữ liệu của tệp trong `TEP_QUAN_TRI` thì bản đã đăng phải vẫn đọc được, nếu không build sẽ dừng.

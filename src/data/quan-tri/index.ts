@@ -29,15 +29,17 @@ class Loi extends Error {
   }
 }
 
-const traVe = (x: unknown, ma = 200) => Response.json(x, { status: ma, headers: { "Cache-Control": "no-store" } });
+const DAU = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
+const traVe = (x: unknown, ma = 200) => Response.json(x, { status: ma, headers: DAU });
 
 type DaCai = MoiTruong & Required<Pick<MoiTruong, "DB" | "KHO">>;
 
 /** Mọi lượt gọi đều qua đây trước: cài đủ chưa, ai đang gọi, có phải từ chính trang quản trị không. */
-async function vaoCua(req: Request, env: MoiTruong): Promise<{ email: string; env: DaCai }> {
-  const thieu = (["DB", "KHO", "ACCESS_TEAM", "ACCESS_AUD"] as const).filter((k) => !env[k]);
+async function vaoCua(req: Request, env: MoiTruong, emailThu?: string): Promise<{ email: string; env: DaCai }> {
+  const can = ["DB", "KHO", ...(emailThu ? [] : (["ACCESS_TEAM", "ACCESS_AUD"] as const))] as const;
+  const thieu = can.filter((k) => !env[k]);
   if (thieu.length) throw new Loi(503, { loi: "chua-cai", thieu, goiY: goiYCaiDat(req) });
-  const email = await nguoiDangNhap(req, env);
+  const email = emailThu ?? (await nguoiDangNhap(req, env));
   if (!email) throw new Loi(401, { loi: "chua-dang-nhap" });
   if (req.method !== "GET") {
     // Trang web khác không gửi được JSON kèm Origin của mình, nên không mượn phiên đăng nhập để ghi được.
@@ -171,14 +173,17 @@ const VIEC: Record<string, Viec> = {
     for (const n of nhap) await boNhap(env.DB, n.tep, n.phienBan);
     const luc = new Date().toISOString();
     for (const tep of khac) await luuNhap(env.DB, tep, cu.noiDung[tep]!, null, luc);
-    return {};
+    return { soTep: khac.size };
   },
 };
 
-/** Cửa vào duy nhất của dữ liệu quản trị: /quan-tri/api/<việc>. */
-export async function xuLyQuanTri(req: Request, env: MoiTruong): Promise<Response> {
+/**
+ * Cửa vào duy nhất của dữ liệu quản trị: /quan-tri/api/<việc>.
+ * emailThu: chỉ `npm run dev` mới đưa vào, để sửa giao diện trên máy mình mà không cần Access.
+ */
+export async function xuLyQuanTri(req: Request, env: MoiTruong, emailThu?: string): Promise<Response> {
   try {
-    const qua = await vaoCua(req, env);
+    const qua = await vaoCua(req, env, emailThu);
     const viec = VIEC[`${req.method} ${new URL(req.url).pathname.split("/").at(-1)}`];
     if (!viec) throw new Loi(404, { loi: "khong-thay" });
     return traVe(await viec(req, qua.env, qua.email));

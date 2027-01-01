@@ -10,7 +10,7 @@
     "prebuild:next": "tsx scripts/lay-noi-dung.ts && tsx scripts/anh-chia-se.ts",
     "build:next": "next build",
     "build": "opennextjs-cloudflare build",
-    "preview": "npm run build && opennextjs-cloudflare preview",
+    "preview": "npm run build && tsx scripts/khoa-thu.ts && opennextjs-cloudflare preview",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
