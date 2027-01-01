@@ -133,5 +133,8 @@ export function getKho(nn: NgonNgu): Kho {
   return (daTao[nn] ??= taoKho(doc[nn](), nn));
 }
 
+/** Dữ liệu tiếng Việt chưa kiểm, để bài thử sửa hỏng một chỗ rồi xem taoKho có chặn không. */
+export const duLieuThoVi = (): DuLieuTho => doc.vi();
+
 /** Giờ lúc dựng trang. Trình duyệt sẽ tính lại theo giờ thật. */
 export const bayGio = (): number => Date.now();
