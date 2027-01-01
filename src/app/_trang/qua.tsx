@@ -5,6 +5,7 @@ import { MAC_DINH, type NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { DatMon, LuoiMon } from "@/features/chon-qua";
 import { chuTheo } from "@/shared/config/chu-theo";
+import { KHUNG_LON } from "@/shared/lib/co-anh";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { boLd, duongDanLd, pageMetadata } from "@/shared/lib/seo";
 import { DuongDan } from "@/shared/ui/duong-dan";
@@ -43,7 +44,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
         <DuongDan nn={nn} buoc={buoc} className="mb-1 lg:mb-3" />
         <div className="grid grid-cols-1 gap-x-[clamp(28px,4.6vw,76px)] gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="khung-xem tran-le self-start">
-            <BaMon bo={bo} nn={nn} sizes="(min-width: 1024px) 22vw, 38vw" uuTien />
+            <BaMon bo={bo} nn={nn} khung={KHUNG_LON} uuTien />
           </div>
           <div className="grid grid-cols-1 content-start gap-5">
             <div className="grid gap-2">
