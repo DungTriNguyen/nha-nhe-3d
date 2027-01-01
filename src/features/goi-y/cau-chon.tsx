@@ -4,11 +4,19 @@ import { dinhDangTien } from "@/domain/gia";
 import { DIP_CAU, goiY, NGUOI_NHAN, type NguoiNhan } from "@/domain/goi-y";
 import { conBaoNhieuNgay, hanNhanLe, ngayGon, NGAY_TANG } from "@/domain/lich";
 import { useQua } from "@/features/chon-qua";
+import type { Khung } from "@/shared/lib/co-anh";
 import { useLuc } from "@/shared/lib/dung-trinh-duyet";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NenMon } from "@/shared/ui/o-mon";
 import { doiCau, useCau } from "./kho";
+
+/** Ô ảnh bên trái thẻ gợi ý. Món ở đây cao 82% ô, ở ô thường là 68%, nên bề cao tính thêm phần chênh. */
+const O_GOI: Khung = [
+  { tu: 1104, rong: 13, cao: 21 },
+  { tu: 640, rong: 29, cao: 33 },
+  { rong: 38, cao: 66 },
+];
 
 /** Một câu hai chỗ trống: tặng ai thì ra bộ quà, nhân dịp gì thì ra hạn nhắn shop. */
 export function CauChon({ lucDung }: { lucDung: number }) {
@@ -56,7 +64,7 @@ export function CauChon({ lucDung }: { lucDung: number }) {
           .map((m) => (
             <li key={m.slug}>
               <LienKet href={`/mon/${m.slug}`} className="the-goi group">
-                <NenMon mon={m} chu={chu} sizes="(min-width: 1100px) 13vw, 40vw" trangTri />
+                <NenMon mon={m} chu={chu} khung={O_GOI} trangTri />
                 <span className="grid content-start gap-1.5 p-4 lg:p-5">
                   <h3>{m.ten}</h3>
                   <span>{m.viSao}</span>

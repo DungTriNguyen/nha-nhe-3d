@@ -56,8 +56,8 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         </div>
         <div className="mo-canh">
           <span className="mo-to hoa-van" aria-hidden="true" />
-          <Anh anh={tren!} sizes="(min-width: 1024px) 24vw, 40vw" className="mo-tren" />
-          <Anh anh={chinh!} sizes="(min-width: 1024px) 32vw, 54vw" uuTien className="mo-chinh" />
+          <Anh anh={tren!} sizes="(min-width: 1024px) 28vw, 47vw" className="mo-tren" />
+          <Anh anh={chinh!} sizes="(min-width: 1024px) 32vw, 61vw" uuTien className="mo-chinh" />
           <Anh anh={phai!} sizes="(min-width: 1024px) 32vw, 56vw" className="mo-phai" />
           <NhanAnh loai={chinh!.loai} chu={chu} />
         </div>
@@ -92,8 +92,8 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           </NutNhan>
         </div>
         <div className="nhieu-canh">
-          <Anh anh={nhieu1!} sizes="(min-width: 1024px) 36vw, 70vw" trangTri className="nhieu-mot" />
-          <Anh anh={nhieu2!} sizes="(min-width: 1024px) 34vw, 64vw" trangTri className="nhieu-hai" />
+          <Anh anh={nhieu1!} sizes="(min-width: 1024px) 29vw, 62vw" trangTri className="nhieu-mot" />
+          <Anh anh={nhieu2!} sizes="(min-width: 1024px) 33vw, 60vw" trangTri className="nhieu-hai" />
           <NhanAnh loai={nhieu1!.loai} chu={chu} />
         </div>
       </section>

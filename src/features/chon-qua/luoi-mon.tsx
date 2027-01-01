@@ -1,11 +1,22 @@
 "use client";
 
 import { xetMon } from "@/domain/chon-qua";
+import type { Khung } from "@/shared/lib/co-anh";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NenMon } from "@/shared/ui/o-mon";
 import { useTenHien } from "./hoa-van";
 import { useQua } from "./kho";
+
+/** Cỡ ô thứ i, khớp với .luoi-ghep và .luoi-deu trong globals.css. Điện thoại hai cột, có ô chiếm cả hàng. */
+const oLuoi = (rong: number, cao: number, caHang: boolean): Khung => [
+  { tu: 1024, rong, cao },
+  { tu: 640, rong: caHang ? 91 : 45, cao: 55 },
+  { rong: caHang ? 91 : 45, cao: 62 },
+];
+const COT = [4, 3, 5, 5, 3, 4, 4, 3, 5, 5, 4, 3];
+const oGhep = (i: number) => oLuoi(COT[i % 12]! * 7.6, 29, i % 12 === 2 || i % 12 === 9);
+const oDeu = (i: number, so: number) => oLuoi(so === 2 ? 45 : so === 3 ? 30 : 22, 26, so === 3 && i === 0);
 
 /**
  * Món nằm trên nền in tên người nhận, tên món ở thẻ treo góc dưới. Tên khách gõ dài quá thì thẻ báo ngay.
@@ -20,20 +31,13 @@ export function LuoiMon({ chi }: { chi?: string[] }) {
 
   return (
     <ul className={chi ? "luoi-deu" : "luoi-ghep"} data-so={hien.length}>
-      {hien.map((m) => {
+      {hien.map((m, i) => {
         const loi = xetMon(qua, qua.mon.find((x) => x.slug === m.slug) ?? { slug: m.slug, chu: null }, m);
         const bo = dsBo.find((b) => b.mon.includes(m.slug));
         return (
           <li key={m.slug} className="relative">
             <LienKet href={`/mon/${m.slug}`} className="group block h-full">
-              <NenMon
-                mon={m}
-                chu={chu}
-                sizes={
-                  chi ? "(min-width: 1024px) 32vw, 46vw" : "(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 90vw"
-                }
-                trangTri
-              >
+              <NenMon mon={m} chu={chu} khung={chi ? oDeu(i, hien.length) : oGhep(i)} trangTri>
                 <span className="the-gia">
                   <h3>{m.ten}</h3>
                   {!chi && bo && <b>{t.trongBo(bo.ten)}</b>}

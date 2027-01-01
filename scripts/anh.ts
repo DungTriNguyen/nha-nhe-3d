@@ -1,6 +1,6 @@
 /**
  * Thu nhỏ ảnh gốc: assets-src/<tên>.{jpg,png} thành public/anh/<tên>.<mã>-<rộng>.{avif,webp}
- * và ghi thông số vào src/content/anh.json. Mã tính từ nội dung ảnh, nên thay ảnh là đổi địa chỉ ảnh
+ * và ghi thông số vào src/content/anh.json. Mã tính từ nội dung ảnh và mức nén, nên thay ảnh là đổi địa chỉ ảnh
  * và trình duyệt không giữ bản cũ. Ảnh gốc không nằm trong repo: máy nào thiếu ảnh gốc thì giữ thông số cũ.
  *
  *   npm run anh
@@ -15,7 +15,10 @@ import type { ThongSoAnh } from "../src/domain/mon";
 const GOC = "assets-src";
 const RA = "public/anh";
 const BANG = "src/content/anh.json";
-const CO = [360, 540, 800, 1200, 1800, 2600];
+/** Cỡ nhỏ chia dày, vì trên điện thoại một món chỉ hiện rộng 80 đến 200 px. */
+const CO = [160, 240, 300, 360, 450, 540, 660, 800, 1200, 1800, 2600];
+const AVIF = { quality: 50, effort: 5 };
+const WEBP = { quality: 80, effort: 5 };
 
 async function main() {
   await mkdir(RA, { recursive: true });
@@ -26,19 +29,20 @@ async function main() {
     const { name } = parse(f);
     if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Tên ảnh chỉ gồm chữ thường không dấu, số, gạch nối: ${f}`);
     const duLieu = await readFile(join(GOC, f));
-    const ma = createHash("sha256").update(duLieu).digest("hex").slice(0, 8);
+    const ma = createHash("sha256")
+      .update(duLieu)
+      .update(JSON.stringify([AVIF, WEBP]))
+      .digest("hex")
+      .slice(0, 8);
     const anh = sharp(duLieu).rotate();
     const { width: rong = 0, height: cao = 0 } = await sharp(await anh.toBuffer()).metadata();
-    const co = [...new Set([...CO.filter((c) => c < rong), Math.min(rong, CO.at(-1)!)])];
+    const co = [...new Set([...CO.filter((c) => c < rong * 0.95), Math.min(rong, CO.at(-1)!)])];
     if (bang[name]?.ma !== ma || !co.every((c) => existsSync(join(RA, `${name}.${ma}-${c}.avif`)))) {
       await Promise.all(
         co.flatMap((c) => {
           const nho = anh.clone().resize({ width: c, withoutEnlargement: true });
           const ra = join(RA, `${name}.${ma}-${c}`);
-          return [
-            nho.clone().avif({ quality: 58, effort: 5 }).toFile(`${ra}.avif`),
-            nho.clone().webp({ quality: 80, effort: 5 }).toFile(`${ra}.webp`),
-          ];
+          return [nho.clone().avif(AVIF).toFile(`${ra}.avif`), nho.clone().webp(WEBP).toFile(`${ra}.webp`)];
         }),
       );
     }
