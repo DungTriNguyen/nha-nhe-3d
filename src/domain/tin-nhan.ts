@@ -1,5 +1,6 @@
 import { chuanHoa } from "./chu-khac";
-import { chuTrenMon, maQua, tienQua, type MonBan, type Qua, type RiengTu } from "./chon-qua";
+import { chuTrenMon, maQua, tienQua, type BoBan, type MonBan, type Qua, type RiengTu } from "./chon-qua";
+import { xetDanhSach } from "./danh-sach";
 import { dinhDangTien } from "./gia";
 import { ngayDu } from "./lich";
 import type { NgonNgu } from "./ngon-ngu";
@@ -35,17 +36,10 @@ const CAU = {
   },
 } satisfies Record<NgonNgu, object>;
 
-/** Lời mở đầu của các nút nhắn tin chung, để khách khỏi nghĩ mở lời ra sao. */
-export const TIN_MO: Record<NgonNgu, { chung: string; nhieu: string }> = {
-  vi: {
-    chung: "Chào shop, mình muốn hỏi về ",
-    nhieu: "Chào shop, mình muốn đặt nhiều bộ quà, mỗi bộ một tên.\nSố bộ: \nDịp: \nCần trước ngày: \nBộ mình thích: ",
-  },
-  en: {
-    chung: "Hi, I have a question about ",
-    nhieu:
-      "Hi, I would like several gift sets, each with its own name.\nHow many sets: \nOccasion: \nNeeded by: \nThe set I like: ",
-  },
+/** Lời mở đầu của nút nhắn tin chung, để khách khỏi nghĩ mở lời ra sao. */
+export const TIN_MO: Record<NgonNgu, string> = {
+  vi: "Chào shop, mình muốn hỏi về ",
+  en: "Hi, I have a question about ",
 };
 
 /** Lời nhắn đặt quà. Trang nào cũng gọi hàm này nên tên, mã món, chữ trên món không bao giờ bị thiếu. */
@@ -70,5 +64,45 @@ export function soanTinQua(qua: Qua, rieng: RiengTu, ds: readonly MonBan[], link
     `${c.ma}: ${maQua(qua)}`,
     `${c.xem}: ${link}`,
     c.duyet,
+  ].join("\n");
+}
+
+const CAU_NHIEU = {
+  vi: {
+    mo: (so: number, bo: string) => `Chào shop, mình muốn đặt ${so} bộ ${bo}, mỗi bộ một tên:`,
+    chuaCo: (bo: string) => `Chào shop, mình muốn đặt nhiều bộ ${bo}, mỗi bộ một tên.\nSố bộ: \nDịp: `,
+    mon: "Mỗi bộ gồm",
+    dai: "Tên dài quá chỗ ghi, nhờ shop gợi ý cách viết",
+    cuoi: "Nhờ shop báo giá, ngày giao và gửi hình duyệt trước khi in.",
+  },
+  en: {
+    mo: (so: number, bo: string) => `Hi, I would like ${so} of the gift set ${bo}, each with its own name:`,
+    chuaCo: (bo: string) =>
+      `Hi, I would like several of the gift set ${bo}, each with its own name.\nHow many sets: \nOccasion: `,
+    mon: "In each set",
+    dai: "These names are too long, please suggest how to write them",
+    cuoi: "Please send me a price, a delivery date and an approval image before printing.",
+  },
+} satisfies Record<NgonNgu, object>;
+
+/** Lời nhắn đặt nhiều bộ. Danh sách tên chỉ nằm ở đây, không vào link. */
+export function soanTinNhieu(
+  { ten, ngay }: { ten: readonly string[]; ngay: string },
+  bo: BoBan & { ten: string },
+  ds: readonly MonBan[],
+  nn: NgonNgu,
+): string {
+  const c = CAU_NHIEU[nn];
+  const mon = bo.mon.flatMap((s) => ds.find((m) => m.slug === s) ?? []);
+  const tenBo = bo.ten.toLowerCase();
+  const dai = xetDanhSach(ten, mon).filter((x) => x.khongVua.length);
+  return [
+    ten.length ? c.mo(ten.length, tenBo) : c.chuaCo(tenBo),
+    ...ten.map((t, i) => `${i + 1}. ${t}`),
+    "",
+    `${c.mon}: ${mon.map((m) => `${m.ten} (${m.ma})`).join(", ")}.`,
+    ...(dai.length ? [`${c.dai}: ${dai.map((x) => x.ten).join(", ")}.`] : []),
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(ngay) ? [`${CAU[nn].ngay} ${ngayDu(ngay, nn)}.`] : []),
+    c.cuoi,
   ].join("\n");
 }

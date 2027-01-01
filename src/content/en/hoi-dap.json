@@ -3,24 +3,68 @@
     "hoi": "What do you sell?",
     "dap": "Only 3D printed gifts with a name on them, in sets of three made for one person: your mum, partner, teacher or colleague. We do not sell single items, wrapping paper, bows or cards."
   },
+  "Món nhận được có giống ảnh không?": {
+    "hoi": "Will it look like the photos?",
+    "dap": "The photos show the designers' own prints and the names in them are examples. We send you an image with your name and colours to approve before printing, with {suaHinhLan} rounds of changes free."
+  },
+  "Quà có kèm hộp hay giấy gói không?": {
+    "hoi": "Does it come in a gift box?",
+    "dap": "No. You get the three printed items, without a gift box, wrapping paper, bow or card. The name pattern on this site is only a backdrop."
+  },
+  "Đồ in 3D có bền không?": {
+    "hoi": "Do 3D prints last?",
+    "dap": "They are printed in PLA or PETG and do well indoors. Keep them away from flames, a hot car and hard falls. Each item page has a list of what to avoid."
+  },
+  "Mẫu in lấy ở đâu?": {
+    "hoi": "Where do the designs come from?",
+    "dap": "Most are shared online by their designers under licences that allow selling prints and making changes. We name every designer."
+  },
   "Tên có dấu tiếng Việt in được không?": {
     "hoi": "Can you print names with Vietnamese accents?",
     "dap": "Yes. Type the name with its accents. Each item has its own limit and the site tells you when a name is too long."
   },
-  "Món nhận được có giống ảnh không?": {
-    "hoi": "Will it look like the photos?",
-    "dap": "The photos show the designers' own prints and the names in them are examples. We send you an image with your name and colours to approve before printing, with {suaHinhLan} rounds of changes free."
+  "Mỗi món ghi một chữ khác nhau được không?": {
+    "hoi": "Can each item say something different?",
+    "dap": "Yes. After picking a set, tap Review and edit the text on each item. Clear a field to leave that item plain."
+  },
+  "Chọn màu được không?": {
+    "hoi": "Can I choose the colours?",
+    "dap": "Yes. Tell us the colours you like in the chat and we show them in the approval image before printing."
   },
   "Có phải trả tiền ngay trên web không?": {
     "hoi": "Do I pay on this site?",
     "dap": "No. The site only writes the message for you. You approve the image and the price with us, then pay a {datCocPhanTram}% deposit."
   },
+  "Cần nhắn shop trước bao lâu?": {
+    "hoi": "How early should I message you?",
+    "dap": "The calendar on the home page shows the last day to message us for each occasion. For a birthday, pick the date and it works that out. If you are later than that, ask us first."
+  },
+  "Đặt rồi có đổi tên được không?": {
+    "hoi": "Can I change the name after ordering?",
+    "dap": "Yes, until you approve the image. {suaHinhLan} rounds of changes are free. We print once you approve, so check every letter and accent first."
+  },
+  "Đặt cho cả công ty hay cả lớp thì làm sao?": {
+    "hoi": "How do I order for a company or a class?",
+    "dap": "Paste the list of names, one per line. The site counts the sets and points out names that are too long. From ten sets we give you a separate price."
+  },
   "Gửi thẳng tới người nhận được không?": {
     "hoi": "Can you ship straight to the recipient?",
     "dap": "Yes, with no price inside. You pay in full first for these orders, because we never collect money from the recipient. Send the address to us in the chat, this site does not ask for it."
   },
+  "Phí giao bao nhiêu?": {
+    "hoi": "How much is delivery?",
+    "dap": "Prices on this site do not include delivery. We tell you the fee in the chat before you pay a deposit."
+  },
+  "Shop giao tới đâu?": {
+    "hoi": "Where do you deliver?",
+    "dap": "Anywhere in Vietnam. We do not ship abroad yet."
+  },
   "Món gãy hoặc sai tên thì sao?": {
     "hoi": "What if something is broken or misspelled?",
     "dap": "Send us a photo within {baoLoiNgay} days of delivery. If it is our mistake or shipping damage, we make it again."
+  },
+  "Web có lưu thông tin của tôi không?": {
+    "hoi": "Does this site store my information?",
+    "dap": "Names, items and dates stay on your device. There are no accounts and we do not ask for phone numbers or addresses. The link to your gift list does contain the name and items, so anyone with it can see them."
   }
 }

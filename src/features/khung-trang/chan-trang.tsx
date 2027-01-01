@@ -49,13 +49,7 @@ export function ChanTrang({ nn, mon, bo, dip, rongTen }: Props) {
             de={chu.chan.qua}
             ds={[...toi("/qua", bo), { ten: chu.chan.tatCa, href: "/#mon" }, ...toi("/dip", dip)]}
           />
-          <Cot
-            de={chu.chan.shop}
-            ds={[
-              { ten: chu.chung.dau.hoiDap, href: "/#hoi-dap" },
-              ...DS_TRANG.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` })),
-            ]}
-          />
+          <Cot de={chu.chan.shop} ds={DS_TRANG.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` }))} />
           <div>
             <h2 className={DE}>{chu.chan.nhan}</h2>
             <ul>

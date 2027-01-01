@@ -50,7 +50,7 @@ describe("ngày lễ sắp tới", () => {
   });
   it("hạn nhắn khớp với trang dịp", () => {
     for (const d of dip)
-      if (d.slug in NHAN_TRUOC_NGAY)
+      if (d.ngayLe && d.slug in NHAN_TRUOC_NGAY)
         expect(luiNgay(d.ngayLe, NHAN_TRUOC_NGAY[d.slug as keyof typeof NHAN_TRUOC_NGAY])).toBe(d.hanDat);
   });
 });

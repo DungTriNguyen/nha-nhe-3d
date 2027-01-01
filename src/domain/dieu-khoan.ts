@@ -34,9 +34,17 @@ export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
   });
 }
 
+/** Các nhóm ở trang hỏi đáp, theo thứ tự hiện. */
+export const NHOM_HOI = ["mon", "chu", "dat", "giao", "loi", "rieng"] as const;
+
 export const hoiDapSchema = z.object({
+  nhom: z.enum(NHOM_HOI),
   hoi: z.string().min(8).endsWith("?"),
   dap: z.string().min(20),
+  /** Địa chỉ trang nói kỹ hơn, lấy trong shared/config/trang-thong-tin.ts. */
+  xem: z.string().optional(),
+  /** Câu hay hỏi nhất, hiện thêm ở trang chủ. */
+  trangChu: z.literal(true).optional(),
 });
 export type HoiDap = z.infer<typeof hoiDapSchema>;
 

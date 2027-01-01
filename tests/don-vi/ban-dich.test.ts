@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import chinhSachVi from "@/content/chinh-sach.json";
 import { getKho } from "@/data";
 import { ghepBanDich } from "@/data/ban-dich";
 import { kyTuKhongKhacDuoc } from "@/domain/chu-khac";
@@ -52,7 +53,7 @@ describe("bản tiếng Anh đang dùng", () => {
       bo: await k.dsBo(),
       dip: await k.dsDip(),
       hoi: await k.hoiDap(),
-      chinhSach: await Promise.all(DS_TRANG.filter((t) => t !== "nguon-mau").map((t) => k.chinhSach(t))),
+      chinhSach: await Promise.all(chinhSachVi.map((c) => k.chinhSach(c.slug))),
     };
     expect(cacChu(nd, /\.(tenMau$|tacGia|thietKe)/).filter(([, x]) => VIET.test(x))).toEqual([]);
   });

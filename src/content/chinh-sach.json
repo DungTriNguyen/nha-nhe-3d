@@ -189,6 +189,9 @@
             "chu": "Tên người nhận, món đã chọn, chữ trên món, ngày cần và việc có gửi thẳng hay không. Trình duyệt nhớ để bạn mở lại không phải chọn từ đầu."
           },
           {
+            "chu": "Danh sách tên bạn dán ở trang Đặt số lượng. Danh sách này không có trong link nào, bấm Xóa danh sách là mất."
+          },
+          {
             "chu": "Giao diện sáng hay tối."
           },
           {
@@ -297,6 +300,65 @@
           },
           {
             "chu": "Hai bên không thống nhất được thì bạn có thể nhờ cơ quan hoặc hội bảo vệ người tiêu dùng, hòa giải, trọng tài hoặc tòa án."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cach-dat",
+    "tieuDe": "Đặt quà thế nào?",
+    "moDau": "Năm bước, từ lúc gõ tên tới lúc quà tới tay người nhận. Web không nhận tiền, mọi thứ chốt trong khung chat với shop.",
+    "muc": [
+      {
+        "de": "Gõ tên, chọn bộ",
+        "y": [
+          {
+            "chu": "Bạn gõ tên người nhận rồi chọn một bộ ba món. Tên dài quá chỗ ghi thì web báo ngay tại món đó."
+          },
+          {
+            "chu": "Muốn chữ trên ba món khác nhau thì bấm Xem lại rồi sửa từng món."
+          }
+        ]
+      },
+      {
+        "de": "Nhắn shop",
+        "y": [
+          {
+            "chu": "Web soạn sẵn lời nhắn có tên, mã món, chữ trên món và ngày cần. Bạn chép rồi gửi qua kênh quen dùng."
+          },
+          {
+            "chu": "Shop báo phí giao trong khung chat trước khi bạn cọc."
+          }
+        ]
+      },
+      {
+        "de": "Duyệt hình",
+        "y": [
+          {
+            "chu": "Shop gửi hình có đúng tên và màu. Bạn soi kỹ từng dấu, sửa {suaHinhLan} lần không tính thêm tiền."
+          }
+        ]
+      },
+      {
+        "de": "Cọc, shop in",
+        "y": [
+          {
+            "chu": "Duyệt xong bạn cọc {datCocPhanTram}% thì shop bắt đầu in."
+          },
+          {
+            "chu": "Gửi thẳng cho người nhận thì bạn trả đủ trước, vì shop không thu tiền người nhận."
+          }
+        ]
+      },
+      {
+        "de": "Nhận quà",
+        "y": [
+          {
+            "chu": "Shop giao toàn quốc. Trong gói không có giấy ghi giá."
+          },
+          {
+            "chu": "Món gãy hay sai tên thì bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày. Lỗi do shop hoặc do vận chuyển thì shop làm lại."
           }
         ]
       }

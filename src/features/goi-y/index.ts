@@ -1,2 +1,2 @@
 export { CauChon } from "./cau-chon";
-export { DipGan } from "./dip-gan";
+export { DipGan, ToSinhNhat } from "./dip-gan";
