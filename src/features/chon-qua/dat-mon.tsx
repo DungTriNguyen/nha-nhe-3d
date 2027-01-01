@@ -1,11 +1,14 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { boDangChon, chonBo, linkQua, xetMon } from "@/domain/chon-qua";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinQua } from "@/domain/tin-nhan";
 import { moNhanTin } from "@/features/nhan-tin";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChuMon } from "./chu-mon";
+import { goiQua } from "./goi-qua";
 import { khoBang, useQua } from "./kho";
 import { OTen } from "./o-ten";
 
@@ -23,12 +26,26 @@ export function DatMon({ bo: slugBo, mon: slugMon, tenMau }: { bo: string; mon?:
   const chon = phan.mon.find((x) => x.slug === slugMon);
   const loi = mon && chon && !daChon ? xetMon(phan, chon, mon) : null;
 
-  const them = () => {
-    if (!daChon) doi(phan);
-    khoBang.ghi(true);
+  const hen = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const duong = usePathname();
+  // Khách đã sang trang khác thì bảng xem lại không tự mở nữa.
+  useEffect(() => () => clearTimeout(hen.current), [duong]);
+
+  const them = (nut: Element) => {
+    clearTimeout(hen.current);
+    if (daChon) return khoBang.ghi(true);
+    doi(phan);
+    const cho = goiQua(
+      bo.mon.flatMap((s) => ds.find((m) => m.slug === s) ?? []),
+      nut,
+    );
+    hen.current = setTimeout(() => khoBang.ghi(true), cho);
   };
   /** Nhắn đúng bộ đang xem, không kèm bộ khác đã chọn trước đó. */
-  const nhan = () => moNhanTin(soanTinQua(phan, rieng, ds, `${location.origin}${duongTheo(nn, linkQua(phan))}`, nn));
+  const nhan = () => {
+    clearTimeout(hen.current);
+    moNhanTin(soanTinQua(phan, rieng, ds, `${location.origin}${duongTheo(nn, linkQua(phan))}`, nn));
+  };
 
   return (
     <div className="grid grid-cols-1 gap-4">
@@ -40,7 +57,7 @@ export function DatMon({ bo: slugBo, mon: slugMon, tenMau }: { bo: string; mon?:
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
-        <button type="button" className="nut nut-son" onClick={them}>
+        <button type="button" className="nut nut-son" onClick={(e) => them(e.currentTarget)}>
           {daChon ? t.daChon : dang ? t.doiBo : t.themBo(bo.mon.length)}
         </button>
         <button type="button" className="nut nut-vien" onClick={nhan}>

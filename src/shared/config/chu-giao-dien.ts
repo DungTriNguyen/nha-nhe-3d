@@ -53,6 +53,7 @@ export const chuVi = {
     guiThang: "Gửi thẳng người nhận, không kèm giá. Bạn trả đủ trước cho shop.",
     tamTinhBo: "Tạm tính cả bộ",
     chuaGiao: "Chưa gồm phí giao",
+    khongHop: "Quà gồm các món in, không kèm hộp hay nơ.",
     nhan: "Nhắn shop đặt quà",
     conLoi: "Có món đang quá dài chữ, bạn xem lại phía trên.",
     ma: "Mã đối chiếu",

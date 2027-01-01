@@ -125,7 +125,9 @@ function NoiDung() {
         <p className="flex items-baseline justify-between gap-4 text-[1.15rem]">
           {t.tamTinhBo} <b className="text-[1.5rem] tabular-nums">{dinhDangTien(tienQua(qua, ds), nn)}</b>
         </p>
-        <p className="text-phu">{t.chuaGiao}</p>
+        <p className="text-phu">
+          {t.chuaGiao}. {t.khongHop}
+        </p>
       </div>
       <button type="button" className="nut nut-son" onClick={nhan}>
         {t.nhan}

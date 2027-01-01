@@ -9,6 +9,22 @@ export const chuTrangEn: ChuTrang = {
     tieuDe: "Your gift list",
     moTa: "The gifts saved in this link: the recipient's name, the 3D printed items, the text on each one and a reference code for messaging us.",
   },
+  chinhSach: {
+    capNhat: (ngay) => `Updated ${ngay}`,
+    deXuat: "Proposed",
+    deXuatTa: "We are not open yet. Lines marked “Proposed” are still being decided and are not promises.",
+  },
+  lienHe: {
+    kenhDe: "Message us",
+    kenhTa: "This site writes the message for you. Copy it and paste it into the chat.",
+    nguoiBanDe: "Seller",
+    ten: "Name",
+    diaChi: "Address",
+    maSoThue: "Tax code",
+    dienThoai: "Phone",
+    email: "Email",
+    dangCapNhat: "Coming soon",
+  },
   nguonMau: {
     tieuDe: "Design and photo credits",
     moDau:

@@ -9,6 +9,10 @@ export const dieuKhoanSchema = z.object({
   datCocPhanTram: z.number().int().min(0).max(100),
   suaHinhLan: z.number().int().positive(),
   giaoHangNgay: z.tuple([z.number().int(), z.number().int()]),
+  hoanTienNgay: z.number().int().positive(),
+  /** Báo đã nhận phản ánh, tính bằng ngày làm việc. */
+  phanHoiNgay: z.number().int().positive(),
+  giaiQuyetNgay: z.number().int().positive(),
 });
 export type DieuKhoan = z.infer<typeof dieuKhoanSchema>;
 
@@ -19,6 +23,9 @@ export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
     datCocPhanTram: String(k.datCocPhanTram),
     suaHinhLan: String(k.suaHinhLan),
     giaoHangNgay: hienSoNgay(k.giaoHangNgay, nn),
+    hoanTienNgay: String(k.hoanTienNgay),
+    phanHoiNgay: String(k.phanHoiNgay),
+    giaiQuyetNgay: String(k.giaiQuyetNgay),
   };
   return chu.replace(/\{(\w+)\}/g, (_, ten: string) => {
     const x = so[ten];
@@ -32,3 +39,42 @@ export const hoiDapSchema = z.object({
   dap: z.string().min(20),
 });
 export type HoiDap = z.infer<typeof hoiDapSchema>;
+
+export const chinhSachSchema = z.object({
+  /** Trùng với địa chỉ trang trong shared/config/trang-thong-tin.ts. */
+  slug: z.string(),
+  tieuDe: z.string().min(1),
+  moDau: z.string().min(1),
+  muc: z
+    .array(
+      z.object({
+        de: z.string().min(1),
+        /** choDuyet: chủ shop chưa chốt, trang gắn nhãn "Đề xuất" ở cuối dòng. Chốt rồi thì bỏ đi. */
+        y: z.array(z.object({ chu: z.string().min(1), choDuyet: z.literal(true).optional() })).min(1),
+      }),
+    )
+    .min(1),
+});
+export type ChinhSach = z.infer<typeof chinhSachSchema>;
+
+/** Thông tin người bán phải công khai. Chưa có thì để null, trang ghi "đang cập nhật". Không tự điền. */
+export const nguoiBanSchema = z.object({
+  ten: z.string().min(1).nullable(),
+  diaChi: z.string().min(1).nullable(),
+  maSoThue: z
+    .string()
+    .regex(/^\d{10}(-\d{3}|\d{2})?$/)
+    .nullable(),
+  dienThoai: z.string().min(1).nullable(),
+  email: z.email().nullable(),
+});
+export type NguoiBan = z.infer<typeof nguoiBanSchema>;
+
+/** Những việc còn thiếu trước khi bỏ demo ở dieu-khoan.json. Còn việc nào mà đã bỏ thì build dừng. */
+export function conThieuTruocKhiMo(cs: readonly ChinhSach[], nb: NguoiBan): string[] {
+  const dong = cs.flatMap((c) => c.muc.flatMap((m) => m.y.filter((y) => y.choDuyet).map(() => c.slug)));
+  return [
+    ...[...new Set(dong)].map((s) => `${s} còn ${dong.filter((x) => x === s).length} dòng đề xuất chưa chốt`),
+    ...(["ten", "diaChi", "maSoThue"] as const).filter((k) => !nb[k]).map((k) => `nguoi-ban.json thiếu ${k}`),
+  ];
+}

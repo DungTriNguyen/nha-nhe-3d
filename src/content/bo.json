@@ -16,7 +16,7 @@
     "ai": ["me"],
     "mon": ["lot-ly-hoa-cuc", "gia-treo-day-chuyen", "the-ten-vien-hoa"],
     "mau": "hong",
-    "dip": ["20-10"],
+    "dip": ["20-10", "valentine", "8-3", "20-11"],
     "capNhat": "2027-01-01",
     "demo": true
   },
@@ -37,7 +37,7 @@
     "ai": ["nguoi-yeu"],
     "mon": ["hop-tim-xoay", "dau-vo-cuc", "chan-dung-anh"],
     "mau": "mo",
-    "dip": ["20-10"],
+    "dip": ["20-10", "valentine", "8-3"],
     "capNhat": "2027-01-01",
     "demo": true
   },
@@ -58,7 +58,7 @@
     "ai": ["thay-co", "ba"],
     "mon": ["gia-de-kinh", "gia-doc-sach", "kep-trang-sach"],
     "mau": "troi",
-    "dip": ["20-10"],
+    "dip": ["20-10", "8-3", "20-11"],
     "capNhat": "2027-01-01",
     "demo": true
   },
@@ -79,7 +79,7 @@
     "ai": ["dong-nghiep", "ban"],
     "mon": ["lich-de-ban", "hop-giay-nho", "hop-danh-thiep"],
     "mau": "ma",
-    "dip": ["20-10"],
+    "dip": ["20-10", "valentine", "8-3", "20-11"],
     "capNhat": "2027-01-01",
     "demo": true
   }

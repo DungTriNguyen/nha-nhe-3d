@@ -7,7 +7,7 @@ import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { hoaVanSan } from "@/data/hoa-van";
 import { ChanTrang, DauTrang } from "@/features/khung-trang";
-import { BangChon, HoaVan, NguonQua, taoBoMon, taoDsBo } from "@/features/chon-qua";
+import { BangChon, GoiQua, HoaVan, NguonQua, taoBoMon, taoDsBo } from "@/features/chon-qua";
 import { HopNhanTin } from "@/features/nhan-tin";
 import { mauTrinhDuyet, thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
@@ -84,6 +84,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
             </main>
             <ChanTrang nn={nn} mon={mon} bo={bo} dip={dip} rongTen={tenMau.chuRong} />
             <BangChon />
+            <GoiQua />
             <HopNhanTin />
             <HoaVan />
           </NguonQua>{" "}

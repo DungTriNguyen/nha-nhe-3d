@@ -142,6 +142,55 @@ test("nhắn riêng bộ đang xem, không kèm bộ đã chọn trước đó",
   expect(tin).not.toContain("P5-13");
 });
 
+test("chọn bộ thì ba món vào hộp, nơ hiện tên người nhận, rồi bảng xem lại mới mở và hộp tự tan", async ({ page }) => {
+  await mo(page, "/qua/cho-me");
+  await oTen(page).fill("Dì Sáu");
+  // Món bay bằng chính ảnh đang hiện, nên đợi ảnh tải xong như khách đang nhìn thấy.
+  const anh = page.locator(".khung-xem img");
+  await expect
+    .poll(() =>
+      anh.evaluateAll((ds) =>
+        ds.every((a) => (a as HTMLImageElement).complete && (a as HTMLImageElement).naturalWidth > 0),
+      ),
+    )
+    .toBe(true);
+  await chon(page, CHON_BO);
+  const goi = page.locator(".goi");
+  await expect(goi.locator("b")).toHaveText("Dì Sáu");
+  await expect(goi.locator(".goi-mon")).toHaveCount(3);
+  await expect(bang(page)).toBeVisible();
+  await expect(bang(page).getByText(/không kèm hộp hay nơ/)).toBeVisible();
+  await expect(goi).toHaveCount(0);
+});
+
+test("đã chọn bộ rồi bấm lại thì mở bảng ngay, không gói lại", async ({ page }) => {
+  await mo(page, "/qua/cho-me");
+  await chon(page, CHON_BO);
+  await expect(bang(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".goi")).toHaveCount(0);
+  await chon(page, "Đã chọn, xem lại");
+  await expect(page.locator(".goi")).toHaveCount(0);
+  await expect(bang(page)).toBeVisible();
+});
+
+test("chọn cả bộ rồi sang trang khác ngay thì bảng xem lại không tự mở", async ({ page }) => {
+  await mo(page, "/qua/cho-me");
+  await chon(page, CHON_BO);
+  await page.getByRole("banner").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/$/, { timeout: 1000 });
+  await page.waitForTimeout(1500);
+  await expect(bang(page)).toBeHidden();
+});
+
+test("máy giảm chuyển động thì không có hộp quà, bảng mở ngay", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mo(page, "/qua/cho-me");
+  await chon(page, CHON_BO);
+  await expect(bang(page)).toBeVisible({ timeout: 800 });
+  await expect(page.locator(".goi")).toHaveCount(0);
+});
+
 test("đổi giao diện tối và đổi ngôn ngữ, tải lại vẫn giữ", async ({ page }) => {
   await mo(page, "/qua/cho-me");
   await page.locator("footer").getByRole("button", { name: "Giao diện tối" }).click();

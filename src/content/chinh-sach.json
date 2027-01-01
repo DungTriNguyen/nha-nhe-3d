@@ -1,0 +1,305 @@
+[
+  {
+    "slug": "chinh-sach/giao-hang",
+    "tieuDe": "Giao hàng và thanh toán",
+    "moDau": "Từ lúc bạn chốt hình với shop tới lúc quà tới tay người nhận: tiền trả lúc nào, giao mất bao lâu.",
+    "muc": [
+      {
+        "de": "Giá và phí giao",
+        "y": [
+          {
+            "chu": "Giá ghi trên web là giá cả bộ ba món, chưa gồm phí giao."
+          },
+          {
+            "chu": "Shop báo phí giao trong khung chat trước khi bạn cọc."
+          },
+          {
+            "chu": "Phí giao tính đúng theo giá của đơn vị vận chuyển, shop không cộng thêm.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Giá bộ là giá cuối cùng, không cộng thêm thuế.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Trả tiền",
+        "y": [
+          {
+            "chu": "Web không nhận tiền. Bạn duyệt hình và chốt giá với shop rồi mới trả."
+          },
+          {
+            "chu": "Bạn cọc {datCocPhanTram}% để shop bắt đầu in."
+          },
+          {
+            "chu": "Gửi thẳng cho người nhận thì bạn trả đủ trước, shop không thu tiền người nhận."
+          },
+          {
+            "chu": "Cọc bằng chuyển khoản. Phần còn lại bạn chuyển khoản trước khi gửi, hoặc trả cho người giao lúc nhận.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Giao tới đâu, mất bao lâu",
+        "y": [
+          {
+            "chu": "Shop giao toàn quốc."
+          },
+          {
+            "chu": "In xong, hàng đi trên đường khoảng {giaoHangNgay}. Dịp lễ có thể lâu hơn.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Shop nhắn ngày gửi dự kiến khi bạn duyệt hình, rồi nhắn tên đơn vị vận chuyển và mã vận đơn khi gửi.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Bạn có ngày cần thì nói ngay từ đầu. Không kịp thì shop báo trước khi nhận cọc.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Gửi thẳng người nhận",
+        "y": [
+          {
+            "chu": "Trong gói không có giấy ghi giá."
+          },
+          {
+            "chu": "Người giao có thể gọi cho người nhận trước khi tới, nên shop không hứa giữ được bất ngờ tới phút cuối."
+          },
+          {
+            "chu": "Bạn gửi địa chỉ và số điện thoại người nhận riêng trong khung chat, web không hỏi."
+          }
+        ]
+      },
+      {
+        "de": "Lúc nhận hàng",
+        "y": [
+          {
+            "chu": "Bạn được mở gói xem món trước khi trả phần tiền còn lại.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Giao không được vì sai địa chỉ hoặc không gọi được người nhận thì shop nhắn bạn. Phí giao lại bạn trả.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Hàng lạc trên đường thì shop in lại hoặc hoàn tiền, bạn không phải chờ shop làm việc với đơn vị vận chuyển.",
+            "choDuyet": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "chinh-sach/doi-tra",
+    "tieuDe": "Đổi trả và hoàn tiền",
+    "moDau": "Món nào cũng in theo tên riêng nên shop không bán lại được. Nhưng lỗi của shop thì shop chịu.",
+    "muc": [
+      {
+        "de": "Khi nào shop làm lại",
+        "y": [
+          {
+            "chu": "Sai tên, sai dấu, sai món hoặc sai màu so với hình bạn đã duyệt."
+          },
+          {
+            "chu": "Món gãy, nứt hoặc thiếu khi tới nơi."
+          },
+          {
+            "chu": "Bạn không kịp chờ món mới thì shop hoàn tiền món đó.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Cách báo lỗi",
+        "y": [
+          {
+            "chu": "Bạn nhắn shop trong {baoLoiNgay} ngày từ lúc nhận, kèm ảnh chụp món và gói hàng."
+          },
+          {
+            "chu": "Gửi mã đối chiếu trong lời nhắn đặt quà để shop tìm đúng đơn."
+          },
+          {
+            "chu": "Lỗi của shop hay do vận chuyển thì shop trả mọi phí gửi. Thường bạn không cần gửi món lỗi về.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Khi nào không đổi được",
+        "y": [
+          {
+            "chu": "Món in đúng hình bạn đã duyệt mà bạn đổi ý. Vì vậy bạn xem kỹ tên và dấu trước khi duyệt, shop sửa hình {suaHinhLan} lần không tính thêm tiền.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Vân lớp in, hoặc màu lệch nhẹ so với màn hình. Đồ in 3D nào cũng có.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Món hỏng vì để gần lửa, phơi nắng gắt trong xe hoặc rơi vỡ sau khi nhận.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Hủy đơn",
+        "y": [
+          {
+            "chu": "Hủy trước khi shop bắt đầu in thì bạn nhận lại đủ tiền cọc.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Shop đã in thì tiền cọc không hoàn lại.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Shop không làm được đơn đã nhận thì hoàn lại mọi khoản bạn đã trả.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Hoàn tiền",
+        "y": [
+          {
+            "chu": "Shop chuyển khoản trong {hoanTienNgay} ngày kể từ lúc hai bên thống nhất.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Các điều trên không làm giảm quyền của bạn theo Luật Bảo vệ quyền lợi người tiêu dùng."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "chinh-sach/du-lieu-khach",
+    "tieuDe": "Dữ liệu của bạn",
+    "moDau": "Web không có tài khoản, không hỏi số điện thoại hay địa chỉ. Trang này ghi rõ thứ gì nằm trên máy bạn, thứ gì shop nhận được.",
+    "muc": [
+      {
+        "de": "Nằm trên máy bạn",
+        "y": [
+          {
+            "chu": "Tên người nhận, món đã chọn, chữ trên món, ngày cần và việc có gửi thẳng hay không. Trình duyệt nhớ để bạn mở lại không phải chọn từ đầu."
+          },
+          {
+            "chu": "Giao diện sáng hay tối."
+          },
+          {
+            "chu": "Muốn xóa thì bạn xóa dữ liệu của trang này trong cài đặt trình duyệt."
+          }
+        ]
+      },
+      {
+        "de": "Máy chủ nhận được",
+        "y": [
+          {
+            "chu": "Như mọi web, máy chủ nhận địa chỉ mạng, loại trình duyệt và trang bạn mở. Web đặt trên Cloudflare nên Cloudflare xử lý phần này."
+          },
+          {
+            "chu": "Link xem lại phần quà có tên người nhận, món và chữ trên món. Ai có link đều xem được, và máy chủ nhận các chữ đó khi link được mở."
+          },
+          {
+            "chu": "Ngày cần và việc gửi thẳng không nằm trong link."
+          },
+          {
+            "chu": "Web không gắn công cụ quảng cáo hay theo dõi."
+          }
+        ]
+      },
+      {
+        "de": "Shop nhận khi bạn nhắn tin",
+        "y": [
+          {
+            "chu": "Lời nhắn đặt quà, cùng tên, số điện thoại và địa chỉ giao bạn gửi trong khung chat."
+          },
+          {
+            "chu": "Shop chỉ dùng để duyệt hình, in, giao và xử lý khi món có lỗi."
+          },
+          {
+            "chu": "Gửi thẳng cho người khác thì bạn hãy hỏi họ trước khi đưa địa chỉ và số điện thoại."
+          },
+          {
+            "chu": "Shop không đăng ảnh món có tên người nhận khi chưa hỏi bạn."
+          }
+        ]
+      },
+      {
+        "de": "Ai xem được",
+        "y": [
+          {
+            "chu": "Người của shop làm đơn đó.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Đơn vị vận chuyển nhận tên, số điện thoại và địa chỉ để giao."
+          },
+          {
+            "chu": "Ứng dụng chat bạn dùng giữ tin nhắn theo chính sách của họ."
+          },
+          {
+            "chu": "Shop không bán và không cho ai dùng thông tin này để quảng cáo.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Giữ bao lâu",
+        "y": [
+          {
+            "chu": "Địa chỉ và số điện thoại được xóa sau khi giao xong và hết hạn báo lỗi {baoLoiNgay} ngày.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Hóa đơn và sổ sách giữ theo thời hạn luật thuế và kế toán yêu cầu.",
+            "choDuyet": true
+          }
+        ]
+      },
+      {
+        "de": "Quyền của bạn",
+        "y": [
+          {
+            "chu": "Bạn có thể hỏi shop đang giữ gì, nhờ sửa, nhờ xóa, hoặc yêu cầu thôi dùng. Người nhận quà cũng có quyền này."
+          },
+          {
+            "chu": "Bạn nhắn shop qua kênh ở trang Liên hệ. Shop trả lời trong {phanHoiNgay} ngày làm việc.",
+            "choDuyet": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lien-he",
+    "tieuDe": "Liên hệ và người bán",
+    "moDau": "Nhắn shop qua kênh bạn quen dùng. Bên dưới là thông tin người bán và cách shop xử lý khi bạn chưa hài lòng.",
+    "muc": [
+      {
+        "de": "Khi bạn chưa hài lòng",
+        "y": [
+          {
+            "chu": "Bạn nhắn shop, kèm mã đối chiếu và ảnh nếu có."
+          },
+          {
+            "chu": "Shop báo đã nhận trong {phanHoiNgay} ngày làm việc.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Shop đưa cách giải quyết trong {giaiQuyetNgay} ngày làm việc kể từ lúc báo đã nhận.",
+            "choDuyet": true
+          },
+          {
+            "chu": "Hai bên không thống nhất được thì bạn có thể nhờ cơ quan hoặc hội bảo vệ người tiêu dùng, hòa giải, trọng tài hoặc tòa án."
+          }
+        ]
+      }
+    ]
+  }
+]

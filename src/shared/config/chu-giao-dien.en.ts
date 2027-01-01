@@ -51,6 +51,7 @@ export const chuEn: Chu = {
     guiThang: "Ship straight to the recipient with no price inside. You pay us in full first.",
     tamTinhBo: "Estimate for the set",
     chuaGiao: "Delivery not included",
+    khongHop: "You get the printed items only, no gift box or bow.",
     nhan: "Message us to order",
     conLoi: "One item has too many characters, please check above.",
     ma: "Reference code",

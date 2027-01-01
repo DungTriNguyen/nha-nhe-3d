@@ -3,5 +3,8 @@
   "baoLoiNgay": 7,
   "datCocPhanTram": 50,
   "suaHinhLan": 2,
-  "giaoHangNgay": [1, 3]
+  "giaoHangNgay": [2, 5],
+  "hoanTienNgay": 7,
+  "phanHoiNgay": 3,
+  "giaiQuyetNgay": 7
 }
