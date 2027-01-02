@@ -3,7 +3,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { getPlatformProxy } from "wrangler";
 import { noiDungDangDung } from "@/data/noi-dung";
 import { xuLyQuanTri, type MoiTruong } from "@/data/quan-tri";
-import { banDangSchema, KHOA_BAN_DANG, type TrangThai } from "@/domain/noi-dung";
+import { khoaAnh, maTep, tenAnhTai } from "@/domain/anh-tai";
+import { banDangSchema, KHOA_BAN_DANG, type NoiDung, type TrangThai } from "@/domain/noi-dung";
 
 const DOI = "https://doi-thu.cloudflareaccess.com";
 const AUD = "aud-thu";
@@ -37,14 +38,21 @@ async function guiThu(cach: string, viec: string, { than, the: t, dau, env: e = 
         ...(cach !== "GET" && { origin: WEB, "content-type": "application/json" }),
         ...dau,
       },
-      body: cach === "GET" ? undefined : JSON.stringify(than ?? {}),
+      body:
+        cach === "GET"
+          ? undefined
+          : than instanceof Uint8Array
+            ? new Blob([than as BlobPart])
+            : JSON.stringify(than ?? {}),
     }),
     e,
   );
 }
 const xem = async () => (await (await guiThu("GET", "trang-thai")).json()) as TrangThai;
+type Luu = { tep: string; noiDung: unknown; phienBan: string | null };
+const luuDs = (so: number, ...ds: Luu[]) => guiThu("PUT", "nhap", { than: { so, ds } });
 const luu = (zalo: string | null, phienBan: string | null, so: number) =>
-  guiThu("PUT", "nhap", { than: { tep: "lien-he", noiDung: { ...goc["lien-he"], zalo }, phienBan, so } });
+  luuDs(so, { tep: "lien-he", noiDung: { ...goc["lien-he"], zalo }, phienBan });
 const dang = (t: TrangThai) =>
   guiThu("POST", "dang", {
     than: { so: t.moi.so, nhap: Object.fromEntries(t.nhap.map((n) => [n.tep, n.phienBan])) },
@@ -136,9 +144,8 @@ describe("bản nháp", () => {
     const r = await luu("https://lua-dao.com", null, 0);
     expect(r.status).toBe(422);
     expect((await xem()).nhap).toEqual([]);
-    expect((await guiThu("PUT", "nhap", { than: { tep: "mon", noiDung: {}, phienBan: null, so: 0 } })).status).toBe(
-      422,
-    );
+    expect((await luuDs(0, { tep: "khong-co", noiDung: {}, phienBan: null })).status).toBe(422);
+    expect((await luuDs(0)).status).toBe(422);
   });
   it("máy khác vừa sửa thì không ghi đè", async () => {
     const t = await sua(ZALO);
@@ -147,6 +154,109 @@ describe("bản nháp", () => {
     expect((await dang(t)).status).toBe(200);
     // Biểu mẫu mở từ trước lần đăng, lưu lại sẽ làm mất phần vừa đăng.
     expect((await luu(so2, null, 0)).status).toBe(409);
+  });
+  it("lưu hai tệp thì được cả hai hoặc không đổi gì", async () => {
+    const ban = (t: TrangThai, tep: string) => t.nhap.find((n) => n.tep === tep)?.phienBan ?? null;
+    const coMon = { tep: "mon", noiDung: suaMon({ gia: 99_000 }).mon };
+    const coLink = { tep: "lien-he", noiDung: { ...goc["lien-he"], zalo: ZALO } };
+    expect((await luuDs(0, { ...coMon, phienBan: null }, { ...coLink, phienBan: null })).status).toBe(200);
+    const t = await xem();
+    expect(t.nhap.map((n) => n.tep).sort()).toEqual(["lien-he", "mon"]);
+
+    // Một tệp lệch phiên bản: tệp kia cũng không được ghi hay xóa.
+    const cu = { tep: "lien-he", noiDung: goc["lien-he"], phienBan: ban(t, "lien-he") };
+    for (const phienBan of [null, "ban-cu"])
+      for (const noiDung of [goc.mon, suaMon({ gia: 88_000 }).mon])
+        expect((await luuDs(0, cu, { tep: "mon", noiDung, phienBan })).status).toBe(409);
+    expect((await xem()).nhap).toEqual(t.nhap);
+
+    expect((await luuDs(0, cu, { tep: "mon", noiDung: goc.mon, phienBan: ban(t, "mon") })).status).toBe(200);
+    expect((await xem()).nhap).toEqual([]);
+  });
+});
+
+/** Đủ dài để không bị coi là tệp hỏng. Nội dung khác nhau theo số đưa vào. */
+const tepAnh = (dau: number[], so: number) => new Uint8Array(2000).fill(so).map((x, i) => dau[i] ?? x);
+const JPEG = [255, 216, 255, 224];
+const PNG = [137, 80, 78, 71];
+const tenCua = async (tep: Uint8Array<ArrayBuffer>, trong = false) =>
+  tenAnhTai(await maTep(tep.buffer), { rong: 1200, cao: 900, trong });
+const guiAnh = (ten: string, tep: Uint8Array, loai = "image/jpeg") =>
+  guiThu("PUT", `anh?ten=${ten}`, { than: tep, dau: { "content-type": loai } });
+const MON = goc.mon[0]!;
+const suaMon = (sua: Partial<NoiDung["mon"][number]>): NoiDung => ({
+  ...goc,
+  mon: goc.mon.map((m) => (m.slug === MON.slug ? { ...m, ...sua } : m)),
+});
+
+describe("ảnh món", () => {
+  it("nhận ảnh chụp và ảnh tách nền, đọc lại đúng tệp đã gửi", async () => {
+    for (const [dau, trong, loai] of [
+      [JPEG, false, "image/jpeg"],
+      [PNG, true, "image/png"],
+    ] as const) {
+      const tep = tepAnh([...dau], 1);
+      const ten = await tenCua(tep, trong);
+      expect((await guiThu("GET", `anh?ten=${ten}`)).status).toBe(404);
+      expect((await guiAnh(ten, tep, loai)).status).toBe(200);
+      const r = await guiThu("GET", `anh?ten=${ten}`);
+      expect(r.headers.get("content-type")).toBe(loai);
+      expect(r.headers.get("cache-control")).toContain("private");
+      expect(r.headers.get("x-content-type-options")).toBe("nosniff");
+      expect(new Uint8Array(await r.arrayBuffer())).toEqual(tep);
+      await env.KHO!.delete(khoaAnh(ten));
+    }
+  });
+  it("tệp không phải ảnh, tên không khớp nội dung, tên lạ đều không nhận", async () => {
+    const tep = tepAnh(JPEG, 2);
+    const ten = await tenCua(tep);
+    const trang = new TextEncoder().encode(`<html>${"x".repeat(2000)}`);
+    expect((await guiAnh(await tenCua(trang), trang)).status).toBe(422);
+    expect((await guiAnh(ten, tepAnh(JPEG, 3))).status).toBe(422);
+    expect((await guiAnh(await tenCua(tep, true), tep)).status).toBe(422);
+    expect((await guiAnh("../noi-dung/ban-dang.json", tep)).status).toBe(404);
+    expect((await guiThu("GET", "anh?ten=the-ten-1")).status).toBe(404);
+    expect((await guiThu("GET", `anh?ten=${ten}`, { the: null })).status).toBe(401);
+    expect((await env.KHO!.list({ prefix: "anh/" })).objects).toEqual([]);
+  });
+  it("chỉ đăng được khi ảnh đã nằm trong kho", async () => {
+    const tep = tepAnh(JPEG, 4);
+    const ten = await tenCua(tep);
+    const nd = suaMon({ anh: [{ tep: ten, ta: "Món in xong đặt trên bàn gỗ", loai: "that" }, ...MON.anh] });
+    const en = { ...goc["en/mon"], [MON.slug]: { ...goc["en/mon"][MON.slug]! } };
+    en[MON.slug]!.anh = [{ ta: "The finished print on a wooden table" }, ...en[MON.slug]!.anh];
+    const ds = [
+      { tep: "mon", noiDung: nd.mon, phienBan: null },
+      { tep: "en/mon", noiDung: en, phienBan: null },
+    ];
+    expect((await luuDs(0, ...ds)).status).toBe(200);
+    const t = await xem();
+    const r = await dang(t);
+    expect(r.status).toBe(422);
+    expect(await r.json()).toMatchObject({ ta: expect.stringContaining(ten) });
+    await guiAnh(ten, tep);
+    expect((await dang(t)).status).toBe(200);
+    await env.KHO!.delete(khoaAnh(ten));
+  });
+  it("sửa món nào thì chỉ món đó đổi ngày cập nhật, sửa bản tiếng Anh cũng tính", async () => {
+    const khac = goc.mon[1]!;
+    const en = { ...goc["en/mon"], [khac.slug]: { ...goc["en/mon"][khac.slug]!, ten: "New name" } };
+    await luuDs(
+      0,
+      { tep: "mon", noiDung: suaMon({ gia: 99_000 }).mon, phienBan: null },
+      { tep: "en/mon", noiDung: en, phienBan: null },
+    );
+    expect((await dang(await xem())).status).toBe(200);
+    const t = await xem();
+    const hom = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+    for (const m of t.moi.noiDung.mon)
+      expect(m.capNhat).toBe(
+        [MON.slug, khac.slug].includes(m.slug) ? hom : goc.mon.find((x) => x.slug === m.slug)!.capNhat,
+      );
+    expect(t.lanDang[0]!.doi).toEqual([
+      { tep: "mon", muc: MON.slug, truong: "gia" },
+      { tep: "en/mon", muc: khac.slug, truong: "ten" },
+    ]);
   });
 });
 

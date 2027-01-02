@@ -6,6 +6,8 @@ import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { useSoan } from "./kho";
 import { KhungMan } from "./khung-man";
+import { Nhan } from "./nhan";
+import { DAU_SHOP } from "./o-nhap";
 import { TinhTrang } from "./tinh-trang";
 
 const t = chu.tongQuan;
@@ -17,7 +19,7 @@ const conThieu = ({ "lien-he": lh, "nguoi-ban": nb }: NoiDung): string[] => [
 ];
 
 export function TongQuan() {
-  const chuaGiu = Object.keys(useSoan()).length > 0;
+  const soan = Object.keys(useSoan());
   return (
     <KhungMan
       de={t.de}
@@ -34,12 +36,22 @@ export function TongQuan() {
     >
       {({ tt, nd, luc }) => {
         const thieu = conThieu(nd);
+        const doi = soSanh(tt.moi.noiDung, nd);
+        const nhan = (mon: boolean) =>
+          soan.some((k) => mon !== k.startsWith(DAU_SHOP)) ? (
+            <Nhan dam>{chu.nhan.chuaGiu}</Nhan>
+          ) : (
+            doi.some((d) => mon === Boolean(d.muc)) && <Nhan dam>{chu.nhan.dangSua}</Nhan>
+          );
         return (
           <>
             <TinhTrang tt={tt} luc={luc} />
             <ul className="grid gap-3">
+              <Muc href="/quan-tri/mon" de={chu.mon.de} ta={t.monTa}>
+                {nhan(true)}
+              </Muc>
               <Muc href="/quan-tri/thong-tin-shop" de={chu.shop.de} ta={t.shopTa}>
-                {chuaGiu ? <Nhan>{chu.nhan.chuaGiu}</Nhan> : tt.nhap.length > 0 && <Nhan>{chu.nhan.dangSua}</Nhan>}
+                {nhan(false)}
                 {thieu.length > 0 && <p className="text-[.95rem] text-phu">{t.conThieu(thieu.join(", "))}</p>}
               </Muc>
               <Muc href="/quan-tri/dang" de={chu.xemLai.de} ta={t.dangTa} />
@@ -56,10 +68,6 @@ export function TongQuan() {
     </KhungMan>
   );
 }
-
-const Nhan = ({ children }: { children: ReactNode }) => (
-  <p className="rounded-md bg-[var(--giay)] px-2.5 py-0.5 text-[.9rem] font-semibold text-chu">{children}</p>
-);
 
 function Muc({ href, de, ta, children }: { href: string; de: string; ta: string; children?: ReactNode }) {
   return (

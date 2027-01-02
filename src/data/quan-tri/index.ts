@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ANH_TOI_DA, anhTaiTrong, khoaAnh, laAnhTai, loaiAnhTai, maTep, tenAnhTai } from "@/domain/anh-tai";
 import {
   KHOA_BAN_DANG,
   noiDungSchema,
@@ -12,7 +13,7 @@ import {
 } from "@/domain/noi-dung";
 import { banChay, kiemNoiDung, noiDungDangDung } from "../noi-dung";
 import { goiYCaiDat, nguoiDangNhap } from "./dang-nhap";
-import { banMoiNhat, banSo, boNhap, dsLanDang, dsNhap, ghiBanDang, luuNhap, taoBang } from "./kho";
+import { banMoiNhat, banSo, dsLanDang, dsNhap, ghiBanDang, luuNhap, taoBang, type LuuNhap } from "./kho";
 import type { MoiTruong } from "./moi-truong";
 
 export type { MoiTruong } from "./moi-truong";
@@ -42,10 +43,10 @@ async function vaoCua(req: Request, env: MoiTruong, emailThu?: string): Promise<
   const email = emailThu ?? (await nguoiDangNhap(req, env));
   if (!email) throw new Loi(401, { loi: "chua-dang-nhap" });
   if (req.method !== "GET") {
-    // Trang web khác không gửi được JSON kèm Origin của mình, nên không mượn phiên đăng nhập để ghi được.
+    // Trang web khác không gửi được JSON hay ảnh kèm Origin của mình, nên không mượn phiên đăng nhập để ghi được.
     const goc = req.headers.get("origin");
-    const json = req.headers.get("content-type")?.startsWith("application/json");
-    if (!json || !goc || URL.parse(goc)?.host !== (req.headers.get("host") ?? new URL(req.url).host))
+    const loai = /^(application\/json|image\/(jpeg|png))\b/.test(req.headers.get("content-type") ?? "");
+    if (!loai || !goc || URL.parse(goc)?.host !== (req.headers.get("host") ?? new URL(req.url).host))
       throw new Loi(403, { loi: "sai-nguon" });
   }
   await taoBang(env.DB!);
@@ -70,11 +71,9 @@ async function dangDung(env: DaCai): Promise<DangDung> {
 }
 
 const LUU = z.object({
-  tep: z.enum(TEP_QUAN_TRI),
-  noiDung: z.unknown(),
-  /** Hai số này cho biết người sửa đang nhìn bản nào. */
-  phienBan: z.string().nullable(),
+  /** Số này cùng phienBan của từng tệp cho biết người sửa đang nhìn bản nào. */
   so: z.number().int(),
+  ds: z.array(z.object({ tep: z.enum(TEP_QUAN_TRI), noiDung: z.unknown(), phienBan: z.string().nullable() })).min(1),
 });
 const DANG = z.object({ so: z.number().int(), nhap: z.record(z.string(), z.string()) });
 
@@ -93,6 +92,23 @@ const thuDungWeb = (env: DaCai, ban: BanDang) =>
     return false;
   });
 
+const ANH_HONG: LoiQuanTri = { loi: "sai-noi-dung", ta: "tệp ảnh không đúng" };
+/** Ba byte đầu của tệp JPEG và PNG. */
+const DAU_TEP = { "image/jpeg": "255,216,255", "image/png": "137,80,78" };
+function tenAnh(req: Request): string {
+  const ten = new URL(req.url).searchParams.get("ten") ?? "";
+  if (!laAnhTai(ten)) throw new Loi(404, { loi: "khong-thay" });
+  return ten;
+}
+
+/** Ảnh mới dùng mà không có trong kho thì lúc dựng web sẽ hỏng, nên chặn từ lúc đăng. */
+async function anhMat(env: DaCai, cu: NoiDung, moi: NoiDung): Promise<string[]> {
+  const daCo = new Set(anhTaiTrong(cu.mon));
+  const can = anhTaiTrong(moi.mon).filter((x) => !daCo.has(x));
+  const co = await Promise.all(can.map((x) => env.KHO.head(khoaAnh(x))));
+  return can.filter((_, i) => !co[i]);
+}
+
 const ngayVn = (luc: number) => new Date(luc + 7 * 3_600_000).toISOString().slice(0, 10);
 
 type Viec = (req: Request, env: DaCai, email: string) => Promise<unknown>;
@@ -110,20 +126,44 @@ const VIEC: Record<string, Viec> = {
     };
   },
 
+  /** Lưu một hay nhiều tệp cùng lúc, được hết hoặc không đổi gì. */
   "PUT nhap": async (req, env) => {
-    const { tep, noiDung, phienBan, so } = await docThan(req, LUU);
-    const nd = noiDungSchema.shape[tep].safeParse(noiDung);
-    if (!nd.success) throw new Loi(422, { loi: "sai-noi-dung", ta: z.prettifyError(nd.error) });
+    const { ds, so } = await docThan(req, LUU);
     const moi = await dangDung(env);
     if (moi.so !== so) throw new Loi(409, { loi: "may-khac-vua-sua" });
-    // Sửa về đúng như bản đã đăng thì không còn là nháp nữa.
-    if (JSON.stringify(nd.data) === JSON.stringify(moi.noiDung[tep])) {
-      if (phienBan !== null && !(await boNhap(env.DB, tep, phienBan))) throw new Loi(409, { loi: "may-khac-vua-sua" });
-      return { phienBan: null };
-    }
-    const ma = await luuNhap(env.DB, tep, nd.data, phienBan, new Date().toISOString());
-    if (!ma) throw new Loi(409, { loi: "may-khac-vua-sua" });
-    return { phienBan: ma };
+    const luu = ds.map(({ tep, noiDung, phienBan }): LuuNhap => {
+      const nd = noiDungSchema.shape[tep].safeParse(noiDung);
+      if (!nd.success) throw new Loi(422, { loi: "sai-noi-dung", ta: z.prettifyError(nd.error) });
+      // Sửa về đúng như bản đã đăng thì không còn là nháp nữa.
+      const nhuCu = !soSanh(moi.noiDung, { [tep]: nd.data }).length;
+      return { tep, noiDung: nhuCu ? null : nd.data, cu: phienBan };
+    });
+    if (!(await luuNhap(env.DB, luu, new Date().toISOString()))) throw new Loi(409, { loi: "may-khac-vua-sua" });
+    return {};
+  },
+
+  /** Nhận một ảnh món. Tên ảnh lấy từ mã nội dung, nên gửi lại cùng một ảnh thì không có gì đổi. */
+  "PUT anh": async (req, env) => {
+    const ten = tenAnh(req);
+    if (Number(req.headers.get("content-length")) > ANH_TOI_DA) throw new Loi(422, ANH_HONG);
+    const tep = await req.arrayBuffer();
+    const dung =
+      tep.byteLength > 1000 &&
+      tep.byteLength <= ANH_TOI_DA &&
+      new Uint8Array(tep, 0, 3).join() === DAU_TEP[loaiAnhTai(ten)] &&
+      ten.startsWith(tenAnhTai(await maTep(tep)));
+    if (!dung) throw new Loi(422, ANH_HONG);
+    await env.KHO.put(khoaAnh(ten), tep, { httpMetadata: { contentType: loaiAnhTai(ten) } });
+    return {};
+  },
+
+  "GET anh": async (req, env) => {
+    const ten = tenAnh(req);
+    const x = await env.KHO.get(khoaAnh(ten));
+    if (!x) throw new Loi(404, { loi: "khong-thay" });
+    return new Response(await x.arrayBuffer(), {
+      headers: { ...DAU, "Content-Type": loaiAnhTai(ten), "Cache-Control": "private, max-age=31536000, immutable" },
+    });
   },
 
   "POST dang": async (req, env) => {
@@ -137,13 +177,17 @@ const VIEC: Record<string, Viec> = {
       nhap.every((n) => xem.nhap[n.tep] === n.phienBan);
     if (!dung) throw new Loi(409, { loi: "may-khac-vua-sua" });
 
-    const noiDung: NoiDung = { ...cu.noiDung, ...Object.fromEntries(nhap.map((n) => [n.tep, n.noiDung])) };
-    const sai = kiemNoiDung(noiDung);
+    const sua: NoiDung = { ...cu.noiDung, ...Object.fromEntries(nhap.map((n) => [n.tep, n.noiDung])) };
+    const mat = await anhMat(env, cu.noiDung, sua);
+    const sai = mat.length ? `chưa thấy ảnh ${mat.join(", ")}, chọn lại ảnh đó` : kiemNoiDung(sua);
     if (sai) throw new Loi(422, { loi: "sai-noi-dung", ta: sai });
 
     const luc = new Date();
     const hom = ngayVn(luc.getTime());
-    const doi = soSanh(cu.noiDung, noiDung).map(({ tep, truong }) => ({ tep, truong }));
+    const doi = soSanh(cu.noiDung, sua).map(({ tep, muc, truong }) => ({ tep, ...(muc && { muc }), truong }));
+    // Sitemap báo ngày sửa của từng món, sửa bản tiếng Anh cũng tính.
+    const monDoi = new Set(doi.map((d) => d.muc));
+    const noiDung = { ...sua, mon: sua.mon.map((m) => (monDoi.has(m.slug) ? { ...m, capNhat: hom } : m)) };
     const moi = {
       luc: luc.toISOString(),
       sua: { ...cu.sua, ...Object.fromEntries(doi.map((d) => [d.tep, hom])) },
@@ -170,9 +214,12 @@ const VIEC: Record<string, Viec> = {
     const [cu, moi, nhap] = await Promise.all([banSo(env.DB, so), dangDung(env), dsNhap(env.DB)]);
     if (!cu) throw new Loi(404, { loi: "khong-thay" });
     const khac = new Set(soSanh(moi.noiDung, cu.noiDung).map((d) => d.tep));
-    for (const n of nhap) await boNhap(env.DB, n.tep, n.phienBan);
-    const luc = new Date().toISOString();
-    for (const tep of khac) await luuNhap(env.DB, tep, cu.noiDung[tep]!, null, luc);
+    const ds = TEP_QUAN_TRI.map((tep) => ({
+      tep,
+      noiDung: khac.has(tep) ? cu.noiDung[tep]! : null,
+      cu: nhap.find((n) => n.tep === tep)?.phienBan ?? null,
+    }));
+    if (!(await luuNhap(env.DB, ds, new Date().toISOString()))) throw new Loi(409, { loi: "may-khac-vua-sua" });
     return { soTep: khac.size };
   },
 };
@@ -186,7 +233,8 @@ export async function xuLyQuanTri(req: Request, env: MoiTruong, emailThu?: strin
     const qua = await vaoCua(req, env, emailThu);
     const viec = VIEC[`${req.method} ${new URL(req.url).pathname.split("/").at(-1)}`];
     if (!viec) throw new Loi(404, { loi: "khong-thay" });
-    return traVe(await viec(req, qua.env, qua.email));
+    const kq = await viec(req, qua.env, qua.email);
+    return kq instanceof Response ? kq : traVe(kq);
   } catch (e) {
     if (e instanceof Loi) return traVe(e.noi, e.ma);
     console.error(e);

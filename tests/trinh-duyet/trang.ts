@@ -31,6 +31,9 @@ export const TRANG = [
   "/en/lien-he",
   "/quan-tri",
   "/quan-tri/thong-tin-shop",
+  "/quan-tri/mon",
+  "/quan-tri/mon/sua?m=the-ten-vien-hoa",
+  "/quan-tri/xem-thu?trang=/mon/the-ten-vien-hoa",
   "/quan-tri/dang",
 ];
 export const RONG = [360, 390, 430, 768, 1024, 1440];

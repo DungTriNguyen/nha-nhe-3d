@@ -8,7 +8,6 @@ import {
   type LanDang,
   type NoiDung,
   type TepQuanTri,
-  type ThayDoi,
 } from "@/domain/noi-dung";
 
 /** nhap: mỗi tệp một bản nháp. ban_dang: mỗi lần đăng một dòng, chứa trọn nội dung, không sửa không xóa. */
@@ -57,39 +56,47 @@ export async function dsNhap(db: D1Database): Promise<BanNhap[]> {
     if (!laTepQuanTri(x.tep)) continue;
     const nd = noiDungSchema.shape[x.tep].safeParse(JSON.parse(x.noi_dung));
     if (nd.success) ds.push({ tep: x.tep, noiDung: nd.data, phienBan: x.phien_ban, luc: x.luc } as BanNhap);
-    else await boNhap(db, x.tep, x.phien_ban);
+    else await db.prepare("DELETE FROM nhap WHERE tep = ? AND phien_ban = ?").bind(x.tep, x.phien_ban).run();
   }
   return ds;
 }
 
-/** Lưu nháp. cu: phiên bản người sửa đang nhìn, null là chưa có nháp. Máy khác đã đổi thì không ghi, trả về null. */
-export async function luuNhap(
-  db: D1Database,
-  tep: TepQuanTri,
-  noiDung: NoiDung[TepQuanTri],
-  cu: string | null,
-  luc: string,
-): Promise<string | null> {
-  const moi = crypto.randomUUID();
-  const chu = JSON.stringify(noiDung);
-  const { meta } = await (
-    cu === null
-      ? db
-          .prepare("INSERT INTO nhap (tep, noi_dung, phien_ban, luc) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING")
-          .bind(tep, chu, moi, luc)
-      : db
-          .prepare("UPDATE nhap SET noi_dung = ?, phien_ban = ?, luc = ? WHERE tep = ? AND phien_ban = ?")
-          .bind(chu, moi, luc, tep, cu)
-  ).run();
-  return meta.changes ? moi : null;
+/** noiDung là null: bỏ nháp của tệp đó. cu: phiên bản người sửa đang nhìn, null là chưa có nháp. */
+export type LuuNhap = { tep: TepQuanTri; noiDung: NoiDung[TepQuanTri] | null; cu: string | null };
+
+const trungKhoa = (e: unknown) => /(UNIQUE|NOT NULL) constraint failed/.test(String(e));
+
+/**
+ * Lưu nhiều tệp trong một lần: được hết hoặc không đổi gì, trả về false khi máy khác đã sửa trước.
+ * D1 chỉ hủy cả lô khi có câu lệnh lỗi, nên lệch phiên bản thì cố ý ghi phien_ban là NULL để câu lệnh lỗi.
+ */
+export async function luuNhap(db: D1Database, ds: readonly LuuNhap[], luc: string): Promise<boolean> {
+  const lenh = ds.flatMap(({ tep, noiDung, cu }) => {
+    const chu = JSON.stringify(noiDung);
+    const moi = crypto.randomUUID();
+    const ghi =
+      cu === null
+        ? db.prepare("INSERT INTO nhap (tep, noi_dung, phien_ban, luc) VALUES (?, ?, ?, ?)").bind(tep, chu, moi, luc)
+        : db
+            .prepare(
+              `INSERT INTO nhap (tep, noi_dung, phien_ban, luc)
+               VALUES (?1, ?2, CASE WHEN EXISTS (SELECT 1 FROM nhap WHERE tep = ?1 AND phien_ban = ?5) THEN ?3 END, ?4)
+               ON CONFLICT (tep) DO UPDATE SET noi_dung = ?2, phien_ban = ?3, luc = ?4`,
+            )
+            .bind(tep, chu, moi, luc, cu);
+    // Bỏ nháp cũng ghi trước rồi mới xóa, để lệch phiên bản thì vẫn có câu lệnh lỗi.
+    return noiDung === null ? [ghi, db.prepare("DELETE FROM nhap WHERE tep = ?").bind(tep)] : [ghi];
+  });
+  try {
+    await db.batch(lenh);
+    return true;
+  } catch (e) {
+    if (trungKhoa(e)) return false;
+    throw e;
+  }
 }
 
-export async function boNhap(db: D1Database, tep: TepQuanTri, cu: string): Promise<boolean> {
-  const { meta } = await db.prepare("DELETE FROM nhap WHERE tep = ? AND phien_ban = ?").bind(tep, cu).run();
-  return meta.changes > 0;
-}
-
-type BanMoi = Omit<BanDang, "so"> & { doi: Pick<ThayDoi, "tep" | "truong">[] };
+type BanMoi = Omit<BanDang, "so"> & Pick<LanDang, "doi">;
 
 /**
  * Ghi các bản đăng theo thứ tự và xóa đúng những bản nháp đã xem lại, tất cả trong một lần.
@@ -114,7 +121,7 @@ export async function ghiBanDang(
     ]);
     return so(ds.length - 1);
   } catch (e) {
-    if (String(e).includes("UNIQUE constraint failed")) return null;
+    if (trungKhoa(e)) return null;
     throw e;
   }
 }

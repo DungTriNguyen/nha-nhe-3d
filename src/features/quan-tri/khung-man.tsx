@@ -17,15 +17,15 @@ export type Man = { tt: TrangThai; nd: NoiDung; luc: number };
 
 type Props = {
   de: string;
-  /** Trang con thì có nút về trang Quản trị. */
-  con?: boolean;
+  /** Trang con thì có nút quay về. */
+  ve?: "/quan-tri" | "/quan-tri/mon";
   children: (man: Man) => ReactNode;
   /** Thanh nút ở đáy màn hình. */
   nut?: (man: Man) => ReactNode;
 };
 
 /** Khung chung của mọi trang quản trị: đầu trang, tải trạng thái, màn hình lỗi, thanh nút. */
-export function KhungMan({ de, con, children, nut }: Props) {
+export function KhungMan({ de, ve, children, nut }: Props) {
   const { tt, loi, luc } = useWeb();
   useEffect(() => void taiWeb(), []);
 
@@ -42,8 +42,12 @@ export function KhungMan({ de, con, children, nut }: Props) {
     <div className="grid min-h-dvh grid-rows-[auto_1fr_auto]">
       <header data-mau="sau" className="bg-nen bien text-chu">
         <div className="mx-auto flex min-h-[76px] max-w-[760px] items-center gap-2 py-3">
-          {con && (
-            <LienKet href="/quan-tri" aria-label={chu.veTongQuan} className="nut-tron -ml-3">
+          {ve && (
+            <LienKet
+              href={ve}
+              aria-label={ve === "/quan-tri" ? chu.veTongQuan : chu.mon.veDs}
+              className="nut-tron -ml-3"
+            >
               <svg
                 viewBox="0 0 24 24"
                 className="size-6"
@@ -57,7 +61,7 @@ export function KhungMan({ de, con, children, nut }: Props) {
             </LienKet>
           )}
           <h1 className="min-w-0 flex-1 text-[1.75rem] sm:text-[2.1rem]">{de}</h1>
-          {!con && (
+          {!ve && (
             <a href="/" target="_blank" className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap">
               {chu.xemWeb} ↗
             </a>
@@ -77,7 +81,10 @@ export function KhungMan({ de, con, children, nut }: Props) {
         </div>
       </main>
       {thanh && loi?.loi !== "chua-cai" && (
-        <footer className="sticky bottom-0 z-10 border-t border-ke bg-nen bien pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+        <footer
+          data-thanh-nut
+          className="sticky bottom-0 z-10 border-t border-ke bg-nen bien pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]"
+        >
           <div className="mx-auto grid max-w-[760px] gap-2">{thanh}</div>
         </footer>
       )}

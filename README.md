@@ -38,7 +38,7 @@ Trên Cloudflare đặt ở **Settings → Build → Build variables and secrets
 
 ## Sửa dữ liệu
 
-Link nhắn tin, thông tin người bán và các con số trong chính sách sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, `lien-he.json`, `nguoi-ban.json`, `dieu-khoan.json` trong repo không còn tác dụng.
+Món, ảnh, link nhắn tin, thông tin người bán và các con số trong chính sách sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, các tệp đó trong repo (`TEP_QUAN_TRI` ở `src/domain/noi-dung.ts`) không còn tác dụng.
 
 Phần còn lại: chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sai thì build dừng và báo đúng chỗ. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
 

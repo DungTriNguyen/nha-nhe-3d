@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { noiDungDangDung } from "@/data/noi-dung";
-import { noiDungSchema, TEP_QUAN_TRI } from "@/domain/noi-dung";
-import { docO, giaTriO, hienGiaTri, hienLuc, khoaO, O_SHOP, raChu, tenCuaO } from "@/features/quan-tri/o-nhap";
+import { monEnSchema, monSchema } from "@/domain/mon";
+import { noiDungSchema, type ThayDoi } from "@/domain/noi-dung";
+import { docO, giaTriO, hienLuc, hienThayDoi, khoaO, O_SHOP, raChu, tenCuaO } from "@/features/quan-tri/o-nhap";
 
 const o = (khoa: string) => O_SHOP.find((x) => khoaO(x) === khoa)!;
 const doc = (khoa: string, chu: string) => {
@@ -12,7 +13,9 @@ const doc = (khoa: string, chu: string) => {
 describe("ô trong trang Thông tin shop", () => {
   it("đủ mọi trường trong dữ liệu, trừ cờ demo, và ô nào cũng có tên", () => {
     const co = O_SHOP.map(khoaO).sort();
-    const can = TEP_QUAN_TRI.flatMap((tep) => Object.keys(noiDungSchema.shape[tep].shape).map((t) => `${tep}.${t}`));
+    const can = (["lien-he", "nguoi-ban", "dieu-khoan"] as const).flatMap((tep) =>
+      Object.keys(noiDungSchema.shape[tep].shape).map((t) => `${tep}.${t}`),
+    );
     expect(co).toEqual(can.filter((x) => x !== "dieu-khoan.demo").sort());
     for (const x of O_SHOP) expect(tenCuaO(x)).not.toBe(khoaO(x));
   });
@@ -45,16 +48,52 @@ describe("ô trong trang Thông tin shop", () => {
       expect([khoa, chu, doc(khoa, chu)]).toEqual([khoa, chu, "SAI"]);
   });
   it("giá trị viết ra cho người đọc", () => {
-    expect(hienGiaTri(o("lien-he.zalo"), "https://zalo.me/0912345678")).toBe("zalo.me/0912345678");
-    expect(hienGiaTri(o("nguoi-ban.ten"), null)).toBe("để trống");
-    expect(hienGiaTri(o("dieu-khoan.datCocPhanTram"), 50)).toBe("50%");
-    expect(hienGiaTri(o("dieu-khoan.giaoHangNgay"), [2, 5])).toBe("2 đến 5 ngày");
-    expect(hienGiaTri(o("dieu-khoan.giaoHangNgay"), [3, 3])).toBe("3 ngày");
+    const hien = (khoa: string, cu: unknown, moi: unknown) => {
+      const { tep, truong } = o(khoa);
+      return hienThayDoi({ tep, truong, cu, moi });
+    };
+    expect(hien("lien-he.zalo", null, "https://zalo.me/0912345678")).toEqual({
+      cu: ["để trống"],
+      moi: ["zalo.me/0912345678"],
+    });
+    expect(hien("dieu-khoan.datCocPhanTram", 50, 40)).toEqual({ cu: ["50%"], moi: ["40%"] });
+    expect(hien("dieu-khoan.giaoHangNgay", [2, 5], [3, 3])).toEqual({ cu: ["2 đến 5 ngày"], moi: ["3 ngày"] });
   });
   it("giờ luôn theo Việt Nam", () => {
     const bayGio = Date.parse("2027-01-02T01:00:00Z");
     expect(hienLuc("2027-01-01T17:12:00Z", bayGio)).toBe("00:12 hôm nay");
     expect(hienLuc("2027-01-01T14:10:00Z", bayGio)).toBe("21:10 hôm qua");
     expect(hienLuc("2026-12-30T14:10:00Z", bayGio)).toBe("21:10 ngày 30/12/2026");
+  });
+});
+
+describe("chỗ xem lại của món", () => {
+  const nd = noiDungDangDung();
+  const mon = nd.mon[0]!;
+  const hien = (truong: string, cu: unknown, moi: unknown, tep: ThayDoi["tep"] = "mon") =>
+    hienThayDoi({ tep, muc: mon.slug, truong, cu, moi });
+
+  it("trường nào của món cũng có tên để đọc, kể cả bản tiếng Anh", () => {
+    for (const truong of Object.keys(monSchema.shape).filter((x) => x !== "capNhat"))
+      expect(tenCuaO({ tep: "mon", truong })).not.toContain("mon.");
+    for (const truong of Object.keys(monEnSchema.shape))
+      expect(tenCuaO({ tep: "en/mon", truong })).toMatch(/^[^.]+, tiếng Anh$/);
+  });
+  it("viết ra chữ thường, không lộ kiểu dữ liệu", () => {
+    for (const [truong, x] of Object.entries(mon)) {
+      if (["slugCu", "thietKe"].includes(truong)) continue;
+      expect([truong, hien(truong, undefined, x).moi.join(" ")]).toEqual([
+        truong,
+        expect.not.stringMatching(/[{}[\]]/),
+      ]);
+    }
+    expect(hien("gia", 140_000, 99_000)).toEqual({ cu: ["140.000đ"], moi: ["99.000đ"] });
+    expect(hien("kichThuocMm", [1, 2, 3], [4.5, 2, 3]).moi).toEqual(["4,5 × 2 × 3 mm"]);
+    expect(hien("khac", { nhan: "Tên trên nắp", toiDa: 8 }, undefined).moi).toEqual(["để trống"]);
+    expect(hien("khac", { nhan: "Name" }, { nhan: "Name on lid" }, "en/mon").moi).toEqual(["Name on lid"]);
+  });
+  it("đoạn dài thì chỉ hiện dòng khác nhau, chỉ đổi thứ tự thì hiện đủ", () => {
+    expect(hien("moTa", ["Một", "Hai"], ["Một", "Ba"])).toEqual({ cu: ["Hai"], moi: ["Ba"] });
+    expect(hien("moTa", ["Một", "Hai"], ["Hai", "Một"])).toEqual({ cu: ["Một", "Hai"], moi: ["Hai", "Một"] });
   });
 });

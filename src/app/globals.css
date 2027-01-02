@@ -32,6 +32,10 @@
     color-scheme: light;
     scroll-padding-top: calc(var(--cao-dau) + 16px);
   }
+  /* Trang có thanh nút dính ở chân: ô đang gõ không được nằm khuất phía sau thanh. */
+  html:has([data-thanh-nut]) {
+    scroll-padding-bottom: 12rem;
+  }
   [data-giao-dien="toi"] {
     color-scheme: dark;
   }

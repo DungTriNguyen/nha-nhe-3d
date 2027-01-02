@@ -13,21 +13,22 @@ const env = docBienBuild(process.env.NODE_ENV === "production" ? process.env : {
 const dev = process.env.NODE_ENV === "development";
 
 /** Trang dựng sẵn không gắn nonce được, nên script-src phải cho phép mã nội tuyến của Next.js. */
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-].join("; ");
+const csp = (khung: "'none'" | "'self'") =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    `frame-ancestors ${khung}`,
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+  ].join("; ");
 
 const baoMat = [
-  { key: "Content-Security-Policy", value: csp },
+  { key: "Content-Security-Policy", value: csp("'none'") },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -50,6 +51,8 @@ const nextConfig: NextConfig = {
       { source: "/xem-qua", headers: khongLenGoogle },
       { source: "/en/xem-qua", headers: khongLenGoogle },
       { source: "/quan-tri/:path*", headers: khongLenGoogle },
+      // Bản xem thử cỡ điện thoại là chính trang này nằm trong một khung. Dòng sau đè dòng đầu.
+      { source: "/quan-tri/xem-thu", headers: [{ key: "Content-Security-Policy", value: csp("'self'") }] },
       { source: "/:path*", has: [{ type: "host", value: "(?<ten>.*\\.workers\\.dev)" }], headers: khongLenGoogle },
     ];
   },

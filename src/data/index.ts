@@ -64,10 +64,15 @@ export interface Kho {
   lienHe(): Promise<LienHe>;
 }
 
-export type DuLieuTho = Record<
-  "mon" | "bo" | "dip" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "nguoiBan" | "lienHe",
-  unknown
->;
+type TenDanhSach = "mon" | "bo" | "dip" | "hoiDap" | "chinhSach";
+export type DuLieuTho = Record<TenDanhSach, readonly unknown[]> & {
+  anh: Record<string, unknown>;
+  dieuKhoan: unknown;
+  nguoiBan: unknown;
+  lienHe: unknown;
+};
+/** goc: bản tiếng Việt cùng giá và số liệu. dich: phần chữ tiếng Anh. */
+export type Nguon = { goc: DuLieuTho; dich: Record<TenDanhSach, Record<string, unknown>> };
 
 /** Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. */
 export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
@@ -160,28 +165,32 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   };
 }
 
-const thoVi = { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, nguoiBan, lienHe };
-
-/** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
-const doc: Record<NgonNgu, () => DuLieuTho> = {
-  vi: () => thoVi,
-  en: () => ({
-    ...thoVi,
-    mon: ghepBanDich("món", mon, monEn, "slug"),
-    bo: ghepBanDich("bộ quà", bo, boEn, "slug"),
-    dip: ghepBanDich("dịp", dip, dipEn, "slug"),
-    hoiDap: ghepBanDich("hỏi đáp", hoiDap, hoiDapEn, "hoi"),
-    chinhSach: ghepBanDich("chính sách", chinhSach, chinhSachEn, "slug"),
-  }),
+export const NGUON: Nguon = {
+  goc: { mon, bo, dip, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, nguoiBan, lienHe },
+  dich: { mon: monEn, bo: boEn, dip: dipEn, hoiDap: hoiDapEn, chinhSach: chinhSachEn },
 };
+
+/** Dữ liệu chưa kiểm của một ngôn ngữ. Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
+export function duLieuTho(nn: NgonNgu, { goc, dich }: Nguon = NGUON): DuLieuTho {
+  if (nn === "vi") return goc;
+  return {
+    ...goc,
+    mon: ghepBanDich("món", goc.mon, dich.mon, "slug"),
+    bo: ghepBanDich("bộ quà", goc.bo, dich.bo, "slug"),
+    dip: ghepBanDich("dịp", goc.dip, dich.dip, "slug"),
+    hoiDap: ghepBanDich("hỏi đáp", goc.hoiDap, dich.hoiDap, "hoi"),
+    chinhSach: ghepBanDich("chính sách", goc.chinhSach, dich.chinhSach, "slug"),
+  };
+}
+
+/** Mọi ảnh có sẵn trong web này, kể cả ảnh không còn món nào dùng. */
+export const anhCoSan = (): Record<string, ThongSoAnh> => z.record(z.string(), thongSoAnhSchema).parse(bangAnh);
+
 const daTao: Partial<Record<NgonNgu, Kho>> = {};
 
 export function getKho(nn: NgonNgu): Kho {
-  return (daTao[nn] ??= taoKho(doc[nn](), nn));
+  return (daTao[nn] ??= taoKho(duLieuTho(nn), nn));
 }
-
-/** Dữ liệu chưa kiểm, để ghép thử phần sửa vào rồi hỏi taoKho. */
-export const duLieuTho = (nn: NgonNgu): DuLieuTho => doc[nn]();
 
 /** Giờ lúc dựng trang. Trình duyệt sẽ tính lại theo giờ thật. */
 export const bayGio = (): number => Date.now();
