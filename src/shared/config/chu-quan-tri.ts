@@ -97,6 +97,7 @@ export const chuQuanTri = {
     dangO: (ten: string, bo: string) => `${ten} (đang ở bộ ${bo})`,
     chuaCoBo: (ten: string) => `${ten} (chưa ở bộ nào)`,
     gia: (gia: string) => `Giá cả bộ: ${gia}.`,
+    vuaDoiMon: "Bộ vừa đổi món, xem lại câu này có còn đúng không.",
     thoiBan: (ds: string) => `Đăng xong thì web thôi bán ${ds}. Ai mở link cũ của món đó sẽ sang trang bộ này.`,
     tenAi: {
       me: "Mẹ",

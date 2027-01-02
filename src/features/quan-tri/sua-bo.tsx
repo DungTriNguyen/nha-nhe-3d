@@ -6,9 +6,9 @@ import type { Bo } from "@/domain/mon";
 import type { NoiDung } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { AnhDaiDien } from "./anh-nho";
-import { O_MON_BO } from "./bo-form";
+import { O_MON_BO, raBo } from "./bo-form";
 import { docChon } from "./form-chung";
-import { boCoMon } from "./muc";
+import { boCoMon, songCua } from "./muc";
 import { nhanO } from "./o-nhap";
 import { OMau, ONhieu } from "./o";
 import { Muc, SuaMuc, type Nen, type PropsSua } from "./sua-muc";
@@ -42,6 +42,12 @@ function CacO({ nen, bang }: { nen: Nen<"bo">; bang: PropsSua["bang"] }) {
       }}
     />
   );
+  const trenWeb = songCua(nen.tt.moi.noiDung, "bo", nen.slug);
+  const cu = trenWeb && raBo(trenWeb);
+  const doiMon = O_MON_BO.some((x) => !trenWeb?.vi.mon.includes(f[x]!));
+  /** Lời tả thường gọi tên món, đổi món mà câu còn y như trên web thì nhắc. */
+  const nhac = (khoa: string) => (cau: string, nn: "vi" | "en") =>
+    doiMon && cau === cu?.[nn === "en" ? `en.${khoa}` : khoa] ? t.vuaDoiMon : null;
   return (
     <>
       <Muc id="mon" ten={muc.mon} ta={t.monTa}>
@@ -51,8 +57,8 @@ function CacO({ nen, bang }: { nen: Nen<"bo">; bang: PropsSua["bang"] }) {
         {o("tenMau")}
         {haiTieng("ten")}
         {haiTieng("tieuDe")}
-        {haiTieng("cauTa", { dong: 2 })}
-        {haiTieng("moTa", { dong: 4 })}
+        {haiTieng("cauTa", { dong: 2 }, nhac("cauTa"))}
+        {haiTieng("moTa", { dong: 4 }, nhac("moTa"))}
         <OMau ten={nhanO("bo", "mau").ten} chon={f.mau as Bo["mau"]} doi={(x) => go("mau", x)} />
       </Muc>
       <Muc id="hop" ten={muc.hop}>
@@ -67,7 +73,7 @@ function CacO({ nen, bang }: { nen: Nen<"bo">; bang: PropsSua["bang"] }) {
       </Muc>
       <Muc id="seo" ten={muc.seo}>
         {haiTieng("seo.tieuDe")}
-        {haiTieng("seo.moTa", { dong: 3 })}
+        {haiTieng("seo.moTa", { dong: 3 }, nhac("seo.moTa"))}
       </Muc>
     </>
   );

@@ -238,6 +238,11 @@ test.describe("đã đăng nhập", () => {
     await page.goto(`/quan-tri/bo/sua?m=${bo.slug}`);
     await o(page, "mon.0").selectOption("den-ngu-dam-may");
     await expect(page.getByText(`Đăng xong thì web thôi bán ${cu.ten}`)).toBeVisible();
+    // Lời tả còn gọi tên món cũ thì nhắc. Sửa câu đó xong thì thôi, câu tiếng Anh của nó đổi sang lời nhắc khác.
+    const nhac = page.getByText("Bộ vừa đổi món");
+    await expect(nhac).toHaveCount(6);
+    await o(page, "cauTa").fill("Đèn ngủ đám mây, giá treo dây chuyền và một thẻ tên viền hoa.");
+    await expect(nhac).toHaveCount(4);
     await o(page, "tenMau").fill("Bà nội kính yêu của con");
     await nutGiu(page).click();
     await expect(o(page, "tenMau")).toBeFocused();
