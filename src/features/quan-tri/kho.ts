@@ -37,12 +37,14 @@ const khoSoan = taoKhoNho<Soan>(
 export const useSoan = (): Soan => useSyncExternalStore(khoSoan.nghe, khoSoan.doc, () => SOAN_TRONG);
 export const ghiSoan = (sua: (cu: Soan) => Soan) => khoSoan.ghi(sua(khoSoan.doc()));
 
+/** than: ảnh thì gửi nguyên tệp, còn lại gửi JSON. */
 async function goi<T>(
   cach: "GET" | "PUT" | "POST",
   viec: string,
   than?: unknown,
   thuLai = cach === "GET",
 ): Promise<T | LoiGoi> {
+  const tep = than instanceof Blob ? than : null;
   try {
     const r = await fetch(`/quan-tri/api/${viec}`, {
       method: cach,
@@ -50,9 +52,9 @@ async function goi<T>(
       // X-Requested-With: hết phiên thì Access trả lỗi 401, không chuyển sang trang đăng nhập mà fetch không đọc được.
       headers: {
         "X-Requested-With": "XMLHttpRequest",
-        ...(than !== undefined && { "Content-Type": "application/json" }),
+        ...(than !== undefined && { "Content-Type": tep ? tep.type : "application/json" }),
       },
-      body: than === undefined ? undefined : JSON.stringify(than),
+      body: than === undefined ? undefined : (tep ?? JSON.stringify(than)),
     });
     const kq = (await r.json().catch(() => null)) as T | LoiGoi | null;
     // Worker vừa dậy có thể bị Cloudflare ngắt vì quá giờ tính toán, trả về trang lỗi chứ không phải JSON.
@@ -86,16 +88,17 @@ async function lam<T>(viec: () => Promise<T | LoiGoi>): Promise<T | LoiGoi> {
   return kq;
 }
 
-export const giuNhap = (ds: readonly { tep: TepQuanTri; noiDung: unknown }[]) =>
-  lam(async () => {
+export type TepSua = { tep: TepQuanTri; noiDung: unknown };
+/** Lưu các tệp vừa sửa trong một lần. Tệp nào giống hệt bản đã đăng thì máy chủ tự bỏ nháp. */
+export const giuNhap = (ds: readonly TepSua[]) =>
+  lam(() => {
     const { tt } = khoWeb.doc();
-    for (const { tep, noiDung } of ds) {
-      const phienBan = tt?.nhap.find((n) => n.tep === tep)?.phienBan ?? null;
-      const kq = await goi<{ phienBan: string | null }>("PUT", "nhap", { tep, noiDung, phienBan, so: tt?.moi.so });
-      if (laLoi(kq)) return kq;
-    }
-    return {};
+    const phienBan = (tep: TepQuanTri) => tt?.nhap.find((n) => n.tep === tep)?.phienBan ?? null;
+    return goi<object>("PUT", "nhap", { so: tt?.moi.so, ds: ds.map((x) => ({ ...x, phienBan: phienBan(x.tep) })) });
   });
+
+/** Ảnh gửi riêng, chưa nằm trong nháp cho tới khi bấm Giữ nháp. */
+export const guiAnh = (ten: string, tep: Blob) => goi<object>("PUT", `anh?ten=${ten}`, tep);
 
 type KqDang = { so: number; daGoi: boolean };
 function nhoGoi(kq: KqDang | LoiGoi) {

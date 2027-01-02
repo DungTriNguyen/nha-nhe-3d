@@ -3,8 +3,11 @@ import type { Page } from "@playwright/test";
 import type { TrangThai } from "@/domain/noi-dung";
 import { TEP_THE } from "../../scripts/khoa-thu";
 
+const doc = <T>(tep: string) => JSON.parse(readFileSync(`src/content/${tep}.json`, "utf8")) as T;
+type NoiDung = TrangThai["moi"]["noiDung"];
+
 /** Trạng thái đủ thứ để xem giao diện: có nháp, có lần đăng trước, Cloudflare đang dựng quá lâu. */
-const noiDung: TrangThai["moi"]["noiDung"] = {
+const noiDung: NoiDung = {
   "lien-he": { zalo: null, messenger: null, instagram: null, telegram: null },
   "nguoi-ban": { ten: null, diaChi: null, maSoThue: null, dienThoai: null, email: null },
   "dieu-khoan": {
@@ -17,13 +20,44 @@ const noiDung: TrangThai["moi"]["noiDung"] = {
     phanHoiNgay: 3,
     giaiQuyetNgay: 7,
   },
+  mon: doc<NoiDung["mon"]>("mon"),
+  "en/mon": doc<NoiDung["en/mon"]>("en/mon"),
 };
+/** Món có đủ loại chỗ sửa: chữ dài, giá, ảnh mới tải lên. */
+export const MON_SUA = "the-ten-vien-hoa";
 export const TRANG_THAI: TrangThai = {
   email: "may-thu-co-dia-chi-that-dai@vi-du-ten-mien-dai.com",
   moi: { so: 3, luc: "2027-01-01T14:10:00.000Z", noiDung },
   soDangChay: 2,
   coDung: true,
   nhap: [
+    {
+      tep: "mon",
+      phienBan: "c",
+      luc: "2027-01-01T15:00:00.000Z",
+      noiDung: noiDung.mon.map((m) =>
+        m.slug === MON_SUA
+          ? {
+              ...m,
+              gia: 75_000,
+              cauTa: `${m.cauTa} Thêm một câu dài để xem chỗ cũ và chỗ mới đứng cạnh nhau có dễ đọc không.`,
+              anh: [{ ...m.anh[0]!, tep: "tai-0123456789abcdef-1200x900", loai: "that" as const }, ...m.anh],
+            }
+          : m,
+      ),
+    },
+    {
+      tep: "en/mon",
+      phienBan: "d",
+      luc: "2027-01-01T15:00:00.000Z",
+      noiDung: {
+        ...noiDung["en/mon"],
+        [MON_SUA]: {
+          ...noiDung["en/mon"][MON_SUA]!,
+          anh: [{ ta: "A name tag with flowers on a wooden table" }, ...noiDung["en/mon"][MON_SUA]!.anh],
+        },
+      },
+    },
     {
       tep: "dieu-khoan",
       phienBan: "a",
@@ -48,6 +82,7 @@ export const TRANG_THAI: TrangThai = {
         { tep: "lien-he", truong: "zalo" },
         { tep: "dieu-khoan", truong: "giaiQuyetNgay" },
         { tep: "nguoi-ban", truong: "ten" },
+        { tep: "mon", muc: MON_SUA, truong: "gia" },
       ],
     },
     { so: 2, luc: "2026-12-30T14:10:00.000Z", doi: [{ tep: "nguoi-ban", truong: "diaChi" }] },
@@ -55,8 +90,10 @@ export const TRANG_THAI: TrangThai = {
   ],
 };
 
-export const giaTrangThai = (page: Page, tt: TrangThai = TRANG_THAI) =>
-  page.route("**/quan-tri/api/trang-thai", (r) => r.fulfill({ json: tt }));
+export async function giaTrangThai(page: Page, tt: TrangThai = TRANG_THAI) {
+  await page.route("**/quan-tri/api/trang-thai", (r) => r.fulfill({ json: tt }));
+  await page.route("**/quan-tri/api/anh?*", (r) => r.fulfill({ path: "brand/logo/bieu-tuong/icon-192.png" }));
+}
 
 /** Thẻ đăng nhập do `npm run preview` tạo, thay cho thẻ của Cloudflare Access. */
 export const dauDangNhap = () => ({ "cf-access-jwt-assertion": readFileSync(TEP_THE, "utf8") });

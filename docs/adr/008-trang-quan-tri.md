@@ -19,7 +19,7 @@
 6. **Đăng nhập bằng Cloudflare Access** đặt trước `/quan-tri`. Worker tự kiểm lại chữ ký của Access ở mọi lượt gọi dữ liệu bằng thư viện `jose`. Thiếu cấu hình thì khóa.
 7. **Trang quản trị nằm chung Worker, chung repo** với web: một lần dựng, dùng chung luật và kiểu dữ liệu. Không có link nào từ trang khách, luôn `noindex`.
 8. **Dữ liệu quản trị không đi qua Next.js.** `worker.ts` trả lời `/quan-tri/api` rồi mới giao phần còn lại cho OpenNext. Đo trên máy, lượt đầu qua Next.js mất khoảng 270 ms, đi thẳng còn khoảng 100 ms.
-9. **Ảnh** (đợt sau) lưu ở R2, mỗi ảnh có sẵn các cỡ như `scripts/anh.ts` đang làm.
+9. **Ảnh** lưu ở R2, cách làm ở ADR-009.
 
 ## Đã cân nhắc
 

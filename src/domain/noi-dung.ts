@@ -2,12 +2,15 @@
 import { z } from "zod";
 import { dieuKhoanSchema, nguoiBanSchema } from "./dieu-khoan";
 import { lienHeSchema } from "./lien-he";
+import { monEnSchema, monSchema } from "./mon";
 
 /** Tên tệp trong src/content, bỏ đuôi .json. Từ lần đăng đầu tiên, sửa các tệp này trong repo không còn tác dụng. */
 export const noiDungSchema = z.object({
   "lien-he": lienHeSchema,
   "nguoi-ban": nguoiBanSchema,
   "dieu-khoan": dieuKhoanSchema,
+  mon: z.array(monSchema),
+  "en/mon": z.record(z.string(), monEnSchema),
 });
 export type NoiDung = z.infer<typeof noiDungSchema>;
 export type TepQuanTri = keyof NoiDung;
@@ -33,19 +36,36 @@ export type BanDang = z.infer<typeof banDangSchema>;
 /** Chỗ đặt bản đang đăng trong kho R2. */
 export const KHOA_BAN_DANG = "noi-dung/ban-dang.json";
 
-export type ThayDoi = { tep: TepQuanTri; truong: string; cu: unknown; moi: unknown };
+/** Một chỗ khác nhau. muc: địa chỉ món, khi tệp là danh sách món. */
+export type ThayDoi = { tep: TepQuanTri; muc?: string; truong: string; cu: unknown; moi: unknown };
 
 const giong = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Những ô khác nhau giữa hai bản, theo thứ tự trong biểu mẫu. */
+type Nhanh = Record<string, unknown>;
+/** Các ô theo thứ tự trong kiểu dữ liệu. capNhat do máy ghi lúc đăng, không phải chỗ người sửa. */
+const TRUONG = Object.fromEntries(
+  Object.entries({ ...noiDungSchema.shape, mon: monSchema, "en/mon": monEnSchema }).map(([tep, x]) => [
+    tep,
+    Object.keys(x.shape).filter((k) => k !== "capNhat"),
+  ]),
+) as Record<TepQuanTri, string[]>;
+
+/** Tệp thường là một mục không tên, tệp món thì mỗi món một mục. */
+function tachMuc(nd: Partial<NoiDung>, tep: TepQuanTri): Map<string | undefined, Nhanh> {
+  if (tep === "mon") return new Map(nd.mon?.map((m) => [m.slug, m]));
+  if (tep === "en/mon") return new Map(Object.entries(nd["en/mon"] ?? {}));
+  return new Map([[undefined, (nd[tep] ?? {}) as Nhanh]]);
+}
+
+/** Những ô khác nhau giữa hai bản. Tệp nào bản mới không có thì coi như không đổi. */
 export function soSanh(cu: NoiDung, moi: Partial<NoiDung>): ThayDoi[] {
-  return TEP_QUAN_TRI.flatMap((tep) => {
-    const a: Record<string, unknown> = cu[tep];
-    const b: Record<string, unknown> | undefined = moi[tep];
-    if (!b) return [];
-    return Object.keys(noiDungSchema.shape[tep].shape)
-      .filter((truong) => !giong(a[truong], b[truong]))
-      .map((truong) => ({ tep, truong, cu: a[truong], moi: b[truong] }));
+  return TEP_QUAN_TRI.filter((tep) => moi[tep]).flatMap((tep) => {
+    const [a, b] = [tachMuc(cu, tep), tachMuc(moi, tep)];
+    return [...new Set([...a.keys(), ...b.keys()])].flatMap((muc) =>
+      TRUONG[tep]
+        .map((truong) => ({ tep, ...(muc && { muc }), truong, cu: a.get(muc)?.[truong], moi: b.get(muc)?.[truong] }))
+        .filter((d) => !giong(d.cu, d.moi)),
+    );
   });
 }
 
@@ -56,7 +76,7 @@ export const ngayMuonNhat = (ngay: string, sua: NgaySua, tep: readonly TepQuanTr
 /** Một bản nháp: phienBan đổi sau mỗi lần lưu, để máy khác đang mở bản cũ không ghi đè. */
 export type BanNhap = { [T in TepQuanTri]: { tep: T; noiDung: NoiDung[T]; phienBan: string; luc: string } }[TepQuanTri];
 
-export type LanDang = { so: number; luc: string; doi: { tep: TepQuanTri; truong: string }[] };
+export type LanDang = { so: number; luc: string; doi: Omit<ThayDoi, "cu" | "moi">[] };
 
 /** Trả lời của /quan-tri/api/trang-thai. */
 export type TrangThai = {

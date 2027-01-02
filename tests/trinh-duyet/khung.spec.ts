@@ -26,9 +26,13 @@ for (const rong of RONG) {
         expect(loi).toEqual([]);
 
         if (rong >= 1024) return;
-        // Vùng bấm từ 44 px, trừ link nằm trong câu. Ô nhập từ 16 px để iPhone không tự phóng to.
+        // Vùng bấm từ 44 px, trừ link nằm trong câu. Ô chọn, ô đánh dấu thì vùng bấm là cả dòng chữ bao quanh. Ô nhập từ 16 px để iPhone không tự phóng to.
         const nho = await page.evaluate(() =>
-          [...document.querySelectorAll<HTMLElement>("button, a, input:not([type=radio]), select, textarea, summary")]
+          [
+            ...document.querySelectorAll<HTMLElement>(
+              "button, a, label:has([type=checkbox], [type=radio]), input:not([type=checkbox], [type=radio]), select, textarea, summary",
+            ),
+          ]
             .filter((e) => e.checkVisibility() && !e.closest("p") && !e.matches("a[href='#noi-dung']"))
             .map((e) => ({
               e: e.textContent?.trim().slice(0, 40) || e.tagName,
@@ -38,7 +42,7 @@ for (const rong of RONG) {
         );
         expect(nho).toEqual([]);
         const chuNho = await page.evaluate(() =>
-          [...document.querySelectorAll("input:not([type=radio]), select, textarea")]
+          [...document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=file]), select, textarea")]
             .map((e) => parseFloat(getComputedStyle(e).fontSize))
             .filter((co) => co < 16),
         );

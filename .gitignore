@@ -24,3 +24,6 @@ next-env.d.ts
 
 # Ảnh chia sẻ tự tạo trước mỗi lần build
 /public/og/
+
+# Ảnh tải lên từ trang quản trị, máy dựng web tự làm (ADR-009)
+/public/anh/tai-*

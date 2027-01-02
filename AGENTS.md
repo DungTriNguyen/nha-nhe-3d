@@ -29,13 +29,15 @@ src/app → src/data → src/content/*.json
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. `chon-qua.ts` giữ luật chọn quà. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống.
 - **Tệp do trang quản trị giữ** là `TEP_QUAN_TRI` ở `domain/noi-dung.ts`. Sau lần đăng đầu tiên, sửa các tệp này trong `content/` không còn tác dụng. Thêm trường thì cho giá trị mặc định, vì build đọc lại bản đã đăng bằng kiểu mới. `content/ban-chay.json` do máy dựng web ghi, trong repo luôn là số 0.
+- **Ảnh tải lên** (ADR-009) tên bắt đầu bằng `tai-`, ảnh gốc ở R2, máy dựng web làm các cỡ. Không commit `public/anh/tai-*`.
 - `data/quan-tri/`: đăng nhập, bản nháp, đăng. `data/noi-dung.ts`: nội dung đang dùng. Cách cài và thử: `docs/trang-quan-tri.md`.
 - Chính sách ở `content/chinh-sach.json`, người bán ở `content/nguoi-ban.json`. Dòng chủ shop chưa chốt gắn `choDuyet: true`, trang hiện nhãn "Đề xuất". Còn dòng nào hoặc còn thiếu tên, địa chỉ, mã số thuế thì không bỏ `demo` ở `dieu-khoan.json` được. Sửa trang nào thì sửa `capNhat` trong `trang-thong-tin.ts`.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `chon-qua` là phần gõ tên, hoa văn và chọn bộ, `goi-y` là tờ lịch dịp gần nhất và câu chọn quà, `dip` là tờ lịch, `so-luong` là phần dán danh sách tên, `nhan-tin` là hộp thoại nhắn shop, `quan-tri` là các màn hình quản trị.
 - `shared/config/`: câu chữ, tên các kênh nhắn, thương hiệu. Không viết câu chữ thẳng trong giao diện.
 - Trang quản trị ở `src/app/(quan-tri)/`, chỉ tiếng Việt, chữ ở `shared/config/chu-quan-tri.ts` và gọi thẳng, không qua `useChu()`.
+- **Bản xem thử** dùng lại `than-mon.tsx`, `than-bo.tsx`, `than-web.tsx` của trang khách và chạy trong trình duyệt. Sửa trang món hay trang bộ thì sửa ở đó, không đọc dữ liệu hay dùng API chỉ có ở máy chủ trong các tệp này.
 - **Hai ngôn ngữ** (ADR-004): trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai. Sửa chữ tiếng Việt thì sửa luôn `src/content/en/*.json`, `src/shared/config/*.en.ts`.
-- Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.
+- Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`, không nạp `chu-theo.ts` vì sẽ kéo theo chữ của cả hai ngôn ngữ.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.
 - Next.js 16 khác các bản cũ, đọc tài liệu trong `node_modules/next/dist/docs/` trước khi viết code.
 

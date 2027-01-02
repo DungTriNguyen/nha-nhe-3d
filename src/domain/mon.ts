@@ -31,10 +31,12 @@ export type MauO = (typeof MAU_O)[number];
  * Ảnh món đã tách nền, đặt lên nền in tên người nhận. canh: mép ảnh gốc bị cắt ở đâu thì áp sát mép ô ở đó,
  * để không lộ đường cắt.
  */
+export const CANH = ["giua", "day", "tren", "trai"] as const;
 export const hinhSchema = anhSchema.extend({
   mau: z.enum(MAU_O),
-  canh: z.enum(["giua", "day", "tren", "trai"]).default("giua"),
+  canh: z.enum(CANH).default("giua"),
 });
+export type Hinh = z.infer<typeof hinhSchema>;
 
 export const seoSchema = z.object({
   tieuDe: z.string().min(10).max(70),
@@ -56,6 +58,23 @@ const thietKeSchema = nguonMauSchema.extend({ goc: z.array(nguonMauSchema).defau
 export type ThietKe = z.infer<typeof thietKeSchema>;
 
 const baChieu = z.tuple([z.number().positive(), z.number().positive(), z.number().positive()]);
+
+type PhanMonThat = { anh: readonly AnhMon[]; hinh?: AnhMon; ngayInThu?: string; soDoTam: boolean };
+/** Đủ cả bốn điều này thì món mới hết là món mẫu. */
+const DIEU_MON_THAT = {
+  "co-anh-that": ["anh", "món thật phải có ảnh món thật", (m) => m.anh.some((a) => a.loai === "that")],
+  "het-anh-muon": [
+    "anh",
+    "còn ảnh của người khác, phải thay bằng ảnh món shop in",
+    (m) => ![...m.anh, ...(m.hinh ? [m.hinh] : [])].some((a) => a.loai === "tam" || a.loai === "tac-gia"),
+  ],
+  "co-ngay-in-thu": ["ngayInThu", "chưa ghi ngày in thử", (m) => Boolean(m.ngayInThu)],
+  "so-do-that": ["soDoTam", "món thật phải có số đo thật", (m) => !m.soDoTam],
+} satisfies Record<string, [truong: string, cau: string, du: (m: PhanMonThat) => boolean]>;
+export type DieuMonThat = keyof typeof DIEU_MON_THAT;
+export const DS_DIEU_MON_THAT = Object.keys(DIEU_MON_THAT) as DieuMonThat[];
+export const thieuDeThanhMonThat = (m: PhanMonThat): DieuMonThat[] =>
+  DS_DIEU_MON_THAT.filter((k) => !DIEU_MON_THAT[k][2](m));
 
 export const monSchema = z
   .object({
@@ -95,15 +114,25 @@ export const monSchema = z
     if (m.soNgay[0] > m.soNgay[1]) loi("soNgay", "số ngày làm bị ngược");
     if ((m.quyenThietKe === "giay-phep-ban") !== Boolean(m.thietKe))
       loi("thietKe", "mẫu theo giấy phép phải ghi tác giả, link gốc và giấy phép, mẫu tự vẽ thì không");
-    if (!m.demo) {
-      if (!m.anh.some((a) => a.loai === "that")) loi("anh", "món thật phải có ảnh món thật");
-      if ([...m.anh, ...(m.hinh ? [m.hinh] : [])].some((a) => a.loai === "tam" || a.loai === "tac-gia"))
-        loi("anh", "còn ảnh của người khác, phải thay bằng ảnh món shop in");
-      if (!m.ngayInThu) loi("ngayInThu", "chưa ghi ngày in thử");
-      if (m.soDoTam) loi("soDoTam", "món thật phải có số đo thật");
-    }
+    if (!m.demo) for (const k of thieuDeThanhMonThat(m)) loi(DIEU_MON_THAT[k][0], DIEU_MON_THAT[k][1]);
   });
 export type Mon = z.infer<typeof monSchema>;
+
+const chuDich = z.string().trim().min(1);
+/** Phần tiếng Anh của một món, ghép lên bản tiếng Việt lúc dựng web. Độ dài kiểm sau khi ghép, bằng monSchema. */
+export const monEnSchema = z.object({
+  ten: chuDich,
+  cauTa: chuDich,
+  viSao: chuDich,
+  moTa: z.array(chuDich),
+  seo: z.object({ tieuDe: chuDich, moTa: chuDich }),
+  luuY: z.array(chuDich),
+  nhua: chuDich,
+  khac: z.object({ nhan: chuDich }).optional(),
+  anh: z.array(z.object({ ta: chuDich })),
+  hinh: z.object({ ta: chuDich }).optional(),
+});
+export type MonEn = z.infer<typeof monEnSchema>;
 
 /** Bộ quà theo người nhận: ba món hợp nhau, chỉ bán cả bộ (ADR-007). */
 export const boSchema = z.object({
@@ -164,13 +193,15 @@ export const thongSoAnhSchema = z.object({
   nen: z.string().regex(/^#[0-9a-f]{6}$/),
   /** Ảnh đã tách nền, không tô màu chờ phía sau. */
   trong: z.boolean().optional(),
+  /** Chỉ có ở bản xem thử: ảnh mới tải lên, chưa có các cỡ nhỏ, nên mở thẳng ảnh gốc ở địa chỉ này. */
+  goc: z.string().optional(),
 });
 export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 
 /** Ảnh sẵn sàng để hiện: lời tả đi kèm thông số. */
 export type AnhDayDu = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
 
-export type HinhDayDu = AnhDayDu & Pick<z.infer<typeof hinhSchema>, "mau" | "canh">;
+export type HinhDayDu = AnhDayDu & Pick<Hinh, "mau" | "canh">;
 
 export type MonDayDu = Omit<Mon, "anh" | "hinh"> & { anh: AnhDayDu[]; hinh?: HinhDayDu };
 export type BoDayDu = Omit<Bo, "mon"> & { mon: MonDayDu[]; gia: number; hoaVan: HoaVanSan };
