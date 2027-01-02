@@ -7,11 +7,11 @@ import { ToLich } from "./to-lich";
 
 type LichCuaDip = Lich & { slug: string };
 
-/** Số ngày còn lại tính ở trình duyệt theo giờ Việt Nam. Trong HTML dựng sẵn là câu cố định. cauTa: câu của dịp quanh năm. */
-export function LichDip({ lich, cauTa }: { lich: LichCuaDip; cauTa?: string }) {
+/** Số ngày còn lại tính ở trình duyệt theo giờ Việt Nam. Trong HTML dựng sẵn là câu cố định. */
+export function LichDip({ lich }: { lich: LichCuaDip }) {
   const luc = useLuc();
   const nn = useNn();
-  return <>{(luc !== null && cauLich(dipKyToi(lich, luc), luc, nn)) || cauTa || cauLichCoDinh(lich, nn)}</>;
+  return <>{(luc !== null && cauLich(dipKyToi(lich, luc), luc, nn)) || cauLichCoDinh(lich, nn)}</>;
 }
 
 /** Tờ lịch của dịp. Trang dựng sẵn từ lâu mà ngày lễ đã qua thì trình duyệt tự lật sang lần kế tiếp. */

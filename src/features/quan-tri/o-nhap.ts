@@ -128,6 +128,7 @@ const HIEN: { mon: Hien<Mon>; bo: Hien<Bo>; dip: Hien<Dip> } = {
     ngayLe: ngayDocDuoc,
     moTu: ngayDocDuoc,
     hanDat: ngayDocDuoc,
+    nhanTruoc: (x) => [`${x} ${chuQuanTri.dip.truocSinh}`],
     boDau: (x, nd) => [tenTrong(nd.bo, x)],
   },
 };

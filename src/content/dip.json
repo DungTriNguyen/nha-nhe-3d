@@ -134,7 +134,6 @@
     "slug": "sinh-nhat",
     "ten": "Sinh nhật",
     "tieuDe": "Quà sinh nhật in 3D, có tên người nhận",
-    "cauTa": "Nhận đặt quanh năm, nhắn trước ngày sinh 8 ngày.",
     "moDau": [
       "Nến thổi xong là hết, bánh ăn hai hôm cũng hết. Món có ghi tên thì còn nằm trên bàn, năm sau nhìn vẫn nhớ ai tặng.",
       "Bạn ghi ngày sinh lên tờ lịch ở đầu trang, web tính giúp hạn nhắn shop. Tên trên món cứ ghi đúng cái tên bạn vẫn gọi hằng ngày."
@@ -162,6 +161,7 @@
       "moTa": "Quà sinh nhật in 3D ghi tên mẹ, ba, người yêu, bạn thân hay đồng nghiệp. Chọn bộ ba món, xem giá ngay, ghi ngày sinh để biết hạn nhắn shop."
     },
     "capNhat": "2027-01-02",
+    "nhanTruoc": 8,
     "thuTu": 5,
     "boDau": "cho-nguoi-yeu"
   }

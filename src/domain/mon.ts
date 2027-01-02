@@ -178,8 +178,6 @@ export const dipSchema = z
     slug: slugSchema,
     ten: z.string().min(2),
     tieuDe: z.string().min(4),
-    /** Câu về lịch nhận đặt, chỉ dành cho dịp quanh năm. Dịp có ngày lễ thì web tự ghi từ ba ngày bên dưới. */
-    cauTa: z.string().min(8).optional(),
     moDau: z.array(z.string().min(40)).min(1),
     goiY: z.array(z.object({ de: z.string().min(3), ta: z.string().min(20) })).default([]),
     seo: seoSchema,
@@ -188,6 +186,8 @@ export const dipSchema = z
     ngayLe: ngaySchema.optional(),
     moTu: ngaySchema.optional(),
     hanDat: ngaySchema.optional(),
+    /** Dịp quanh năm không có ba ngày trên, chỉ có số ngày phải nhắn shop trước ngày sinh. */
+    nhanTruoc: z.number().int().min(1).max(60).optional(),
     thuTu: z.number().int(),
     /** Bộ quà đứng đầu trang và lên ảnh chia sẻ. Bỏ trống thì theo thứ tự trong bo.json. */
     boDau: slugSchema.optional(),
@@ -197,7 +197,8 @@ export const dipSchema = z
       ctx.addIssue({ code: "custom", path: [path], message: `${d.slug}: ${message}` });
     const co = [d.ngayLe, d.moTu, d.hanDat].filter(Boolean).length;
     if (co !== 0 && co !== 3) loi("ngayLe", "dịp có ngày lễ phải ghi đủ ngày lễ, ngày mở, hạn đặt");
-    if ((co === 0) !== Boolean(d.cauTa)) loi("cauTa", "dịp quanh năm phải có câu về lịch nhận đặt, dịp khác thì không");
+    if ((co === 0) !== Boolean(d.nhanTruoc))
+      loi("nhanTruoc", "dịp quanh năm phải có số ngày nhắn trước, dịp khác thì không");
     if (d.moTu && d.hanDat && d.ngayLe && !(d.moTu < d.hanDat && d.hanDat < d.ngayLe))
       loi("hanDat", "thứ tự phải là ngày mở, hạn đặt, ngày lễ");
   });
@@ -207,7 +208,6 @@ export type Dip = z.infer<typeof dipSchema>;
 export const dipEnSchema = z.object({
   ten: chuDich,
   tieuDe: chuDich,
-  cauTa: chuDich.optional(),
   moDau: z.array(chuDich),
   goiY: z.array(z.object({ de: chuDich, ta: chuDich })),
   seo: z.object({ tieuDe: chuDich, moTa: chuDich }),

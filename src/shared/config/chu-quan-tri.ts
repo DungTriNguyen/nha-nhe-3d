@@ -127,9 +127,8 @@ export const chuQuanTri = {
     ngayLe: (ngay: string) => `Ngày lễ: ${ngay}. Qua ngày đó thì web tự tính sang năm sau.`,
     truocLe: "ngày trước ngày lễ",
     laNgay: (ngay: string) => `Tức là ${ngay}.`,
-    quanhNamTa: "Dịp này không có ngày cố định nên không có ngày mở và hạn đặt.",
-    sinhNhatTa: (so: number) =>
-      `Tờ lịch sinh nhật trên web tính hạn nhắn shop là ${so} ngày trước ngày sinh, nên câu này ghi đúng số đó.`,
+    truocSinh: "ngày trước ngày sinh",
+    quanhNamTa: "Dịp này không có ngày cố định nên nhận đặt quanh năm.",
     ngayLech: (ds: string) =>
       `Câu này có ghi ${ds}, không phải ngày lễ, ngày mở hay hạn đặt. Xem lại có còn đúng không.`,
     goiYSo: "Gợi ý",
@@ -140,6 +139,7 @@ export const chuQuanTri = {
       soNgay: "Điền một số ngày từ 1 trở lên.",
       moSauHan: "Số ngày mở phải lớn hơn số ngày của hạn đặt.",
       moSom: "Mở sớm quá, nhiều nhất là 300 ngày.",
+      nhanSom: "Sớm quá, nhiều nhất là 60 ngày.",
     },
   },
 
@@ -344,7 +344,6 @@ export const chuQuanTri = {
     "dip.slugCu": { ten: "Địa chỉ cũ" },
     "dip.ten": { ten: "Tên dịp" },
     "dip.tieuDe": { ten: "Tiêu đề trang dịp" },
-    "dip.cauTa": { ten: "Câu về lịch nhận đặt" },
     "dip.moDau": {
       ten: "Lời giới thiệu",
       goiY: "Mỗi dòng là một đoạn. Đoạn đầu nằm dưới tiêu đề, các đoạn sau ở cuối trang.",
@@ -355,6 +354,10 @@ export const chuQuanTri = {
     "dip.ngayLe": { ten: "Ngày lễ" },
     "dip.moTu": { ten: "Ngày mở nhận đặt", nhan: "Mở nhận đặt" },
     "dip.hanDat": { ten: "Hạn đặt", goiY: "Trang chủ, trang dịp và trang cách đặt cùng theo số này." },
+    "dip.nhanTruoc": {
+      ten: "Nhắn shop trước",
+      goiY: "Câu ở đầu trang sinh nhật, tờ lịch ở trang chủ và trang cách đặt cùng theo số này.",
+    },
     "dip.thuTu": { ten: "Thứ tự" },
     "dip.boDau": { ten: "Bộ đứng đầu", goiY: "Bộ này đứng đầu trang và lên ảnh chia sẻ của dịp." },
 

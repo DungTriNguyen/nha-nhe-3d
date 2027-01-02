@@ -35,7 +35,8 @@ export function ngayGon(iso: string, nn: NgonNgu): string {
 export const ngayDu = (iso: string, nn: NgonNgu): string =>
   `${ngayGon(iso, nn)}${nn === "en" ? " " : "/"}${iso.slice(0, 4)}`;
 
-export type LichDip = { ngayLe?: string; moTu?: string; hanDat?: string };
+/** nhanTruoc: số ngày phải nhắn shop trước ngày sinh, chỉ có ở dịp quanh năm. */
+export type LichDip = { ngayLe?: string; moTu?: string; hanDat?: string; nhanTruoc?: number };
 export type TrangThaiDip = "quanh-nam" | "chua-mo" | "dang-nhan" | "het-han" | "da-qua";
 
 export function trangThaiDip(d: LichDip, luc: number): TrangThaiDip {
@@ -51,6 +52,7 @@ type CauLich = {
   hetHan: (con: number) => string;
   daQua: string;
   coDinh: (tu: string, han: string) => string;
+  quanhNam: (so: number) => string;
 };
 const CAU: Record<NgonNgu, CauLich> = {
   vi: {
@@ -59,6 +61,7 @@ const CAU: Record<NgonNgu, CauLich> = {
     hetHan: (con) => (con === 0 ? "Hôm nay, đã hết hạn đặt" : `Còn ${con} ngày, đã hết hạn đặt`),
     daQua: "Đã qua, hẹn năm sau",
     coDinh: (tu, han) => `Nhận đặt từ ${tu}, nhắn trước ${han}.`,
+    quanhNam: (so) => `Nhận đặt quanh năm, nhắn trước ngày sinh ${so} ngày.`,
   },
   en: {
     chuaMo: (tu) => `Orders open ${tu}`,
@@ -67,6 +70,7 @@ const CAU: Record<NgonNgu, CauLich> = {
       con === 0 ? "Today, orders are closed" : `${con} day${con === 1 ? "" : "s"} left, orders are closed`,
     daQua: "Over for this year",
     coDinh: (tu, han) => `Orders open ${tu}, message us before ${han}.`,
+    quanhNam: (so) => `Orders open all year, message us ${so} day${so === 1 ? "" : "s"} before the birthday.`,
   },
 };
 
@@ -88,8 +92,10 @@ export function cauLich(d: LichDip, luc: number, nn: NgonNgu): string | null {
 }
 
 /** Câu không đổi theo ngày hôm nay, để nằm trong HTML dựng sẵn. */
-export const cauLichCoDinh = (d: LichDip, nn: NgonNgu): string | null =>
-  d.moTu && d.hanDat ? CAU[nn].coDinh(ngayGon(d.moTu, nn), ngayGon(d.hanDat, nn)) : null;
+export function cauLichCoDinh(d: LichDip, nn: NgonNgu): string | null {
+  if (d.moTu && d.hanDat) return CAU[nn].coDinh(ngayGon(d.moTu, nn), ngayGon(d.hanDat, nn));
+  return d.nhanTruoc ? CAU[nn].quanhNam(d.nhanTruoc) : null;
+}
 
 const NGAY_TRONG_CAU: Record<NgonNgu, RegExp> = {
   vi: /(?<![\d/])\d{1,2}\/\d{1,2}(?![\d/])/g,
@@ -126,7 +132,7 @@ export type NgayTang = (typeof NGAY_TANG)[number];
 export type NhanTruoc = Record<NgayTang | "sinh-nhat", number>;
 /**
  * Nhắn shop trước ngày lễ chừng này ngày, gồm duyệt hình, in và giao. Tết nghỉ giao sớm nên lâu hơn.
- * Dịp nào có trang riêng thì theo hạn đặt của trang đó, xem nhanTruoc.
+ * Dịp nào có trang riêng thì theo hạn đặt trong dip.json, xem nhanTruoc.
  */
 export const NHAN_TRUOC_NGAY: NhanTruoc = {
   tet: 12,
@@ -142,7 +148,12 @@ export const cachNgay = (a: string, b: string): number => soNgay(b) - soNgay(a);
 /** Hạn nhắn shop mà cả web dùng, để trang chủ và trang dịp không bao giờ ghi hai ngày khác nhau. */
 export const nhanTruoc = (ds: readonly (LichDip & { slug: string })[]): NhanTruoc => ({
   ...NHAN_TRUOC_NGAY,
-  ...Object.fromEntries(ds.flatMap((d) => (d.ngayLe && d.hanDat ? [[d.slug, cachNgay(d.hanDat, d.ngayLe)]] : []))),
+  ...Object.fromEntries(
+    ds.flatMap((d) => {
+      const so = d.ngayLe && d.hanDat ? cachNgay(d.hanDat, d.ngayLe) : d.nhanTruoc;
+      return so ? [[d.slug, so]] : [];
+    }),
+  ),
 });
 
 const thanhIso = (so: number) => new Date(so * MOT_NGAY).toISOString().slice(0, 10);

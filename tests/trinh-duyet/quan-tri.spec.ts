@@ -334,6 +334,17 @@ test.describe("đã đăng nhập", () => {
     expect(nhap.find((d) => d.slug === "8-3")).toMatchObject({ hanDat: "2027-02-26", boDau: "cho-thay-co" });
   });
 
+  test("sửa dịp sinh nhật: một số ngày, câu đầu trang và tờ lịch cùng đổi", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-07-01T03:00:00Z"));
+    await page.goto("/quan-tri/dip/sua?m=sinh-nhat");
+    await o(page, "nhanTruoc").fill("15");
+    await page.getByRole("button", { name: "Xem thử" }).click();
+    const dau = page.locator("#noi-dung header").first();
+    await expect(dau).toContainText("Nhận đặt quanh năm, nhắn trước ngày sinh 15 ngày.");
+    await page.getByLabel("Chọn ngày sinh nhật").fill("2027-08-14");
+    await expect(dau).toContainText("Nhắn trước 30/7");
+  });
+
   test("bản xem thử giữ khách ở lại, có tiếng Anh và cỡ điện thoại", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`/quan-tri/xem-thu?trang=/mon/${MON}`);

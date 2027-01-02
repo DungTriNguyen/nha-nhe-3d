@@ -87,9 +87,11 @@ describe("biểu mẫu sửa dịp", () => {
     expect(Object.keys(sua({ goiY: JSON.stringify(ds) }).sai!)).toEqual(["goiY.3.ta", "goiY.3.deEn", "goiY.3.taEn"]);
     expect(sua({ goiY: "[]" }).song!.vi.goiY).toEqual([]);
   });
-  it("dịp quanh năm có câu về lịch, không có ngày", () => {
-    expect(raDip(SN)).toMatchObject({ moTu: "", hanDat: "", cauTa: SN.vi.cauTa });
-    expect(raDip(LE)).not.toHaveProperty("cauTa");
-    expect(Object.keys(sua({ cauTa: "" }, SN).sai!)).toContain("cauTa");
+  it("dịp quanh năm chỉ có số ngày phải nhắn trước", () => {
+    expect(raDip(SN)).toMatchObject({ moTu: "", hanDat: "", nhanTruoc: "8" });
+    expect(raDip(LE).nhanTruoc).toBe("");
+    expect(sua({ nhanTruoc: "15" }, SN).song!.vi.nhanTruoc).toBe(15);
+    for (const nhanTruoc of ["", "0", "x", "61"])
+      expect(Object.keys(sua({ nhanTruoc }, SN).sai!)).toEqual(["nhanTruoc"]);
   });
 });

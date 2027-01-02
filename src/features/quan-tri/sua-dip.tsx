@@ -1,6 +1,6 @@
 "use client";
 
-import { dipKyToi, luiNgay, ngayDu, ngayLechLich, NHAN_TRUOC_NGAY } from "@/domain/lich";
+import { dipKyToi, luiNgay, ngayDu, ngayLechLich } from "@/domain/lich";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { lichDangGo, type GoiYForm } from "./dip-form";
 import { soNguyen } from "./form-chung";
@@ -45,9 +45,7 @@ function CacO({ nen }: { nen: Nen<"dip"> }) {
             {o("hanDat", { ban: "numeric", donVi: t.truocLe, goiY: ngayTinh("hanDat") })}
           </>
         ) : (
-          haiTieng("cauTa", {
-            goiY: slug === "sinh-nhat" ? t.sinhNhatTa(NHAN_TRUOC_NGAY["sinh-nhat"]) : undefined,
-          })
+          o("nhanTruoc", { ban: "numeric", donVi: t.truocSinh })
         )}
       </Muc>
       <Muc id="chu" ten={muc.chu}>

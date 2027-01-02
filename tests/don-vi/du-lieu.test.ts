@@ -4,7 +4,6 @@ import bo from "@/content/bo.json";
 import dip from "@/content/dip.json";
 import { chonBo, SO_MON_BO, tienQua, xetMon } from "@/domain/chon-qua";
 import { NHOM_HOI } from "@/domain/dieu-khoan";
-import { NHAN_TRUOC_NGAY } from "@/domain/lich";
 import { taoBoMon, taoDsBo } from "@/features/chon-qua";
 import { DS_TRANG } from "@/shared/config/trang-thong-tin";
 
@@ -45,10 +44,6 @@ describe("dữ liệu món và bộ quà", () => {
       "20-11": "cho-thay-co",
       "sinh-nhat": "cho-nguoi-yeu",
     });
-  });
-  it("trang sinh nhật ghi đúng số ngày phải nhắn trước", async () => {
-    for (const nn of ["vi", "en"] as const)
-      expect((await getKho(nn).dip("sinh-nhat"))!.cauTa).toContain(String(NHAN_TRUOC_NGAY["sinh-nhat"]));
   });
   it("câu hỏi đáp chỉ dẫn tới trang có thật, nhóm nào cũng có câu, trang chủ có vài câu", async () => {
     const hoi = await k.hoiDap();

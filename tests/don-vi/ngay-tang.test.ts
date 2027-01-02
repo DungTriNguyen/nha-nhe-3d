@@ -54,6 +54,7 @@ describe("ngày lễ sắp tới", () => {
     const truoc = nhanTruoc(dip.map((d) => (d.slug === "8-3" ? { ...d, hanDat: "2027-02-20" } : d)));
     expect(truoc).toEqual({ ...NHAN_TRUOC_NGAY, "8-3": 16 });
     expect(leSapToi(luc("2027-02-20"), 1, truoc)[0]).toMatchObject({ le: "8-3", nhanTruoc: "2027-02-20" });
+    expect(nhanTruoc(dip.map((d) => (d.slug === "sinh-nhat" ? { ...d, nhanTruoc: 15 } : d)))["sinh-nhat"]).toBe(15);
     expect(leSapToi(luc("2027-02-21"), 1, truoc)[0]!.le).toBe("20-10");
   });
 });
@@ -74,6 +75,9 @@ describe("trang dịp tự sang năm sau", () => {
     expect(cauLichCoDinh(d, "vi")).toBe("Nhận đặt từ 20/8, nhắn trước 10/10.");
     expect(cauLichCoDinh(d, "en")).toBe("Orders open 20 August, message us before 10 October.");
     expect(cauLichCoDinh({}, "vi")).toBeNull();
+    expect(cauLichCoDinh({ nhanTruoc: 9 }, "vi")).toBe("Nhận đặt quanh năm, nhắn trước ngày sinh 9 ngày.");
+    expect(cauLichCoDinh({ nhanTruoc: 9 }, "en")).toBe("Orders open all year, message us 9 days before the birthday.");
+    expect(cauLichCoDinh({ nhanTruoc: 1 }, "en")).toContain("1 day before");
     expect(ngayLechLich("Quà 20/10, nhắn trước 12/10 hoặc 12/10.", d, "vi")).toEqual(["12/10"]);
     expect(ngayLechLich("For 20 October, message us before 12 October.", d, "en")).toEqual(["12 October"]);
     expect(ngayLechLich("Ngày 20/10/2027, từ 20/8 tới 10/10.", d, "vi")).toEqual([]);

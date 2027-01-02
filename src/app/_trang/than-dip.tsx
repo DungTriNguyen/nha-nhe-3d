@@ -16,8 +16,8 @@ export const buocDip = (nn: NgonNgu, dip: DipDayDu) => [
 export function ThanDip({ nn, dip, luc }: { nn: NgonNgu; dip: DipDayDu; luc: number }) {
   const chu = chuTheo(nn);
   // Chỉ gửi phần ngày xuống trình duyệt, không gửi cả bộ quà.
-  const { ngayLe, moTu, hanDat } = dip;
-  const lich = { slug: dip.slug, ngayLe, moTu, hanDat };
+  const { ngayLe, moTu, hanDat, nhanTruoc } = dip;
+  const lich = { slug: dip.slug, ngayLe, moTu, hanDat, nhanTruoc };
   return (
     <>
       <header data-mau="sau" className="bg-nen bien pb-12 text-chu lg:pb-16">
@@ -27,7 +27,7 @@ export function ThanDip({ nn, dip, luc }: { nn: NgonNgu; dip: DipDayDu; luc: num
             <h1 className="max-w-[16ch]">{dip.tieuDe}</h1>
             <p className="mt-5 max-w-[56ch] text-[1.14rem]">{dip.moDau[0]}</p>
             <p className="mt-5 font-d text-[1.5rem] leading-snug font-extrabold">
-              <LichDip lich={lich} cauTa={dip.cauTa} />
+              <LichDip lich={lich} />
             </p>
           </div>
           {ngayLe && (
@@ -35,9 +35,9 @@ export function ThanDip({ nn, dip, luc }: { nn: NgonNgu; dip: DipDayDu; luc: num
               <ToLichDip lich={lich} lucDung={luc} />
             </div>
           )}
-          {dip.slug === "sinh-nhat" && (
+          {nhanTruoc && (
             <div className="w-[min(100%,300px)] max-lg:mx-auto lg:w-full">
-              <ToSinhNhat lucDung={luc} />
+              <ToSinhNhat lucDung={luc} truoc={nhanTruoc} />
             </div>
           )}
         </div>
