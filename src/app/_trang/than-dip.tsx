@@ -1,0 +1,71 @@
+import type { DipDayDu } from "@/domain/mon";
+import type { NgonNgu } from "@/domain/ngon-ngu";
+import { LichDip, ToLichDip } from "@/features/dip";
+import { ToSinhNhat } from "@/features/goi-y";
+import { chuTheo } from "@/shared/config/chu-theo";
+import { DuongDan } from "@/shared/ui/duong-dan";
+import { LienKet } from "@/shared/ui/lien-ket";
+import { LuoiBo } from "@/shared/ui/luoi-bo";
+
+export const buocDip = (nn: NgonNgu, dip: DipDayDu) => [
+  { ten: chuTheo(nn).chung.trangChu, href: "/" },
+  { ten: dip.ten, href: `/dip/${dip.slug}` },
+];
+
+/** Nội dung trang dịp. Trang quản trị cũng vẽ bằng phần này ở bản xem thử, nên không đọc dữ liệu ở đây. */
+export function ThanDip({ nn, dip, luc }: { nn: NgonNgu; dip: DipDayDu; luc: number }) {
+  const chu = chuTheo(nn);
+  // Chỉ gửi phần ngày xuống trình duyệt, không gửi cả bộ quà.
+  const { ngayLe, moTu, hanDat } = dip;
+  const lich = { slug: dip.slug, ngayLe, moTu, hanDat };
+  return (
+    <>
+      <header data-mau="sau" className="bg-nen bien pb-12 text-chu lg:pb-16">
+        <DuongDan nn={nn} buoc={buocDip(nn, dip)} />
+        <div className="mt-3 grid items-center gap-x-[6vw] gap-y-9 lg:mt-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,3fr)]">
+          <div>
+            <h1 className="max-w-[16ch]">{dip.tieuDe}</h1>
+            <p className="mt-5 max-w-[56ch] text-[1.14rem]">{dip.moDau[0]}</p>
+            <p className="mt-5 font-d text-[1.5rem] leading-snug font-extrabold">
+              <LichDip lich={lich} cauTa={dip.cauTa} />
+            </p>
+          </div>
+          {ngayLe && (
+            <div className="w-[min(100%,300px)] rotate-2 pb-3 max-lg:mx-auto lg:w-full">
+              <ToLichDip lich={lich} lucDung={luc} />
+            </div>
+          )}
+          {dip.slug === "sinh-nhat" && (
+            <div className="w-[min(100%,300px)] max-lg:mx-auto lg:w-full">
+              <ToSinhNhat lucDung={luc} />
+            </div>
+          )}
+        </div>
+      </header>
+      <div className="dai-ten hoa-van" aria-hidden="true" />
+
+      <section className="bien pt-12 lg:pt-16">
+        <h2 className="mb-7">{chu.dip.bo}</h2>
+        <LuoiBo ds={dip.bo} nn={nn} />
+      </section>
+
+      <section className="grid gap-x-[5vw] gap-y-8 bien py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:py-24">
+        <h2>{chu.dip.goiY}</h2>
+        <div className="grid max-w-[68ch] gap-7">
+          {dip.goiY.map((g) => (
+            <div key={g.de}>
+              <h3>{g.de}</h3>
+              <p className="mt-1.5 text-phu">{g.ta}</p>
+            </div>
+          ))}
+          {dip.moDau.slice(1).map((d) => (
+            <p key={d}>{d}</p>
+          ))}
+          <LienKet href="/so-luong" className="nut nut-son justify-self-start max-sm:w-full">
+            {chu.trangChu.nhieuNut}
+          </LienKet>
+        </div>
+      </section>
+    </>
+  );
+}

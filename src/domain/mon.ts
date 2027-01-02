@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { kyTuKhongKhacDuoc } from "./chu-khac";
 import { CHU_TOI_DA, SO_MON_BO, TEN_TOI_DA } from "./chon-qua";
 import { NGUOI_NHAN } from "./goi-y";
 import type { HoaVanSan } from "./hoa-van";
@@ -87,9 +88,10 @@ export const monSchema = z
     moTa: z.array(z.string().min(40)).min(1),
     seo: seoSchema,
     slugCu: z.array(slugSchema).default([]),
+    /** Bộ gần nhất từng có món này, máy chủ ghi lúc món thôi bán. Địa chỉ của món chuyển về bộ đó (ADR-010). */
+    boCu: slugSchema.optional(),
     luuY: z.array(z.string().min(8)).min(1),
     capNhat: ngaySchema,
-    trangThai: z.enum(["nhan-dat", "sap-co"]),
     /** Phần của món này trong giá bộ. Món không bán lẻ nên web chỉ hiện giá cả bộ. */
     gia: z.number().int().positive(),
     /** Dài, rộng, cao tính bằng mm. */
@@ -142,7 +144,11 @@ export const boSchema = z.object({
   cauTa: z.string().min(20),
   moTa: z.array(z.string().min(40)).min(1),
   /** Tên ví dụ hiện mờ trong ô nhập khi khách chưa gõ. */
-  tenMau: z.string().min(1).max(TEN_TOI_DA),
+  tenMau: z
+    .string()
+    .min(1)
+    .max(TEN_TOI_DA)
+    .refine((x) => !kyTuKhongKhacDuoc(x).length, "Tên mẫu có ký tự không in được"),
   /** Câu chọn quà ở trang chủ dựa vào đây. */
   ai: z.array(z.enum(NGUOI_NHAN)).min(1),
   mon: z.array(slugSchema).length(SO_MON_BO),
@@ -151,22 +157,34 @@ export const boSchema = z.object({
   seo: seoSchema,
   slugCu: z.array(slugSchema).default([]),
   capNhat: ngaySchema,
-  demo: z.boolean().default(false),
 });
 export type Bo = z.infer<typeof boSchema>;
+
+/** Phần tiếng Anh của một bộ quà. Tên mẫu là tên người nên không dịch. */
+export const boEnSchema = z.object({
+  ten: chuDich,
+  tieuDe: chuDich,
+  cauTa: chuDich,
+  moTa: z.array(chuDich),
+  seo: z.object({ tieuDe: chuDich, moTa: chuDich }),
+});
+export type BoEn = z.infer<typeof boEnSchema>;
+
+/** Dịp nào cũng phải có từ chừng này bộ quà, để trang dịp không trống. */
+export const BO_TOI_THIEU = 3;
 
 export const dipSchema = z
   .object({
     slug: slugSchema,
     ten: z.string().min(2),
     tieuDe: z.string().min(4),
-    cauTa: z.string().min(8),
+    /** Câu về lịch nhận đặt, chỉ dành cho dịp quanh năm. Dịp có ngày lễ thì web tự ghi từ ba ngày bên dưới. */
+    cauTa: z.string().min(8).optional(),
     moDau: z.array(z.string().min(40)).min(1),
     goiY: z.array(z.object({ de: z.string().min(3), ta: z.string().min(20) })).default([]),
     seo: seoSchema,
     slugCu: z.array(slugSchema).default([]),
     capNhat: ngaySchema,
-    anhBia: anhSchema,
     ngayLe: ngaySchema.optional(),
     moTu: ngaySchema.optional(),
     hanDat: ngaySchema.optional(),
@@ -179,10 +197,22 @@ export const dipSchema = z
       ctx.addIssue({ code: "custom", path: [path], message: `${d.slug}: ${message}` });
     const co = [d.ngayLe, d.moTu, d.hanDat].filter(Boolean).length;
     if (co !== 0 && co !== 3) loi("ngayLe", "dịp có ngày lễ phải ghi đủ ngày lễ, ngày mở, hạn đặt");
+    if ((co === 0) !== Boolean(d.cauTa)) loi("cauTa", "dịp quanh năm phải có câu về lịch nhận đặt, dịp khác thì không");
     if (d.moTu && d.hanDat && d.ngayLe && !(d.moTu < d.hanDat && d.hanDat < d.ngayLe))
       loi("hanDat", "thứ tự phải là ngày mở, hạn đặt, ngày lễ");
   });
 export type Dip = z.infer<typeof dipSchema>;
+
+/** Phần tiếng Anh của một dịp. */
+export const dipEnSchema = z.object({
+  ten: chuDich,
+  tieuDe: chuDich,
+  cauTa: chuDich.optional(),
+  moDau: z.array(chuDich),
+  goiY: z.array(z.object({ de: chuDich, ta: chuDich })),
+  seo: z.object({ tieuDe: chuDich, moTa: chuDich }),
+});
+export type DipEn = z.infer<typeof dipEnSchema>;
 
 /** Thông số ảnh đã thu nhỏ, do scripts/anh.ts ghi ra. */
 export const thongSoAnhSchema = z.object({
@@ -204,5 +234,6 @@ export type AnhDayDu = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAn
 export type HinhDayDu = AnhDayDu & Pick<Hinh, "mau" | "canh">;
 
 export type MonDayDu = Omit<Mon, "anh" | "hinh"> & { anh: AnhDayDu[]; hinh?: HinhDayDu };
-export type BoDayDu = Omit<Bo, "mon"> & { mon: MonDayDu[]; gia: number; hoaVan: HoaVanSan };
-export type DipDayDu = Omit<Dip, "anhBia"> & { anhBia: AnhDayDu; bo: BoDayDu[] };
+/** demo: còn món mẫu thì cả bộ là mẫu. */
+export type BoDayDu = Omit<Bo, "mon"> & { mon: MonDayDu[]; gia: number; demo: boolean; hoaVan: HoaVanSan };
+export type DipDayDu = Dip & { bo: BoDayDu[] };

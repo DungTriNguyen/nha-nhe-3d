@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getKho } from "@/data";
 import { goiY, NGUOI_NHAN } from "@/domain/goi-y";
-import { hanNhanLe } from "@/domain/lich";
+import { hanNhanLe, NHAN_TRUOC_NGAY } from "@/domain/lich";
 
 describe("câu chọn quà", async () => {
   const ds = await getKho("vi").dsBo();
@@ -16,7 +16,7 @@ describe("câu chọn quà", async () => {
     ]);
   });
   it("hạn nhắn shop là lần lễ gần nhất còn kịp, qua hạn thì sang năm sau", () => {
-    expect(hanNhanLe("20-10", Date.parse("2027-10-10T03:00:00Z"))).toBe("2027-10-10");
-    expect(hanNhanLe("20-10", Date.parse("2027-10-11T03:00:00Z"))).toBe("2028-10-10");
+    expect(hanNhanLe("20-10", Date.parse("2027-10-10T03:00:00Z"), NHAN_TRUOC_NGAY)).toBe("2027-10-10");
+    expect(hanNhanLe("20-10", Date.parse("2027-10-11T03:00:00Z"), NHAN_TRUOC_NGAY)).toBe("2028-10-10");
   });
 });

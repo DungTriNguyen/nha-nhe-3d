@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { dieuKhoanSchema, nguoiBanSchema } from "./dieu-khoan";
 import { lienHeSchema } from "./lien-he";
-import { monEnSchema, monSchema } from "./mon";
+import { boEnSchema, boSchema, dipEnSchema, dipSchema, monEnSchema, monSchema, type Mon } from "./mon";
 
 /** Tên tệp trong src/content, bỏ đuôi .json. Từ lần đăng đầu tiên, sửa các tệp này trong repo không còn tác dụng. */
 export const noiDungSchema = z.object({
@@ -11,11 +11,23 @@ export const noiDungSchema = z.object({
   "dieu-khoan": dieuKhoanSchema,
   mon: z.array(monSchema),
   "en/mon": z.record(z.string(), monEnSchema),
+  bo: z.array(boSchema),
+  "en/bo": z.record(z.string(), boEnSchema),
+  dip: z.array(dipSchema),
+  "en/dip": z.record(z.string(), dipEnSchema),
 });
 export type NoiDung = z.infer<typeof noiDungSchema>;
 export type TepQuanTri = keyof NoiDung;
 export const TEP_QUAN_TRI = Object.keys(noiDungSchema.shape) as TepQuanTri[];
 export const laTepQuanTri = (x: unknown): x is TepQuanTri => TEP_QUAN_TRI.includes(x as TepQuanTri);
+
+/** Nội dung gồm nhiều mục, mỗi mục sửa ở một trang riêng, bản tiếng Anh nằm ở tệp en/ cùng tên. */
+export const LOAI_MUC = ["mon", "bo", "dip"] as const;
+export type LoaiMuc = (typeof LOAI_MUC)[number];
+export const loaiCua = (tep: TepQuanTri): LoaiMuc | null =>
+  LOAI_MUC.find((l) => tep === l || tep === `en/${l}`) ?? null;
+/** Một mục ở cả hai thứ tiếng, luôn sửa và lưu cùng nhau. */
+export type Song<L extends LoaiMuc = LoaiMuc> = { vi: NoiDung[L][number]; en: NoiDung[`en/${L}`][string] };
 
 /** Ngày sửa gần nhất của từng tệp, dạng 2027-01-02. Trang nào dùng tệp đó thì ghi ngày cập nhật theo. */
 const ngaySuaSchema = z.partialRecord(z.enum(TEP_QUAN_TRI), z.iso.date());
@@ -36,36 +48,60 @@ export type BanDang = z.infer<typeof banDangSchema>;
 /** Chỗ đặt bản đang đăng trong kho R2. */
 export const KHOA_BAN_DANG = "noi-dung/ban-dang.json";
 
-/** Một chỗ khác nhau. muc: địa chỉ món, khi tệp là danh sách món. */
+/** Thêm hay bớt cả một mục thì trường là dấu này. */
+export const CA_MUC = "*";
+/** Một chỗ khác nhau. muc: địa chỉ món, bộ hay dịp, khi tệp gồm nhiều mục. */
 export type ThayDoi = { tep: TepQuanTri; muc?: string; truong: string; cu: unknown; moi: unknown };
 
 const giong = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 type Nhanh = Record<string, unknown>;
-/** Các ô theo thứ tự trong kiểu dữ liệu. capNhat do máy ghi lúc đăng, không phải chỗ người sửa. */
+/** Hai trường do máy chủ ghi lúc đăng, không phải chỗ người sửa. */
+const MAY_GHI = ["capNhat", "boCu"];
+/** Các ô theo thứ tự trong kiểu dữ liệu. */
 const TRUONG = Object.fromEntries(
-  Object.entries({ ...noiDungSchema.shape, mon: monSchema, "en/mon": monEnSchema }).map(([tep, x]) => [
-    tep,
-    Object.keys(x.shape).filter((k) => k !== "capNhat"),
-  ]),
+  Object.entries({
+    ...noiDungSchema.shape,
+    mon: monSchema,
+    "en/mon": monEnSchema,
+    bo: boSchema,
+    "en/bo": boEnSchema,
+    dip: dipSchema,
+    "en/dip": dipEnSchema,
+  }).map(([tep, x]) => [tep, Object.keys(x.shape).filter((k) => !MAY_GHI.includes(k))]),
 ) as Record<TepQuanTri, string[]>;
 
-/** Tệp thường là một mục không tên, tệp món thì mỗi món một mục. */
+/** Tệp thường là một mục không tên. */
 function tachMuc(nd: Partial<NoiDung>, tep: TepQuanTri): Map<string | undefined, Nhanh> {
-  if (tep === "mon") return new Map(nd.mon?.map((m) => [m.slug, m]));
-  if (tep === "en/mon") return new Map(Object.entries(nd["en/mon"] ?? {}));
-  return new Map([[undefined, (nd[tep] ?? {}) as Nhanh]]);
+  const x = nd[tep] ?? {};
+  if (Array.isArray(x)) return new Map(x.map((m) => [m.slug, m]));
+  return loaiCua(tep) ? new Map(Object.entries(x)) : new Map([[undefined, x as Nhanh]]);
 }
 
 /** Những ô khác nhau giữa hai bản. Tệp nào bản mới không có thì coi như không đổi. */
 export function soSanh(cu: NoiDung, moi: Partial<NoiDung>): ThayDoi[] {
   return TEP_QUAN_TRI.filter((tep) => moi[tep]).flatMap((tep) => {
     const [a, b] = [tachMuc(cu, tep), tachMuc(moi, tep)];
-    return [...new Set([...a.keys(), ...b.keys()])].flatMap((muc) =>
-      TRUONG[tep]
-        .map((truong) => ({ tep, ...(muc && { muc }), truong, cu: a.get(muc)?.[truong], moi: b.get(muc)?.[truong] }))
-        .filter((d) => !giong(d.cu, d.moi)),
-    );
+    const loai = loaiCua(tep);
+    // Thêm, bớt một mục thì hai tệp cùng đổi, có tệp tiếng Việt rồi thì chỉ kể một lần.
+    const keCaMuc = tep === loai || !loai || !moi[loai];
+    return [...new Set([...a.keys(), ...b.keys()])].flatMap((muc): ThayDoi[] => {
+      const [x, y] = [a.get(muc), b.get(muc)];
+      const noi = { tep, ...(muc && { muc }) };
+      if (!x || !y) return keCaMuc ? [{ ...noi, truong: CA_MUC, cu: x, moi: y }] : [];
+      return TRUONG[tep]
+        .map((truong) => ({ ...noi, truong, cu: x[truong], moi: y[truong] }))
+        .filter((d) => !giong(d.cu, d.moi));
+    });
+  });
+}
+
+/** Món vừa rời khỏi mọi bộ thì nhớ bộ cuối cùng có nó, để địa chỉ cũ còn đường về. Món đang bán thì không cần nhớ. */
+export function ghiBoCu(cu: Pick<NoiDung, "bo">, moi: Pick<NoiDung, "bo" | "mon">): Mon[] {
+  const boCo = (nd: Pick<NoiDung, "bo">, slug: string) => nd.bo.find((b) => b.mon.includes(slug))?.slug;
+  return moi.mon.map(({ boCu, ...m }) => {
+    const nho = boCo(moi, m.slug) ? undefined : (boCo(cu, m.slug) ?? boCu);
+    return nho ? { ...m, boCu: nho } : m;
   });
 }
 

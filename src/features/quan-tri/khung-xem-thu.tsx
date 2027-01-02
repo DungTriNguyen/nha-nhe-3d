@@ -3,16 +3,17 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { tachNgonNgu, type NgonNgu } from "@/domain/ngon-ngu";
-import type { NoiDung } from "@/domain/noi-dung";
+import { LOAI_MUC, type NoiDung } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { taiWeb, useWeb } from "./kho";
 import { BaoLoi } from "./khung-man";
+import { DUONG, noiSua } from "./muc";
 import { ghepNhap } from "./o-nhap";
 
 const t = chu.xemThu;
 /** Trang có trong bản xem thử. Địa chỉ luôn ghi theo bản tiếng Việt. */
-const CO_TRANG = /^\/(mon|qua)\/[a-z0-9-]+$/;
+const CO_TRANG = /^\/(mon|qua|dip)\/[a-z0-9-]+$/;
 
 /** nd: bản đã đăng cộng các bản nháp. */
 export type TrangXemThu = { nd: NoiDung; nn: NgonNgu; duong: string };
@@ -36,7 +37,7 @@ export function KhungXemThu({ children }: { children: (x: TrangXemThu) => ReactN
   useEffect(() => void taiWeb(), []);
   const nd = useMemo(() => tt && ghepNhap(tt.moi.noiDung, tt.nhap), [tt]);
 
-  /** Link sang món, sang bộ quà thì mở trong bản xem thử. Link khác thì giữ lại và nói vì sao. */
+  /** Link sang món, bộ quà, dịp thì mở trong bản xem thử. Link khác thì giữ lại và nói vì sao. */
   const giuLink = (e: MouseEvent) => {
     const a = (e.target as Element).closest("a");
     if (!a || a.target === "_blank" || a.getAttribute("href")?.startsWith("#")) return;
@@ -48,8 +49,9 @@ export function KhungXemThu({ children }: { children: (x: TrangXemThu) => ReactN
     if (co) push(diaChi(noi.duong, noi.nn, trongKhung));
   };
 
-  const [, loai, slug] = duong.split("/");
-  const veSua = loai === "mon" ? `/quan-tri/mon/sua?m=${slug}` : "/quan-tri/mon";
+  const [, dau, slug] = duong.split("/");
+  const loai = LOAI_MUC.find((l) => DUONG[l] === `/${dau}`);
+  const veSua = loai && slug ? noiSua(loai, slug) : "/quan-tri";
   const thuong = "inline-flex min-h-11 items-center px-1 font-semibold aria-pressed:underline aria-current:underline";
   const gachChan = "underline-offset-4 decoration-2";
 

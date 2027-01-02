@@ -58,7 +58,7 @@ describe("dữ liệu món và bộ quà", () => {
   });
   it("bộ đứng đầu không thuộc dịp đó thì dừng", () => {
     const sai = dip.map((d) => (d.slug === "valentine" ? { ...d, boDau: "cho-thay-co" } : d));
-    expect(() => taoKho({ ...duLieuTho("vi"), dip: sai })).toThrow(/Dịp valentine.*cho-thay-co/);
+    expect(() => taoKho({ ...duLieuTho("vi"), dip: sai })).toThrow(/Valentine.*cho-thay-co/);
   });
   it("còn là mẫu thì phải ghi demo", async () => {
     for (const m of await k.dsMon()) if (m.soDoTam) expect(m.demo).toBe(true);

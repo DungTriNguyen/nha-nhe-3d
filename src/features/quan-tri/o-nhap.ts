@@ -1,7 +1,7 @@
 import { chuanLink, type Kenh } from "@/domain/lien-he";
 import { dinhDangTien, hienSoNgay } from "@/domain/gia";
-import type { AnhMon, Mon } from "@/domain/mon";
-import { noiDungSchema, type NoiDung, type TepQuanTri, type ThayDoi } from "@/domain/noi-dung";
+import type { AnhMon, Bo, Dip, Mon } from "@/domain/mon";
+import { loaiCua, noiDungSchema, type LoaiMuc, type NoiDung, type TepQuanTri, type ThayDoi } from "@/domain/noi-dung";
 import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 
 const { sai, o: tenO } = chuQuanTri;
@@ -10,7 +10,6 @@ const { sai, o: tenO } = chuQuanTri;
 export type TepShop = "lien-he" | "nguoi-ban" | "dieu-khoan";
 /** Đứng đầu khóa của chữ gõ dở, mỗi biểu mẫu một phần riêng. */
 export const DAU_SHOP = "shop/";
-export const dauMon = (slug: string) => `mon/${slug}/`;
 
 /** Một ô trong biểu mẫu Thông tin shop. Chữ người dùng gõ luôn là chuỗi, doc đổi sang giá trị lưu. */
 export type ONhap = {
@@ -67,10 +66,16 @@ export const O_SHOP: readonly ONhap[] = [
 
 type NoiO = { tep: TepQuanTri; truong: string };
 export const khoaO = (o: NoiO) => `${o.tep}.${o.truong}`;
-/** Ô tiếng Anh mang tên của ô tiếng Việt, thêm chữ tiếng Anh. */
+/** Nhãn của một ô trong biểu mẫu món, bộ, dịp. Chữ trên Google thì ba loại dùng chung. */
+export function nhanO(loai: LoaiMuc, khoa: string): { ten: string; goiY?: string } {
+  const x = tenO[`${loai}.${khoa}`] ?? tenO[khoa];
+  return { ten: x?.nhan ?? x?.ten ?? khoa, goiY: x?.goiY };
+}
+/** Tên một ô ở chỗ xem lại. Ô tiếng Anh mang tên của ô tiếng Việt, thêm chữ tiếng Anh. */
 export function tenCuaO(o: NoiO): string {
-  if (o.tep === "en/mon") return chuQuanTri.tiengAnhCua(tenCuaO({ tep: "mon", truong: o.truong }));
-  return tenO[khoaO(o)]?.ten ?? khoaO(o);
+  const loai = loaiCua(o.tep);
+  if (loai && o.tep !== loai) return chuQuanTri.tiengAnhCua(tenCuaO({ tep: loai, truong: o.truong }));
+  return (tenO[khoaO(o)] ?? tenO[o.truong])?.ten ?? khoaO(o);
 }
 
 /** Giá trị đang lưu, viết ra thành chữ trong ô. */
@@ -86,32 +91,60 @@ function hienShop(o: NoiO, x: unknown): string {
 }
 
 const g = chuQuanTri.giaTri;
-/** Các ô của món không phải là chữ thường. Ô tiếng Anh có ít trường hơn nên phần thiếu thì bỏ. */
-const HIEN_MON: { [T in keyof Mon]?: (x: NonNullable<Mon[T]>) => (string | undefined)[] } = {
-  gia: (x) => [dinhDangTien(x, "vi")],
-  kichThuocMm: (x) => [`${x.map((n) => String(n).replace(".", ",")).join(" × ")} mm`],
-  soDoTam: (x) => [x ? g.uocLuong : g.daDo],
-  soNgay: (x) => [hienSoNgay(x, "vi")],
-  khac: (x) => [x.nhan, x.toiDa ? g.toiDa(x.toiDa) : undefined],
-  seo: (x) => [x.tieuDe, x.moTa],
-  demo: (x) => [x ? g.monMau : g.monThat],
-  ngayInThu: (x) => [x.split("-").reverse().join("/")],
-  anh: (x) => x.map((a) => a.ta),
-  hinh: (x) => [x.ta, x.mau && chuQuanTri.mon.tenMau[x.mau], x.canh && chuQuanTri.mon.tenCanh[x.canh]],
+type Dong = (string | undefined)[];
+type Hien<T> = { [K in keyof T]?: (x: NonNullable<T[K]>, nd: NoiDung) => Dong };
+const tenTrong = (ds: readonly { slug: string; ten: string }[], slug: string) =>
+  ds.find((x) => x.slug === slug)?.ten ?? slug;
+const ngayDocDuoc = (x: string) => [x.split("-").reverse().join("/")];
+/** Ba loại mục có chung: chữ trên Google. */
+const seo = (x: Mon["seo"]) => [x.tieuDe, x.moTa];
+
+/** Các ô không phải là chữ thường. Ô tiếng Anh có ít trường hơn nên phần thiếu thì bỏ. */
+const HIEN: { mon: Hien<Mon>; bo: Hien<Bo>; dip: Hien<Dip> } = {
+  mon: {
+    gia: (x) => [dinhDangTien(x, "vi")],
+    kichThuocMm: (x) => [`${x.map((n) => String(n).replace(".", ",")).join(" × ")} mm`],
+    soDoTam: (x) => [x ? g.uocLuong : g.daDo],
+    soNgay: (x) => [hienSoNgay(x, "vi")],
+    khac: (x) => [x.nhan, x.toiDa ? g.toiDa(x.toiDa) : undefined],
+    seo,
+    demo: (x) => [x ? g.monMau : g.monThat],
+    ngayInThu: ngayDocDuoc,
+    anh: (x) => x.map((a) => a.ta),
+    hinh: (x) => [x.ta, x.mau && chuQuanTri.mon.tenMau[x.mau], x.canh && chuQuanTri.mon.tenCanh[x.canh]],
+    quyenThietKe: (x) => [chuQuanTri.mon.tenQuyen[x]],
+    thietKe: (x) => [x, ...x.goc].map((m) => `${m.ten}, ${m.tacGia}, ${m.giayPhep}, ${m.link}`),
+  },
+  bo: {
+    seo,
+    ai: (x) => x.map((ai) => chuQuanTri.bo.tenAi[ai]),
+    mon: (x, nd) => x.map((slug) => tenTrong(nd.mon, slug)),
+    mau: (x) => [chuQuanTri.mon.tenMau[x]],
+    dip: (x, nd) => x.map((slug) => tenTrong(nd.dip, slug)),
+  },
+  dip: {
+    seo,
+    goiY: (x) => x.map((y) => `${y.de}: ${y.ta}`),
+    ngayLe: ngayDocDuoc,
+    moTu: ngayDocDuoc,
+    hanDat: ngayDocDuoc,
+    boDau: (x, nd) => [tenTrong(nd.bo, x)],
+  },
 };
 
 /** Từng dòng của một giá trị. Trống thì ghi là để trống. */
-function cacDong(o: NoiO, x: unknown): string[] {
+function cacDong(o: NoiO, x: unknown, nd: NoiDung): string[] {
   if (x === null || x === undefined || x === "") return [chuQuanTri.deTrong];
-  if (o.tep !== "mon" && o.tep !== "en/mon") return [hienShop(o, x)];
-  const hien = HIEN_MON[o.truong as keyof Mon] as ((x: unknown) => (string | undefined)[]) | undefined;
-  if (hien) return hien(x).filter((y) => y !== undefined);
-  return Array.isArray(x) ? x.map(String) : [typeof x === "object" ? JSON.stringify(x) : String(x)];
+  const loai = loaiCua(o.tep);
+  if (!loai) return [hienShop(o, x)];
+  const hien = (HIEN[loai] as Record<string, ((x: unknown, nd: NoiDung) => Dong) | undefined>)[o.truong];
+  if (hien) return hien(x, nd).filter((y) => y !== undefined);
+  return Array.isArray(x) ? x.map(String) : [String(x)];
 }
 
 /** Cũ và mới của một chỗ sửa. Đoạn dài nhiều dòng thì chỉ hiện dòng khác nhau. */
-export function hienThayDoi(d: ThayDoi): { cu: string[]; moi: string[] } {
-  const [cu, moi] = [cacDong(d, d.cu), cacDong(d, d.moi)];
+export function hienThayDoi(d: ThayDoi, nd: NoiDung): { cu: string[]; moi: string[] } {
+  const [cu, moi] = [cacDong(d, d.cu, nd), cacDong(d, d.moi, nd)];
   const khac = { cu: cu.filter((x) => !moi.includes(x)), moi: moi.filter((x) => !cu.includes(x)) };
   // Chỉ đổi thứ tự, hoặc chỉ đổi ảnh mà giữ lời tả, thì không lọc.
   return khac.cu.length + khac.moi.length ? khac : { cu, moi };

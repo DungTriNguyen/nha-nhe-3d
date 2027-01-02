@@ -17,8 +17,7 @@
     "mon": ["lot-ly-hoa-cuc", "gia-treo-day-chuyen", "the-ten-vien-hoa"],
     "mau": "hong",
     "dip": ["20-10", "valentine", "8-3", "20-11", "sinh-nhat"],
-    "capNhat": "2027-01-01",
-    "demo": true
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "cho-nguoi-yeu",
@@ -38,8 +37,7 @@
     "mon": ["hop-tim-xoay", "dau-vo-cuc", "chan-dung-anh"],
     "mau": "mo",
     "dip": ["20-10", "valentine", "8-3", "sinh-nhat"],
-    "capNhat": "2027-01-01",
-    "demo": true
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "cho-thay-co",
@@ -59,8 +57,7 @@
     "mon": ["gia-de-kinh", "gia-doc-sach", "kep-trang-sach"],
     "mau": "troi",
     "dip": ["20-10", "8-3", "20-11", "sinh-nhat"],
-    "capNhat": "2027-01-01",
-    "demo": true
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "cho-dong-nghiep",
@@ -80,7 +77,6 @@
     "mon": ["lich-de-ban", "hop-giay-nho", "hop-danh-thiep"],
     "mau": "ma",
     "dip": ["20-10", "valentine", "8-3", "20-11", "sinh-nhat"],
-    "capNhat": "2027-01-01",
-    "demo": true
+    "capNhat": "2027-01-01"
   }
 ]

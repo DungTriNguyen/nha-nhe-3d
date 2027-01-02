@@ -11,6 +11,7 @@ import {
   ngayHomNay,
   NHAN_TRUOC_NGAY,
   type LeSapToi,
+  type NhanTruoc,
 } from "@/domain/lich";
 import { useQua, useTenHien } from "@/features/chon-qua";
 import { ToLich, ToLichTrong } from "@/features/dip";
@@ -20,11 +21,11 @@ import { LienKet } from "@/shared/ui/lien-ket";
 import { doiCau } from "./kho";
 
 /** Ba ngày lễ gần nhất còn kịp đặt, thêm một tờ sinh nhật tự chọn ngày. coTrang: các dịp đã có trang riêng. */
-export function DipGan({ lucDung, coTrang }: { lucDung: number; coTrang: string[] }) {
+export function DipGan({ lucDung, truoc, coTrang }: { lucDung: number; truoc: NhanTruoc; coTrang: string[] }) {
   const luc = useLuc();
   return (
     <ul className="lich">
-      {leSapToi(luc ?? lucDung, 3).map((x) => (
+      {leSapToi(luc ?? lucDung, 3, truoc).map((x) => (
         <TheLe key={x.le} x={x} luc={luc} coTrang={coTrang.includes(x.le)} />
       ))}
       <li className="to">

@@ -1,193 +1,64 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, type ReactNode } from "react";
 import { dinhDangTien } from "@/domain/gia";
-import { DS_DIEU_MON_THAT, thieuDeThanhMonThat } from "@/domain/mon";
-import { soSanh, type NoiDung } from "@/domain/noi-dung";
+import { ngayHomNay } from "@/domain/lich";
+import { DS_DIEU_MON_THAT, GIAY_PHEP, thieuDeThanhMonThat } from "@/domain/mon";
+import type { NoiDung } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
-import type { BangAnhNho } from "./anh-nho";
-import { ThanhNut, useBieuMau, type BieuMau, type MauSua } from "./bieu-mau";
 import { AnhTachNen, DsAnh } from "./chon-anh";
-import { useWeb } from "./kho";
-import { KhungMan, type Man } from "./khung-man";
-import { docAnh, docForm, docHinh, docTien, raForm, songCua, thayMon, type BoCuaMon } from "./mon-form";
-import { dauMon, ghepNhap } from "./o-nhap";
-import { O, OTich } from "./o";
+import { gon } from "./form-chung";
+import { docAnh, docHinh, docTien, slugMonMoi, type GocForm } from "./mon-form";
+import { boCoMon, MOI, noiSua } from "./muc";
+import { nhanO } from "./o-nhap";
+import { O, OChon } from "./o";
+import { DsCon, Muc, SuaMuc, type Nen, type PropsSua } from "./sua-muc";
 
 const t = chu.mon;
-const FORM = "sua-mon";
-const MUC = Object.keys(t.muc) as (keyof typeof t.muc)[];
+const muc = chu.muc.mon;
+const QUYEN = ["giay-phep-ban", "tu-ve"] as const;
+const GIAY_PHEP_TEN = Object.fromEntries(GIAY_PHEP.map((x) => [x, x])) as Record<(typeof GIAY_PHEP)[number], string>;
 
-type Props = {
-  dsBo: readonly BoCuaMon[];
-  bang: BangAnhNho;
-  kiem: MauSua["kiem"];
-};
-
-/** Sửa một món, địa chỉ món nằm ở tham số m. */
-export function SuaMon(props: Props) {
-  const slug = useSearchParams().get("m") ?? "";
-  // Đổi món thì làm lại từ đầu, không giữ câu báo của món trước.
-  return <MotMon key={slug} slug={slug} {...props} />;
-}
-
-const taoMau = (slug: string, dsBo: readonly BoCuaMon[], kiem: MauSua["kiem"]): MauSua => ({
-  dau: dauMon(slug),
-  ra(nd) {
-    const s = songCua(nd, slug);
-    return s ? raForm(s) : {};
-  },
-  doc(nd, f) {
-    const { song, sai } = docForm(songCua(nd, slug)!, f, dsBo);
-    return sai ? { ds: null, sai } : { ds: thayMon(nd, song), sai: null };
-  },
-  boVe: (moi, nd) => thayMon(nd, songCua(moi, slug)!),
-  cuaMinh: (d) => d.muc === slug,
-  kiem,
-});
-
-function MotMon({ slug, dsBo, bang, kiem }: Props & { slug: string }) {
-  const mau = useMemo(() => taoMau(slug, dsBo, kiem), [slug, dsBo, kiem]);
-  const bm = useBieuMau(mau);
-  const duong = useRouter();
-  const { tt } = useWeb();
-  const ten = tt && songCua(ghepNhap(tt.moi.noiDung, tt.nhap), slug)?.mon.ten;
-
-  /** Bản xem thử đọc nháp trên máy chủ, nên giữ nháp trước rồi mới mở. */
-  const xemThu = async (nd: NoiDung) => {
-    if (!bm.chuaGiu || (await bm.giu(nd))) duong.push(`/quan-tri/xem-thu?trang=/mon/${slug}`);
-  };
+/** Sửa một món, hoặc thêm món mới. */
+export function SuaMon({ bang, kiem }: PropsSua) {
   return (
-    <KhungMan
-      de={ten || t.suaDe}
-      ve="/quan-tri/mon"
-      nut={({ tt, nd }) =>
-        songCua(nd, slug) && (
-          <ThanhNut
-            bm={bm}
-            tt={tt}
-            nd={nd}
-            idForm={FORM}
-            xemThu={
-              <button type="button" className="nut nut-vien px-4" disabled={bm.ban} onClick={() => void xemThu(nd)}>
-                {chu.xemThu.de}
-              </button>
-            }
-          />
-        )
-      }
-    >
-      {(man) =>
-        songCua(man.nd, slug) ? (
-          <Form man={man} bm={bm} mau={mau} slug={slug} dsBo={dsBo} bang={bang} />
-        ) : (
-          <div className="grid justify-items-start gap-4">
-            <p>{t.khongCo}</p>
-            <LienKet href="/quan-tri/mon" className="nut nut-vien">
-              {t.veDs}
-            </LienKet>
-          </div>
-        )
-      }
-    </KhungMan>
+    <SuaMuc loai="mon" kiem={kiem}>
+      {(nen) => <CacO nen={nen} bang={bang} />}
+    </SuaMuc>
   );
 }
 
-type PropsForm = Omit<Props, "kiem"> & { man: Man; bm: BieuMau; mau: MauSua; slug: string };
-
-function Form({ man: { tt, nd, luc }, bm, mau, slug, dsBo, bang }: PropsForm) {
-  const f = bm.chuTrong(nd);
-  const { sai } = mau.doc(nd, f);
-  const trenWeb = mau.ra(tt.moi.noiDung);
-  const go = (o: string) => (x: string | ((cu: string) => string)) => bm.go(nd, o, x);
-  const saiO = (o: string) => bm.saiO(sai, o);
-
-  type Them = Partial<Parameters<typeof O>[0]>;
-  const o = (khoa: string, them: Them = {}) => {
-    const [ten, goiY] = t.o[khoa.replace(/^en\./, "") as keyof typeof t.o];
-    return (
-      <O
-        key={khoa}
-        id={khoa}
-        ten={ten}
-        goiY={goiY}
-        chu={f[khoa]!}
-        sai={saiO(khoa)}
-        go={go(khoa)}
-        roi={() => bm.roi(khoa)}
-        {...them}
-      />
-    );
-  };
-  /** Ô tiếng Việt, ngay dưới là ô tiếng Anh. Sửa câu Việt mà chưa sửa câu Anh thì nhắc. */
-  const haiTieng = (khoa: string, them: Them = {}) => {
-    const en = `en.${khoa}`;
-    const quen = f[khoa] !== trenWeb[khoa] && f[en] === trenWeb[en];
-    return (
-      <div key={khoa} className="grid gap-4">
-        {o(khoa, them)}
-        {o(en, {
-          ...them,
-          ten: chu.tiengAnhCua(t.o[khoa as keyof typeof t.o][0]),
-          goiY: quen ? <b className="text-chu">{t.xemCauAnh}</b> : them.goiY && demO(f[en]!, khoa),
-          lang: "en",
-        })}
-      </div>
-    );
-  };
-  const tich = (khoa: "soDoTam" | "khac" | "that") => (
-    <OTich id={khoa} ten={t.o[khoa][0]} bat={f[khoa] === "1"} sai={saiO(khoa)} doi={(x) => go(khoa)(x ? "1" : "")} />
-  );
-  const anh = { f, saiO, bang, go: (k: string, doi: (cu: string) => string) => go(k)(doi), roi: bm.roi };
+function CacO({ nen, bang }: { nen: Nen<"mon">; bang: PropsSua["bang"] }) {
+  const { nd, f, luc, slug, o, haiTieng, tich, chon } = nen;
+  const anh = { f, saiO: nen.saiO, go: nen.go, roi: nen.roi, bang };
   const thieu = thieuDeThanhMonThat({
     anh: docAnh(f),
     hinh: docHinh(f) ?? undefined,
     ngayInThu: f.ngayInThu,
     soDoTam: f.soDoTam === "1",
   });
-
+  const moi = slug === MOI;
   return (
-    <form
-      id={FORM}
-      noValidate
-      className="grid gap-12"
-      onSubmit={(e) => {
-        e.preventDefault();
-        void bm.giu(nd);
-      }}
-    >
-      <nav aria-label={t.suaDe} className="-mb-6 flex flex-wrap gap-x-5">
-        {MUC.map((m) => (
-          <a
-            key={m}
-            href={`#muc-${m}`}
-            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-          >
-            {t.muc[m]}
-          </a>
-        ))}
-      </nav>
-      <Muc id="anh" ta={t.anhTa}>
+    <>
+      <Muc id="anh" ten={muc.anh} ta={t.anhTa}>
         <DsAnh {...anh} />
         <AnhTachNen {...anh} />
       </Muc>
-      <Muc id="chu">
-        {haiTieng("ten")}
+      <Muc id="chu" ten={muc.chu}>
+        {haiTieng("ten", { goiY: moi && f.ten?.trim() ? t.diaChi(slugMonMoi(nd, gon(f.ten))) : undefined })}
         {haiTieng("cauTa", { dong: 2 })}
         {haiTieng("viSao", { dong: 2 })}
         {haiTieng("moTa", { dong: 4 })}
         {haiTieng("luuY", { dong: 3 })}
       </Muc>
-      <Muc id="so">
-        {o("gia", { ban: "numeric", donVi: "đ", goiY: <GiaBo {...{ nd, slug, dsBo }} gia={docTien(f.gia)} /> })}
+      <Muc id="so" ten={muc.so}>
+        {o("gia", { ban: "numeric", donVi: "đ", goiY: giaBo(nd, slug, docTien(f.gia)) })}
         {o("kichThuocMm", { ban: "decimal", donVi: "mm", phan: t.chieu })}
         {tich("soDoTam")}
         {haiTieng("nhua")}
         {o("soNgay", { ban: "numeric", donVi: "ngày", phan: chu.tuDen })}
       </Muc>
-      <Muc id="khac">
+      <Muc id="khac" ten={muc.khac}>
         {tich("khac")}
         {f.khac === "1" && (
           <>
@@ -196,7 +67,22 @@ function Form({ man: { tt, nd, luc }, bm, mau, slug, dsBo, bang }: PropsForm) {
           </>
         )}
       </Muc>
-      <Muc id="that" ta={t.thatTa}>
+      <Muc id="bo" ten={muc.bo}>
+        <BanTrongBo nd={nd} slug={slug} />
+      </Muc>
+      <Muc id="nguon" ten={muc.nguon} ta={t.nguonTa}>
+        {chon("quyenThietKe", QUYEN, t.tenQuyen)}
+        {f.quyenThietKe === "giay-phep-ban" && (
+          <>
+            {o("thietKe.ten")}
+            {o("thietKe.tacGia")}
+            {o("thietKe.link", { ban: "url" })}
+            {chon("thietKe.giayPhep", GIAY_PHEP, GIAY_PHEP_TEN)}
+            <MauGoc nen={nen} />
+          </>
+        )}
+      </Muc>
+      <Muc id="that" ten={muc.that} ta={t.thatTa}>
         <ul className="grid gap-1">
           {DS_DIEU_MON_THAT.map((k) => {
             const du = !thieu.includes(k);
@@ -212,27 +98,22 @@ function Form({ man: { tt, nd, luc }, bm, mau, slug, dsBo, bang }: PropsForm) {
             );
           })}
         </ul>
-        {o("ngayInThu", { ban: "date", denNgay: new Date(luc + 7 * 3_600_000).toISOString().slice(0, 10) })}
+        {o("ngayInThu", { ban: "date", denNgay: ngayHomNay(luc) })}
         {tich("that")}
       </Muc>
-      <Muc id="seo">
-        {haiTieng("seo.tieuDe", { goiY: demO(f["seo.tieuDe"]!, "seo.tieuDe") })}
-        {haiTieng("seo.moTa", { dong: 3, goiY: demO(f["seo.moTa"]!, "seo.moTa") })}
+      <Muc id="seo" ten={muc.seo}>
+        {haiTieng("seo.tieuDe")}
+        {haiTieng("seo.moTa", { dong: 3 })}
       </Muc>
-    </form>
+    </>
   );
 }
 
-/** Đếm ký tự cho hai ô hiện trên Google, vì dài quá thì bị cắt. */
-const DAI: Record<string, [number, number]> = { "seo.tieuDe": [10, 70], "seo.moTa": [60, 170] };
-const demO = (x: string, khoa: string) => DAI[khoa] && t.demChu([...x.trim()].length, ...DAI[khoa]);
-
 /** Giá khách thấy là giá cả bộ, nên sửa giá một món thì hiện luôn giá bộ mới. */
-function GiaBo({ nd, slug, dsBo, gia }: { nd: NoiDung; slug: string; dsBo: readonly BoCuaMon[]; gia: number }) {
-  if (!gia) return null;
+function giaBo(nd: NoiDung, slug: string, gia: number): string | undefined {
+  if (!gia) return undefined;
   const giaMon = (s: string) => (s === slug ? gia : (nd.mon.find((m) => m.slug === s)?.gia ?? 0));
-  return dsBo
-    .filter((b) => b.mon.includes(slug))
+  return boCoMon(nd, slug)
     .map((b) =>
       t.giaBo(
         b.ten,
@@ -245,20 +126,67 @@ function GiaBo({ nd, slug, dsBo, gia }: { nd: NoiDung; slug: string; dsBo: reado
     .join(" ");
 }
 
-function Muc({ id, ta, children }: { id: keyof typeof t.muc; ta?: string; children: ReactNode }) {
+/** Món bán hay không là do nằm trong bộ nào (ADR-010), nên ở đây chỉ đường sang trang bộ. */
+function BanTrongBo({ nd, slug }: { nd: NoiDung; slug: string }) {
+  const ds = boCoMon(nd, slug);
+  if (slug === MOI) return <p className="text-phu">{t.boMoiTa}</p>;
   return (
-    <section id={`muc-${id}`} aria-labelledby={`de-${id}`} className="grid scroll-mt-4 gap-6">
-      <div className="grid gap-1.5">
-        <h2 id={`de-${id}`} className="text-[1.6rem]">
-          {t.muc[id]}
-        </h2>
-        {ta && <p className="text-phu">{ta}</p>}
-      </div>
-      {children}
-    </section>
+    <div className="grid justify-items-start gap-3">
+      <p className="text-phu">{ds.length ? t.boTa : t.chuaCoBoTa}</p>
+      <ul className="flex flex-wrap gap-3">
+        {ds.map((b) => (
+          <li key={b.slug}>
+            <LienKet href={noiSua("bo", b.slug)} className="nut nut-vien">
+              {t.suaBo} {b.ten}
+            </LienKet>
+          </li>
+        ))}
+        {!ds.length && (
+          <li>
+            <LienKet href="/quan-tri/bo" className="nut nut-vien">
+              {chu.bo.de}
+            </LienKet>
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }
 
-/** Món nào đang có chỗ sửa so với trên web. */
-export const monDangSua = ({ tt, nd }: Pick<Man, "tt" | "nd">): ReadonlySet<string | undefined> =>
-  new Set(soSanh(tt.moi.noiDung, nd).map((d) => d.muc));
+const GOC_TRONG: GocForm = { ten: "", tacGia: "", link: "", giayPhep: "CC BY 4.0" };
+
+/** Các mẫu mà tác giả đã dựa vào, cũng phải ghi tên. */
+function MauGoc({ nen }: { nen: Nen<"mon"> }) {
+  const { saiO, roi } = nen;
+  return (
+    <div className="grid gap-4">
+      <p className="text-phu">{t.gocTa}</p>
+      <DsCon khoa="thietKe.goc" nen={nen} trong={GOC_TRONG} ten={t.gocDe} nutThem={t.themGoc}>
+        {(x, doi, dau) => (
+          <>
+            {(["ten", "tacGia", "link"] as const).map((k) => (
+              <O
+                key={k}
+                id={`${dau}.${k}`}
+                ten={nhanO("mon", `thietKe.${k}`).ten}
+                ban={k === "link" ? "url" : "text"}
+                chu={x[k]}
+                sai={saiO(`${dau}.${k}`)}
+                go={(moi) => doi({ [k]: moi })}
+                roi={() => roi(`${dau}.${k}`)}
+              />
+            ))}
+            <OChon
+              id={`${dau}.giayPhep`}
+              ten={nhanO("mon", "thietKe.giayPhep").ten}
+              chon={x.giayPhep}
+              ds={GIAY_PHEP}
+              tenCua={GIAY_PHEP_TEN}
+              doi={(giayPhep) => doi({ giayPhep })}
+            />
+          </>
+        )}
+      </DsCon>
+    </div>
+  );
+}

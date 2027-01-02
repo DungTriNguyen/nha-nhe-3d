@@ -14,40 +14,54 @@ export const NO =
 export const kieuHoaVan = (duong: string, o: OHoaVan): CSSProperties =>
   ({ "--in": `url("${duong}")`, "--iw": `${o.rong}px`, "--ih": `${o.cao}px` }) as CSSProperties;
 
-/**
- * Hàm này còn được scripts/hoa-van.ts gửi nguyên văn vào trình duyệt để vẽ sẵn các tên mặc định,
- * nên không được dùng biến nào bên ngoài.
- */
-export function veHoaVan(vai: HTMLCanvasElement, ten: string, phong: string, no: string): OHoaVan {
-  const [net, co, hang, le, noRong] = [2, 66, 104, 44, 46];
+/** Cỡ chữ, cao một hàng, lề hai bên tên, bề rộng chiếc nơ. Tính bằng px. */
+export const CO_CHU = 66;
+const [HANG, LE, NO_RONG] = [104, 44, 46];
+/** NO vẽ trong khung bắt đầu từ (12, 56), rộng 376. */
+export const NO_TU = [12, 56] as const;
+const NO_TI_LE = NO_RONG / 376;
+
+type Cho = { x: number; y: number };
+
+/** Chỗ đặt tên (giữa dòng, ngay chân chữ) và chỗ đặt nơ (góc trên bên trái). chuRong: bề rộng tên ở cỡ CO_CHU. */
+export function xepHoaVan(chuRong: number): OHoaVan & { ten: Cho[]; no: Cho[]; tiLeNo: number } {
+  const rong = Math.round(Math.max(130, chuRong + LE * 2 + NO_RONG));
+  const cho = [rong / 2, 0].flatMap((dau, hang) =>
+    [-1, 0, 1].map((lap) => ({ x: dau + lap * rong, giua: HANG * (hang + 0.5) })),
+  );
+  return {
+    rong,
+    cao: HANG * 2,
+    chuRong: Math.ceil((chuRong / CO_CHU) * 1000),
+    ten: cho.map(({ x, giua }) => ({ x, y: giua + CO_CHU * 0.27 })),
+    no: cho.map(({ x, giua }) => ({ x: x + (rong - NO_RONG) / 2, y: giua - 161 * NO_TI_LE + 2 })),
+    tiLeNo: NO_TI_LE,
+  };
+}
+
+/** Điểm ảnh gấp đôi, để nét trên màn hình điện thoại. */
+export const NET = 2;
+
+/** Vẽ trong trình duyệt. Máy dựng web vẽ cùng một ô này bằng scripts/ve-hoa-van.ts. */
+export function veHoaVan(vai: HTMLCanvasElement, ten: string, phong: string): OHoaVan {
   const v = vai.getContext("2d")!;
-  const chu = `800 ${co}px ${phong}`;
+  const chu = `800 ${CO_CHU}px ${phong}`;
   v.font = chu;
-  const chuRong = v.measureText(ten).width;
-  const rong = Math.round(Math.max(130, chuRong + le * 2 + noRong));
-  const cao = hang * 2;
-  vai.width = rong * net;
-  vai.height = cao * net;
-  v.scale(net, net);
+  const { ten: choTen, no, tiLeNo, ...o } = xepHoaVan(v.measureText(ten).width);
+  vai.width = o.rong * NET;
+  vai.height = o.cao * NET;
+  v.scale(NET, NET);
   v.font = chu;
   v.textAlign = "center";
-  const hinhNo = new Path2D(no);
-  const tiLe = noRong / 376;
-  for (const [hangThu, dau] of [
-    [0, rong / 2],
-    [1, 0],
-  ] as const) {
-    const giua = hang * (hangThu + 0.5);
-    for (const lap of [-1, 0, 1]) {
-      const x = dau + lap * rong;
-      v.fillText(ten, x, giua + co * 0.27);
-      v.save();
-      v.translate(x + rong / 2 - noRong / 2, giua - 161 * tiLe + 2);
-      v.scale(tiLe, tiLe);
-      v.translate(-12, -56);
-      v.fill(hinhNo);
-      v.restore();
-    }
+  for (const { x, y } of choTen) v.fillText(ten, x, y);
+  const hinhNo = new Path2D(NO);
+  for (const { x, y } of no) {
+    v.save();
+    v.translate(x, y);
+    v.scale(tiLeNo, tiLeNo);
+    v.translate(-NO_TU[0], -NO_TU[1]);
+    v.fill(hinhNo);
+    v.restore();
   }
-  return { rong, cao, chuRong: Math.ceil((chuRong / co) * 1000) };
+  return o;
 }

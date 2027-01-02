@@ -27,7 +27,9 @@ test("đi bằng phím Tab thì ô đang đứng không khuất sau thanh nút",
     return [...document.querySelectorAll<HTMLElement>("main :is(input:not([hidden]), textarea, select, button, a)")]
       .filter((e) => {
         e.focus();
-        return e.getBoundingClientRect().bottom > thanh.getBoundingClientRect().top;
+        // Ô nhiều dòng thì trình duyệt chỉ cuộn tới dòng có con trỏ, là dòng đầu.
+        const { top, bottom } = e.getBoundingClientRect();
+        return Math.min(bottom, top + 44) > thanh.getBoundingClientRect().top;
       })
       .map((e) => e.id || e.textContent);
   });
@@ -177,13 +179,163 @@ test.describe("đã đăng nhập", () => {
     expect({ ...sau, capNhat: "" }).toEqual({ ...cu, capNhat: "" });
   });
 
+  test("thêm món, xếp vào bộ quà, xem thử, đăng, món bị thay thôi bán", async ({ page, request }) => {
+    const dau = await trangThai(request);
+    const bo = dau.moi.noiDung.bo[0]!;
+    const cu = dau.moi.noiDung.mon.find((m) => m.slug === bo.mon[0])!;
+    await page.goto("/quan-tri/mon");
+    await page.getByRole("link", { name: "Thêm món" }).click();
+    await o(page, "ten").fill("Đèn ngủ đám mây");
+    await expect(page.getByText("/mon/den-ngu-dam-may")).toBeVisible();
+    await nutGiu(page).click();
+    await expect(page.getByText(/^Còn \d+ ô chưa đúng/)).toBeVisible();
+    await expect(page.locator("[data-o=anh]:focus, [data-sai]:focus, [aria-invalid=true]:focus")).toHaveCount(1);
+
+    const chup = await sharp({ create: { width: 900, height: 600, channels: 3, background: { r: 40, g: 90, b: 160 } } })
+      .jpeg()
+      .toBuffer();
+    await chonAnh(page, "anh", chup);
+    for (const [khoa, chu] of Object.entries({
+      "anh.0.ta": "Đèn ngủ đám mây đặt trên bàn",
+      "anh.0.taEn": "Cloud night light on a table",
+      "en.ten": "Cloud night light",
+      cauTa: "Đèn ngủ hình đám mây, ghi tên ở chân đèn.",
+      "en.cauTa": "A cloud night light with a name on the base.",
+      viSao: "Bé nào cũng thích có đèn mang tên mình.",
+      "en.viSao": "Every child likes a light with their own name.",
+      moTa: "Ánh sáng dịu, để cạnh giường cho bé hay bạn thân đều hợp.",
+      "en.moTa": "Soft light for a bedside table, for a child or a close friend.",
+      luuY: "Lau bằng khăn khô, tránh nắng gắt.",
+      "en.luuY": "Wipe with a dry cloth and keep out of strong sun.",
+      gia: "210.000",
+      "khac.nhan": "Tên ở chân đèn",
+      "en.khac.nhan": "Name on the base",
+      "khac.toiDa": "10",
+      "thietKe.ten": "Cloud lamp",
+      "thietKe.tacGia": "Ann",
+      "thietKe.link": "https://vi.du/den",
+      "seo.tieuDe": "Đèn ngủ đám mây in 3D có tên",
+      "en.seo.tieuDe": "3D printed cloud night light with a name",
+      "seo.moTa":
+        "Đèn ngủ in 3D hình đám mây, ghi tên ở chân đèn, ánh sáng dịu, hợp đặt đầu giường cho bé hay bạn thân.",
+      "en.seo.moTa":
+        "A 3D printed cloud night light with a name on the base, soft light for a child or a close friend.",
+    }))
+      await o(page, khoa).fill(chu);
+    for (const [ten, chu] of [
+      ["Dài", "100"],
+      ["Rộng", "100"],
+      ["Cao", "80"],
+      ["Từ", "3"],
+      ["Đến", "5"],
+    ] as const)
+      await page.getByLabel(ten, { exact: true }).fill(chu);
+    await nutGiu(page).click();
+    await expect(page).toHaveURL(/m=den-ngu-dam-may/);
+    await expect(page.getByText("Đã giữ nháp món mới")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Xem thử" })).toHaveCount(0);
+
+    await page.goto(`/quan-tri/bo/sua?m=${bo.slug}`);
+    await o(page, "mon.0").selectOption("den-ngu-dam-may");
+    await expect(page.getByText(`Đăng xong thì web thôi bán ${cu.ten}`)).toBeVisible();
+    await o(page, "tenMau").fill("Bà nội kính yêu của con");
+    await nutGiu(page).click();
+    await expect(o(page, "tenMau")).toBeFocused();
+    await o(page, "tenMau").fill("Má Tư");
+    await page.getByRole("button", { name: "Xem thử" }).click();
+    await expect(page).toHaveURL(new RegExp(`xem-thu\\?trang=/qua/${bo.slug}`));
+    // Tên mới chưa có hoa văn vẽ sẵn thì bản xem thử tự vẽ.
+    await expect(page.locator('#noi-dung [style*="data:image/png"]').first()).toBeVisible();
+    await page
+      .locator("#noi-dung")
+      .getByRole("link", { name: /Đèn ngủ đám mây/ })
+      .first()
+      .click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đèn ngủ đám mây");
+
+    await page.goto("/quan-tri/dang");
+    const nhom = page.getByRole("region", { name: "Đèn ngủ đám mây" });
+    await expect(nhom.getByText("Món mới")).toBeVisible();
+    await nutDang(page).click();
+    await expect(page.getByRole("heading", { name: "Chưa có chỗ nào được sửa" })).toBeVisible();
+    const { noiDung } = (await trangThai(request)).moi;
+    expect(noiDung.bo[0]).toMatchObject({ tenMau: "Má Tư", mon: ["den-ngu-dam-may", ...bo.mon.slice(1)] });
+    expect(noiDung.mon.find((m) => m.slug === cu.slug)!.boCu).toBe(bo.slug);
+    await page.goto("/quan-tri/mon");
+    await expect(page.getByRole("region", { name: "Chưa nằm trong bộ nào" }).getByText(cu.ten)).toBeVisible();
+
+    await page.goto("/quan-tri/dang");
+    await page.getByRole("button", { name: "Quay lại bản này" }).first().click();
+    await expect(page.getByText("Bỏ khỏi trang quản trị")).toBeVisible();
+    await nutDang(page).click();
+    await expect(page.getByRole("heading", { name: "Chưa có chỗ nào được sửa" })).toBeVisible();
+    const sau = (await trangThai(request)).moi.noiDung;
+    const boNgay = <T extends object>(ds: readonly T[]) => ds.map((x) => ({ ...x, capNhat: "" }));
+    expect(boNgay(sau.mon)).toEqual(boNgay(dau.moi.noiDung.mon));
+    expect(boNgay(sau.bo)).toEqual(boNgay(dau.moi.noiDung.bo));
+  });
+
+  test("món chưa lên web thì xóa được", async ({ page, request, baseURL }) => {
+    const { moi } = await trangThai(request);
+    const goc = moi.noiDung.mon[0]!;
+    const seo = { tieuDe: "Món thử chưa lên web", moTa: `Món thử, ${goc.seo.moTa}`.slice(0, 160) };
+    const thu = { ...goc, slug: "mon-thu", ma: "P5-90", slugCu: [], ten: "Món thử", seo };
+    const en = { ...moi.noiDung["en/mon"][goc.slug]!, seo: { ...seo, tieuDe: "Test item" } };
+    const r = await request.put("/quan-tri/api/nhap", {
+      headers: { origin: baseURL! },
+      data: {
+        so: moi.so,
+        ds: [
+          { tep: "mon", noiDung: [...moi.noiDung.mon, thu], phienBan: null },
+          { tep: "en/mon", noiDung: { ...moi.noiDung["en/mon"], "mon-thu": en }, phienBan: null },
+        ],
+      },
+    });
+    expect(r.ok()).toBe(true);
+    await page.goto("/quan-tri/mon");
+    await page
+      .getByRole("region", { name: "Chưa nằm trong bộ nào" })
+      .getByRole("link", { name: /Món thử/ })
+      .click();
+    await page.getByRole("button", { name: "Xóa món này" }).click();
+    await page.getByRole("button", { name: "Thôi" }).click();
+    expect((await trangThai(request)).nhap).toHaveLength(2);
+    await page.getByRole("button", { name: "Xóa món này" }).click();
+    await page.getByRole("button", { name: "Vẫn xóa" }).click();
+    await expect(page).toHaveURL(/\/quan-tri\/mon$/);
+    expect((await trangThai(request)).nhap).toEqual([]);
+  });
+
+  test("sửa dịp: hạn đặt gõ theo số ngày, câu còn ghi ngày cũ thì nhắc, xem thử thấy ngay", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/quan-tri/dip");
+    await page.getByRole("link", { name: /Mùng 8 tháng 3/ }).click();
+    await expect(page.getByText("không phải ngày lễ, ngày mở hay hạn đặt")).toHaveCount(0);
+    await o(page, "hanDat").fill("90");
+    await nutGiu(page).click();
+    await expect(page.getByText("Số ngày mở phải lớn hơn")).toBeVisible();
+    await o(page, "hanDat").fill("10");
+    await expect(page.getByText(/^Câu này có ghi 28\/2/).first()).toBeVisible();
+    await o(page, "boDau").selectOption({ label: "Cho thầy cô" });
+    await page.getByRole("button", { name: "Xem thử" }).click();
+    await expect(page).toHaveURL(/xem-thu\?trang=\/dip\/8-3/);
+    await expect(page.locator('#noi-dung a[href*="/qua/"]').first()).toContainText("Cho thầy cô");
+
+    await page.goto("/quan-tri/dang");
+    await expect(page.getByRole("region", { name: "Mùng 8 tháng 3" }).getByText("Hạn đặt")).toBeVisible();
+    const nhap = (await trangThai(request)).nhap.flatMap((n) => (n.tep === "dip" ? n.noiDung : []));
+    expect(nhap.find((d) => d.slug === "8-3")).toMatchObject({ hanDat: "2027-02-26", boDau: "cho-thay-co" });
+  });
+
   test("bản xem thử giữ khách ở lại, có tiếng Anh và cỡ điện thoại", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`/quan-tri/xem-thu?trang=/mon/${MON}`);
     await page.locator(".luoi-deu a").first().click();
     await expect(page).toHaveURL(/xem-thu\?trang=\/mon\/(?!the-ten-vien-hoa)/);
     await page.locator("#noi-dung").getByRole("link", { name: "Trang chủ" }).click();
-    await expect(page.getByText("chỉ có trang món và trang bộ quà")).toBeVisible();
+    await expect(page.getByText("chỉ có trang món, trang bộ quà và trang dịp")).toBeVisible();
     await expect(page).toHaveURL(/xem-thu/);
     await page.getByRole("contentinfo").getByRole("link", { name: "English" }).click();
     await expect(page.locator("#noi-dung").getByRole("link", { name: "Home" })).toBeVisible();

@@ -13,7 +13,7 @@
 1. **Mỗi bộ đúng ba món cho một người nhận:** mẹ, người yêu, thầy cô, đồng nghiệp. Một phần quà là một bộ, chọn bộ khác thì thay hẳn bộ cũ. Luật nằm ở `chonBo` và `docQua` trong `src/domain/chon-qua.ts`, kể cả khi đọc từ link.
 2. **Món vẫn có trang riêng** để khách xem ảnh, cỡ, lưu ý và nguồn mẫu. Trang món ghi rõ món thuộc bộ nào, giá cả bộ, và nút đặt là đặt cả bộ.
 3. **Chỉ hiện giá cả bộ.** `gia` của từng món trong `mon.json` là phần cộng vào giá bộ, không hiện lên web, không khai trong dữ liệu có cấu trúc.
-4. **Món phải nằm trong một bộ, người nhận nào cũng phải có bộ.** Sai thì build dừng.
+4. **Món phải nằm trong một bộ, người nhận nào cũng phải có bộ.** Sai thì build dừng. ADR-010 đổi ý đầu: món ngoài bộ thì không hiện trên web.
 5. **Câu chọn quà** còn hai chỗ trống: tặng ai thì ra bộ, nhân dịp gì thì ra hạn nhắn shop. Bỏ tầm giá, vì mỗi người nhận chỉ có một bộ.
 6. **Cần từ mười bộ** thì nhắn shop báo giá như trước.
 

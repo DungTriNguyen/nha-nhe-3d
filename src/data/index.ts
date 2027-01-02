@@ -13,8 +13,10 @@ import {
 } from "@/domain/dieu-khoan";
 import { xetMon } from "@/domain/chon-qua";
 import { NGUOI_NHAN } from "@/domain/goi-y";
+import { monDangBan } from "@/domain/trung-bay";
 import { lienHeSchema, type LienHe } from "@/domain/lien-he";
 import {
+  BO_TOI_THIEU,
   boSchema,
   dipSchema,
   monSchema,
@@ -25,6 +27,7 @@ import {
   type MonDayDu,
   type ThongSoAnh,
 } from "@/domain/mon";
+import type { HoaVanSan } from "@/domain/hoa-van";
 import { dipKyToi, xepDip } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import bangAnh from "@/content/anh.json";
@@ -44,16 +47,14 @@ import monEn from "@/content/en/mon.json";
 import { ghepBanDich } from "./ban-dich";
 import { hoaVanSan } from "./hoa-van";
 
-/** Dịp có ít hơn chừng này bộ quà thì ẩn, để không có trang trống. */
-export const BO_TOI_THIEU = 3;
-
 /** Nơi duy nhất đọc dữ liệu cho trang khách. Các tệp trang quản trị giữ thì máy dựng web đã chép bản mới vào (ADR-008). */
 export interface Kho {
+  /** Món đang bán, tức là món nằm trong một bộ (ADR-010). */
   dsMon(): Promise<MonDayDu[]>;
   mon(slug: string): Promise<MonDayDu | null>;
   dsBo(): Promise<BoDayDu[]>;
   bo(slug: string): Promise<BoDayDu | null>;
-  /** Dịp đủ bộ quà để hiện, dịp đang nhận và gần ngày đứng trước. */
+  /** Dịp đang nhận và gần ngày đứng trước. */
   dsDip(luc?: number): Promise<DipDayDu[]>;
   dip(slug: string): Promise<DipDayDu | null>;
   hoiDap(): Promise<HoiDap[]>;
@@ -74,8 +75,11 @@ export type DuLieuTho = Record<TenDanhSach, readonly unknown[]> & {
 /** goc: bản tiếng Việt cùng giá và số liệu. dich: phần chữ tiếng Anh. */
 export type Nguon = { goc: DuLieuTho; dich: Record<TenDanhSach, Record<string, unknown>> };
 
-/** Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. */
-export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
+/**
+ * Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. Câu lỗi cũng hiện ở trang quản trị
+ * nên gọi theo tên, không theo địa chỉ.
+ */
+export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi", hoaVan: (ten: string) => HoaVanSan = hoaVanSan): Kho {
   const dsMon = z.array(monSchema).parse(tho.mon);
   const dsBo = z.array(boSchema).parse(tho.bo);
   const dsDip = z.array(dipSchema).parse(tho.dip);
@@ -115,36 +119,45 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!t) throw new Error(`Thiếu ảnh ${a.tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
     return { ...a, ...t };
   };
-  const monDayDu = dsMon.map((m): MonDayDu => ({ ...m, anh: m.anh.map(anh), hinh: m.hinh && anh(m.hinh) }));
+  // Chỉ món đang bán mới cần ảnh: ảnh của món chưa bán không lên web.
+  const dangBan = monDangBan(dsMon, dsBo).map((m): MonDayDu => ({
+    ...m,
+    anh: m.anh.map(anh),
+    hinh: m.hinh && anh(m.hinh),
+  }));
   const boDayDu = dsBo.map((b): BoDayDu => {
-    for (const d of b.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`Bộ ${b.slug}: không có dịp ${d}`);
+    const o = `Bộ “${b.ten}”`;
+    for (const d of b.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${o}: không có dịp ${d}`);
+    if (new Set(b.mon).size !== b.mon.length) throw new Error(`${o}: có món bị chọn hai lần`);
     const trong = b.mon.map((slug) => {
-      const m = monDayDu.find((x) => x.slug === slug);
-      if (!m) throw new Error(`Bộ ${b.slug}: không có món ${slug}`);
-      if (m.trangThai !== "nhan-dat") throw new Error(`Bộ ${b.slug}: món ${slug} chưa nhận đặt`);
+      const m = dangBan.find((x) => x.slug === slug);
+      if (!m) throw new Error(`${o}: không có món ${slug}`);
       if (xetMon({ ten: b.tenMau }, { slug, chu: null }, { khac: m.khac ?? null }))
-        throw new Error(`Bộ ${b.slug}: tên mẫu “${b.tenMau}” quá dài với món ${slug}`);
+        throw new Error(`${o}: tên mẫu “${b.tenMau}” quá dài với món “${m.ten}”`);
       return m;
     });
-    if (!b.demo && trong.some((m) => m.demo)) throw new Error(`Bộ ${b.slug}: còn món mẫu thì bộ cũng phải là mẫu`);
-    return { ...b, mon: trong, gia: trong.reduce((t, m) => t + m.gia, 0), hoaVan: hoaVanSan(b.tenMau) };
+    return {
+      ...b,
+      mon: trong,
+      gia: trong.reduce((t, m) => t + m.gia, 0),
+      demo: trong.some((m) => m.demo),
+      hoaVan: hoaVan(b.tenMau),
+    };
   });
-  const le = dsMon.filter((m) => !dsBo.some((b) => b.mon.includes(m.slug)));
-  if (le.length) throw new Error(`Món không nằm trong bộ quà nào nên không mua được: ${le.map((m) => m.slug)}`);
   const thieuBo = NGUOI_NHAN.filter((ai) => !dsBo.some((b) => b.ai.includes(ai)));
   if (thieuBo.length) throw new Error(`Chưa có bộ quà nào cho: ${thieuBo.join(", ")}`);
-  const dipDayDu = dsDip
-    .map((d): DipDayDu => {
-      const hop = boDayDu.filter((b) => b.dip.includes(d.slug));
-      const dau = hop.filter((b) => b.slug === d.boDau);
-      if (d.boDau && !dau.length) throw new Error(`Dịp ${d.slug}: bộ đứng đầu ${d.boDau} không có trong dịp này`);
-      return { ...d, anhBia: anh(d.anhBia), bo: [...dau, ...hop.filter((b) => b.slug !== d.boDau)] };
-    })
-    .filter((d) => d.bo.length >= BO_TOI_THIEU);
+  const dipDayDu = dsDip.map((d): DipDayDu => {
+    const hop = boDayDu.filter((b) => b.dip.includes(d.slug));
+    if (hop.length < BO_TOI_THIEU)
+      throw new Error(`Dịp “${d.ten}”: có ${hop.length} bộ quà, cần ít nhất ${BO_TOI_THIEU}`);
+    const dau = hop.filter((b) => b.slug === d.boDau);
+    if (d.boDau && !dau.length) throw new Error(`Dịp “${d.ten}”: bộ đứng đầu ${d.boDau} không có trong dịp này`);
+    return { ...d, bo: [...dau, ...hop.filter((b) => b.slug !== d.boDau)] };
+  });
 
   return {
-    dsMon: async () => monDayDu,
-    mon: async (slug) => monDayDu.find((m) => m.slug === slug) ?? null,
+    dsMon: async () => dangBan,
+    mon: async (slug) => dangBan.find((m) => m.slug === slug) ?? null,
     dsBo: async () => boDayDu,
     bo: async (slug) => boDayDu.find((b) => b.slug === slug) ?? null,
     dsDip: async (luc = Date.now()) =>

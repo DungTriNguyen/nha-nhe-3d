@@ -1,6 +1,6 @@
 import { chonBo, linkQua, RIENG_TU_TRONG } from "@/domain/chon-qua";
 import { hienSoNgay } from "@/domain/gia";
-import { NGAY_TANG, NHAN_TRUOC_NGAY } from "@/domain/lich";
+import { NGAY_TANG, nhanTruoc } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { soanTinQua } from "@/domain/tin-nhan";
 import { getKho } from "@/data";
@@ -18,7 +18,8 @@ const hoaDau = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
-  const [cs, mon, bo] = await Promise.all([kho.chinhSach("cach-dat"), kho.dsMon(), kho.dsBo()]);
+  const [cs, mon, bo, dip] = await Promise.all([kho.chinhSach("cach-dat"), kho.dsMon(), kho.dsBo(), kho.dsDip()]);
+  const truoc = nhanTruoc(dip);
   const chu = chuTheo(nn);
   const t = chuTrangTheo(nn).cachDat;
   // Lời nhắn mẫu do đúng hàm mà nút nhắn shop dùng, nên luôn khớp với thứ khách sẽ thấy.
@@ -51,7 +52,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           {DIP.map((d) => (
             <div key={d}>
               <dt>{hoaDau(chu.cau.dip[d])}</dt>
-              <dd>{hienSoNgay([NHAN_TRUOC_NGAY[d], NHAN_TRUOC_NGAY[d]], nn)}</dd>
+              <dd>{hienSoNgay([truoc[d], truoc[d]], nn)}</dd>
             </div>
           ))}
         </dl>

@@ -29,7 +29,7 @@
 
 - Ngày lễ trên trang chủ tính bằng `src/domain/lich.ts`, gồm cả Tết theo âm lịch. Hạn nhắn trước là con số ước lượng, đổi ở `NHAN_TRUOC_NGAY`.
 - Món mới muốn đứng trên ô màu thì cần thêm một ảnh tách nền `tach-<slug>.png` trong `assets-src/`.
-- Đổi phông tiêu đề hay đổi tên mẫu thì chạy lại `npm run hoa-van`.
+- Đổi phông tiêu đề thì chạy lại `npm run hoa-van`. Tên mẫu mới thì máy dựng web tự vẽ (ADR-010).
 - Câu chọn quà dựa vào `ai` của từng bộ quà, do shop tự ghi.
 
 ## Bổ sung 1/1/2027: hiệu ứng gói quà

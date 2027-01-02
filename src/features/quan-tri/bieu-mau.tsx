@@ -23,17 +23,22 @@ export type MauSua = {
 type Bao = { cau?: string; loi?: LoiGoi; layLai?: Soan };
 
 /** Phần chung của các biểu mẫu: chữ chưa giữ, báo ô sai, giữ nháp, bỏ sửa rồi lấy lại. */
-export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua) {
+export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua, cauDau?: string) {
   const soan = useSoan();
   const [xem, datXem] = useState<ReadonlySet<string>>(new Set());
   const [ban, datBan] = useState(false);
-  const [bao, datBao] = useState<Bao>({});
+  const [bao, datBao] = useState<Bao>({ cau: cauDau });
 
   const dangGo = Object.fromEntries(
     Object.entries(soan).flatMap(([k, x]) => (k.startsWith(dau) ? [[k.slice(dau.length), x]] : [])),
   );
   const chuTrong = (nd: NoiDung): Soan => ({ ...ra(nd), ...dangGo });
   const themDau = (f: Soan): Soan => Object.fromEntries(Object.entries(f).map(([k, x]) => [dau + k, x]));
+  /** Kiểm cả web trước khi lưu, để nháp lúc nào cũng dựng được. */
+  const luu = async (nd: NoiDung, ds: TepSua[]) => {
+    const cau = await kiem?.({ ...nd, ...Object.fromEntries(ds.map((x) => [x.tep, x.noiDung])) });
+    return cau ? ({ loi: "sai-noi-dung", ta: cau } as const) : giuNhap(ds);
+  };
   const boHet = (cu: Soan): Soan => Object.fromEntries(Object.entries(cu).filter(([k]) => !k.startsWith(dau)));
 
   return {
@@ -70,8 +75,7 @@ export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua) {
         return false;
       }
       datBan(true);
-      const cau = await kiem?.({ ...nd, ...Object.fromEntries(ds.map((x) => [x.tep, x.noiDung])) });
-      const kq = cau ? ({ loi: "sai-noi-dung", ta: cau } as const) : await giuNhap(ds);
+      const kq = await luu(nd, ds);
       const duoc = !laLoi(kq);
       if (duoc) {
         // Ô nào gõ thêm trong lúc đang gửi thì vẫn còn là chỗ chưa giữ.
@@ -87,13 +91,13 @@ export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua) {
       return duoc;
     },
 
-    /** Về lại đúng như trên web. Nhớ chữ vừa bỏ để lấy lại được. */
-    async boSua({ moi, nhap }: TrangThai, nd: NoiDung) {
+    /** Về lại đúng như trên web. Nhớ chữ vừa bỏ để lấy lại được. Trả về true khi xong. */
+    async boSua({ moi, nhap }: TrangThai, nd: NoiDung): Promise<boolean> {
       const trenWeb = ra(moi.noiDung);
       const truoc = Object.fromEntries(Object.entries(chuTrong(nd)).filter(([o, x]) => x !== trenWeb[o]));
       datBan(true);
       const ds = boVe(moi.noiDung, nd).filter((x) => nhap.some((n) => n.tep === x.tep));
-      const kq = ds.length ? await giuNhap(ds) : {};
+      const kq = ds.length ? await luu(nd, ds) : {};
       if (laLoi(kq)) datBao({ loi: kq });
       else {
         ghiSoan(boHet);
@@ -101,6 +105,7 @@ export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua) {
         datBao({ cau: chu.daBo, layLai: truoc });
       }
       datBan(false);
+      return !laLoi(kq);
     },
 
     layLai() {
@@ -111,6 +116,9 @@ export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua) {
 }
 export type BieuMau = ReturnType<typeof useBieuMau>;
 
+/** Hỏi lại trước khi bỏ hẳn một mục chưa lên web. */
+export type XoaMuc = { nut: string; hoi: string; van: string; xong: () => void };
+
 /** Thanh nút ở đáy biểu mẫu: bỏ sửa, xem thử, giữ nháp. Không còn gì để giữ thì nút chính đổi thành link Xem lại. */
 export function ThanhNut({
   bm,
@@ -118,13 +126,17 @@ export function ThanhNut({
   nd,
   idForm,
   xemThu,
+  xoa,
 }: {
   bm: BieuMau;
   tt: TrangThai;
   nd: NoiDung;
   idForm: string;
   xemThu?: ReactNode;
+  /** Mục chưa lên web lần nào: nút Bỏ sửa thành nút xóa mục. */
+  xoa?: XoaMuc;
 }) {
+  const [hoi, datHoi] = useState(false);
   const { bao, ban, chuaGiu } = bm;
   const nutXem = useRef<HTMLAnchorElement>(null);
   // Giữ nháp xong thì nút vừa bấm đổi thành link Xem lại, đưa con trỏ sang đó để người dùng bàn phím không bị lạc.
@@ -134,6 +146,10 @@ export function ThanhNut({
 
   const doi = soSanh(tt.moi.noiDung, nd);
   const coSua = chuaGiu || doi.some(bm.cuaMinh);
+  const bo = async () => {
+    if (await bm.boSua(tt, nd)) xoa?.xong();
+    datHoi(false);
+  };
   const chinh = `nut nut-son px-3 ${xemThu ? "max-sm:col-span-2" : ""}`;
   return (
     <>
@@ -152,6 +168,19 @@ export function ThanhNut({
           </button>
         )}
       </div>
+      {hoi && xoa && (
+        <div role="alert" className="grid gap-3">
+          <p>{xoa.hoi}</p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className="nut nut-vien" disabled={ban} onClick={() => void bo()}>
+              {xoa.van}
+            </button>
+            <button type="button" className="nut" onClick={() => datHoi(false)}>
+              {chu.thoi}
+            </button>
+          </div>
+        </div>
+      )}
       {xemThu && !coSua ? (
         <div className="grid">{xemThu}</div>
       ) : (
@@ -160,9 +189,9 @@ export function ThanhNut({
             type="button"
             className="nut nut-vien px-4"
             disabled={ban || !coSua}
-            onClick={() => void bm.boSua(tt, nd)}
+            onClick={() => (xoa ? datHoi(true) : void bo())}
           >
-            {chu.boSua}
+            {xoa?.nut ?? chu.boSua}
           </button>
           {xemThu}
           {!chuaGiu && doi.length > 0 ? (

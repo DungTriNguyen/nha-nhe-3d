@@ -11,7 +11,9 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { unstable_readConfig } from "wrangler";
 import { anhTaiTrong } from "../src/domain/anh-tai";
+import type { Bo, Mon } from "../src/domain/mon";
 import { banDangSchema, KHOA_BAN_DANG, type BanDang } from "../src/domain/noi-dung";
+import { monDangBan } from "../src/domain/trung-bay";
 import { dungAnhTaiLen, type KhoTep } from "./anh-tai-len";
 
 /** Chưa bật R2, chưa có kho, hoặc kho chưa có tệp này. Mọi lỗi khác thì dừng, để web không lùi về nội dung cũ. */
@@ -59,6 +61,7 @@ export async function docBanDang(kho: KhoTep): Promise<BanDang | null> {
   }
 }
 
+const docJson = <T>(tep: string) => JSON.parse(readFileSync(tep, "utf8")) as T;
 const ghiJson = (tep: string, x: unknown) => writeFileSync(tep, `${JSON.stringify(x, null, 2)}\n`);
 
 export function ghiNoiDung({ noiDung, ...chay }: BanDang, thuMuc = "src/content"): void {
@@ -70,8 +73,10 @@ async function main(kho: KhoTep) {
   if (!ban) return console.log("Chưa có bản đăng nào, dùng nội dung trong repo.");
   ghiNoiDung(ban);
   const bang = "src/content/anh.json";
-  const anh = await dungAnhTaiLen(anhTaiTrong(ban.noiDung.mon ?? []), kho);
-  ghiJson(bang, { ...(JSON.parse(readFileSync(bang, "utf8")) as object), ...anh });
+  // Ảnh trong public/ thì ai có địa chỉ cũng mở được, nên món chưa bán thì chưa chép ảnh ra.
+  const dangBan = monDangBan(docJson<Mon[]>("src/content/mon.json"), docJson<Bo[]>("src/content/bo.json"));
+  const anh = await dungAnhTaiLen(anhTaiTrong(dangBan), kho);
+  ghiJson(bang, { ...docJson<object>(bang), ...anh });
   console.log(`Dùng nội dung chủ shop đăng lần ${ban.so}, lúc ${ban.luc}.`);
 }
 

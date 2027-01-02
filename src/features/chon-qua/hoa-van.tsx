@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { kyTuKhongKhacDuoc } from "@/domain/chu-khac";
 import { taoKhoNho } from "@/shared/lib/kho-nho";
-import { NO, veHoaVan } from "@/shared/lib/hoa-van";
+import { veHoaVan } from "@/shared/lib/hoa-van";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { useQua } from "./kho";
 
@@ -40,7 +40,7 @@ export function HoaVan() {
     const ve = () => {
       if (thoi) return;
       const vai = document.createElement("canvas");
-      const o = veHoaVan(vai, ten, phong, NO);
+      const o = veHoaVan(vai, ten, phong);
       goc.style.setProperty("--in", `url("${vai.toDataURL("image/png")}")`);
       goc.style.setProperty("--iw", `${o.rong}px`);
       goc.style.setProperty("--ih", `${o.cao}px`);
