@@ -14,10 +14,14 @@ const ds = z
   )
   .parse(bang);
 
-/** Hoa văn vẽ sẵn của các tên mặc định, do scripts/hoa-van.ts ghi ra. */
+/** Hoa văn vẽ sẵn của tên mẫu, do scripts/hoa-van.ts ghi ra lúc dựng web. null: tên này chưa vẽ. */
+export function timHoaVan(ten: string): HoaVanSan | null {
+  const { tep, ...o } = ds[ten] ?? {};
+  return tep ? ({ ...o, duong: `/hoa-van/${tep}` } as HoaVanSan) : null;
+}
+
 export function hoaVanSan(ten: string): HoaVanSan {
-  const x = ds[ten];
+  const x = timHoaVan(ten);
   if (!x) throw new Error(`Chưa có hoa văn cho tên “${ten}”, chạy npm run hoa-van`);
-  const { tep, ...o } = x;
-  return { ...o, duong: `/hoa-van/${tep}` };
+  return x;
 }

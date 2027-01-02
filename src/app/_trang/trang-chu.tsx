@@ -1,5 +1,6 @@
-import type { MonDayDu } from "@/domain/mon";
+import { nhanTruoc } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import { monTrungBay } from "@/domain/trung-bay";
 import { bayGio, getKho } from "@/data";
 import { CauNenTen, LuoiMon, NutXuongBo, OTen } from "@/features/chon-qua";
 import { CauChon, DipGan } from "@/features/goi-y";
@@ -28,12 +29,6 @@ export async function seo(nn: NgonNgu) {
   });
 }
 
-/** Ảnh đã tách nền của các món đứng ở phần mở đầu và ở dải đặt số lượng. */
-const hinhCua = (mon: MonDayDu[], slug: string) => {
-  const m = mon.find((x) => x.slug === slug)!;
-  return m.hinh ?? m.anh[0]!;
-};
-
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const chu = chuTheo(nn);
@@ -45,9 +40,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     kho.hoiDap(),
     kho.lienHe(),
   ]);
-  const [chinh, phai, tren] = ["lot-ly-hoa-cuc", "hop-tim-xoay", "gia-de-kinh"].map((s) => hinhCua(mon, s));
-  const [nhieu1, nhieu2] = ["chan-dung-anh", "lich-de-ban"].map((s) => hinhCua(mon, s));
+  const [chinh, phai, tren, nhieu1, nhieu2] = monTrungBay(mon).map((m) => m.hinh ?? m.anh[0]!);
   const luc = bayGio();
+  const truoc = nhanTruoc(dip);
 
   return (
     <>
@@ -72,12 +67,12 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
 
       <section id="dip" className="bien doan">
         <DauDoan de={chu.lich.de} ta={chu.lich.ta} />
-        <DipGan lucDung={luc} coTrang={dip.map((d) => d.slug)} />
+        <DipGan lucDung={luc} truoc={truoc} coTrang={dip.map((d) => d.slug)} />
       </section>
 
       <div className="dai-ten hoa-van" aria-hidden="true" />
       <section id="cau" className="cau bien">
-        <CauChon lucDung={luc} />
+        <CauChon lucDung={luc} truoc={truoc} />
       </section>
 
       <section id="tang-ai" className="bien doan">

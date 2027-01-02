@@ -25,7 +25,7 @@ npm run dev          # http://localhost:3000
 | `npm run e2e` | Kiểm bằng trình duyệt ở sáu cỡ màn hình, kiểm tiếp cận |
 | `npm run anh` | Thu nhỏ ảnh trong `assets-src/`, tạo ảnh chia sẻ |
 | `npx tsx scripts/lay-noi-dung.ts --thu` | Lấy nội dung vừa đăng thử ở bản preview về `src/content/`, xem xong thì `git restore src/content` |
-| `npm run hoa-van` | Vẽ sẵn hoa văn cho các tên mặc định, chạy lại khi đổi phông hay đổi tên mẫu |
+| `npm run hoa-van` | Vẽ lại hoa văn cho mọi tên mẫu, chạy khi đổi phông hay đổi cách vẽ. Tên mẫu mới thì lúc build tự vẽ |
 
 ## Biến lúc build
 
@@ -38,15 +38,15 @@ Trên Cloudflare đặt ở **Settings → Build → Build variables and secrets
 
 ## Sửa dữ liệu
 
-Món, ảnh, link nhắn tin, thông tin người bán và các con số trong chính sách sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, các tệp đó trong repo (`TEP_QUAN_TRI` ở `src/domain/noi-dung.ts`) không còn tác dụng.
+Món, ảnh, bộ quà, dịp, link nhắn tin, thông tin người bán và các con số trong chính sách sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, các tệp đó trong repo (`TEP_QUAN_TRI` ở `src/domain/noi-dung.ts`) không còn tác dụng.
 
 Phần còn lại: chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sai thì build dừng và báo đúng chỗ. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
 
 | Tệp | Có gì |
 |---|---|
-| `mon.json` | Món in 3D: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `gia`: phần cộng vào giá bộ, không hiện riêng. Thứ tự trong tệp là thứ tự trên trang chủ |
-| `bo.json` | Bộ quà theo người nhận: tên mẫu, hợp với ai (`ai`), đúng ba món trong bộ, màu ô |
-| `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt. Đủ ba bộ quà mới hiện, `boDau` là bộ đứng đầu trang |
+| `mon.json` | Món in 3D, chỉ hiện trên web khi nằm trong một bộ quà: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `gia`: phần cộng vào giá bộ, không hiện riêng. Thứ tự trong tệp là thứ tự trên trang chủ |
+| `bo.json` | Bộ quà theo người nhận: tên mẫu in lên hoa văn, hợp với ai (`ai`), đúng ba món trong bộ, màu ô |
+| `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt (cả web theo hạn này). Cần đủ ba bộ quà, `boDau` là bộ đứng đầu trang |
 | `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình |
 | `lien-he.json` | Link Zalo, Messenger, Instagram, Telegram |
 | `nguoi-ban.json` | Tên, địa chỉ, mã số thuế người bán |

@@ -15,7 +15,7 @@
 1. **Trình duyệt vẽ lại ảnh trước khi gửi:** cạnh dài tối đa 2000 px, JPEG. Ảnh tách nền thì cắt viền trống, PNG, tối đa 1600 px. Vẽ lại nên vị trí chụp và tên máy không còn trong tệp.
 2. **R2 giữ ảnh gốc** ở `anh/<tên>`. Tên gồm mã nội dung và cỡ ảnh, ví dụ `tai-3f2a9c01be447d10-2000x1500`. Cùng một ảnh thì cùng tên, không ghi đè, không xóa, nên quay lại bản đăng cũ vẫn còn ảnh.
 3. **Máy dựng web thu nhỏ ảnh** bằng `sharp` như ảnh trong repo, ở `scripts/anh-tai-len.ts`. Các cỡ đã làm được gói thành một tệp `anh/da-thu-nho.tar` cất lại vào R2, lần dựng sau chỉ làm ảnh mới. Mất gói này thì dựng lại từ ảnh gốc.
-4. **Khách chỉ tải ảnh tĩnh** đi kèm bản dựng, không đọc R2.
+4. **Khách chỉ tải ảnh tĩnh** đi kèm bản dựng, không đọc R2. Chỉ ảnh của món đang bán mới được chép vào bản dựng (ADR-010).
 5. **Trang quản trị và bản xem thử** đọc ảnh gốc qua `/quan-tri/api/anh`, phải đăng nhập.
 6. **Ảnh tải lên chỉ có hai loại:** ảnh chụp món shop in, và hình dựng (web ghi "Hình xem thử"). Không có lựa chọn cho ảnh mượn.
 

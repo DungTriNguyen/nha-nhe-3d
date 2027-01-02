@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { MAU_O, type MauO } from "@/domain/mon";
+import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 
 type Props = {
   id: string;
@@ -126,28 +128,106 @@ export function OTich({ id, ten, bat, doi, sai }: PropsTich) {
   );
 }
 
-type PropsChon<T extends string> = {
-  id: string;
-  ten: string;
+type PropsChon<T extends string> = Pick<Props, "id" | "ten" | "sai" | "goiY"> & {
   chon: T;
   ds: readonly T[];
   tenCua: Record<T, string>;
   doi: (moi: T) => void;
 };
 
-export function OChon<T extends string>({ id, ten, chon, ds, tenCua, doi }: PropsChon<T>) {
+export function OChon<T extends string>({ id, ten, chon, ds, tenCua, doi, sai, goiY }: PropsChon<T>) {
   return (
     <div className="grid gap-2">
       <label htmlFor={id} className="font-semibold">
         {ten}
       </label>
-      <select id={id} className="o-nhap" value={chon} onChange={(e) => doi(e.target.value as T)}>
+      <select
+        id={id}
+        className="o-nhap"
+        value={chon}
+        aria-invalid={sai ? true : undefined}
+        aria-describedby={sai || goiY ? `${id}-ta` : undefined}
+        onChange={(e) => doi(e.target.value as T)}
+      >
         {ds.map((x) => (
           <option key={x} value={x}>
             {tenCua[x]}
           </option>
         ))}
       </select>
+      <Ta id={id} sai={sai}>
+        {goiY}
+      </Ta>
     </div>
   );
 }
+
+type PropsNhieu = Pick<Props, "id" | "ten" | "sai" | "goiY"> & {
+  chon: readonly string[];
+  ds: readonly { ma: string; ten: string }[];
+  doi: (moi: string[]) => void;
+};
+
+/** Chọn nhiều thứ cùng lúc. Bỏ rồi chọn lại thì về đúng thứ tự cũ, để không bị tính là đã sửa. goc: thứ tự đang lưu. */
+export function ONhieu({ id, ten, sai, goiY, chon, ds, goc, doi }: PropsNhieu & { goc: readonly string[] }) {
+  const thuTu = [...new Set([...goc, ...ds.map((x) => x.ma)])];
+  return (
+    <fieldset aria-describedby={sai || goiY ? `${id}-ta` : undefined}>
+      <legend className="mb-1 font-semibold">{ten}</legend>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-x-4">
+        {ds.map((x, i) => (
+          <label key={x.ma} className="flex min-h-11 items-center gap-3">
+            <input
+              id={i ? undefined : id}
+              type="checkbox"
+              className="size-6 flex-none accent-(--nhan)"
+              checked={chon.includes(x.ma)}
+              aria-invalid={sai && !i ? true : undefined}
+              onChange={(e) => doi(thuTu.filter((y) => (y === x.ma ? e.target.checked : chon.includes(y))))}
+            />
+            <span>{x.ten}</span>
+          </label>
+        ))}
+      </div>
+      <Ta id={id} sai={sai}>
+        {goiY}
+      </Ta>
+    </fieldset>
+  );
+}
+
+/** Chọn màu nền trong các màu của bộ nhận diện. */
+export function OMau({ ten, chon, doi }: { ten: string; chon: MauO; doi: (moi: MauO) => void }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 font-semibold">{ten}</legend>
+      <div className="flex flex-wrap gap-x-4 gap-y-1">
+        {MAU_O.map((m) => (
+          <label key={m} className="inline-flex min-h-11 items-center gap-2">
+            <input
+              type="radio"
+              name="mau-o"
+              className="size-5 accent-(--nhan)"
+              checked={chon === m}
+              onChange={() => doi(m)}
+            />
+            <span data-g={m} className="size-6 rounded-full border border-ke-dam bg-(--n)" aria-hidden />
+            {chuQuanTri.mon.tenMau[m]}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Nút chỉ có chữ. cua: nói rõ nút này của thứ gì, cho máy đọc màn hình. */
+export const NutChu = ({ ten, cua, bam }: { ten: string; cua?: string; bam: () => void }) => (
+  <button
+    type="button"
+    aria-label={cua && `${ten}, ${cua}`}
+    className="min-h-11 font-semibold text-diem underline underline-offset-4"
+    onClick={bam}
+  >
+    {ten}
+  </button>
+);

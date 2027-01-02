@@ -260,6 +260,45 @@ describe("ảnh món", () => {
   });
 });
 
+describe("bộ quà và dịp", () => {
+  it("đổi món trong bộ: món bị thay nhớ bộ cũ, chỉ bộ và dịp vừa sửa đổi ngày cập nhật", async () => {
+    const BO = goc.bo[0]!;
+    const thay = goc.bo[1]!.mon[0]!;
+    const noiDung = {
+      bo: goc.bo.map((b) => (b === BO ? { ...b, mon: [thay, ...b.mon.slice(1)] } : b)),
+      dip: goc.dip.map((d) => (d.slug === "20-10" ? { ...d, hanDat: "2027-10-06" } : d)),
+    };
+    const ds = (["bo", "dip"] as const).map((tep) => ({ tep, noiDung: noiDung[tep], phienBan: null }));
+    expect((await luuDs(0, ...ds)).status).toBe(200);
+    expect((await dang(await xem())).status).toBe(200);
+    const { moi, lanDang } = await xem();
+    const hom = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+    expect(moi.noiDung.mon.filter((m) => m.boCu)).toMatchObject([{ slug: BO.mon[0], boCu: BO.slug }]);
+    expect(moi.noiDung.mon.map((m) => m.capNhat)).toEqual(goc.mon.map((m) => m.capNhat));
+    for (const [loai, slug] of [
+      ["bo", BO.slug],
+      ["dip", "20-10"],
+    ] as const)
+      for (const [i, x] of moi.noiDung[loai].entries())
+        expect([x.slug, x.capNhat]).toEqual([x.slug, x.slug === slug ? hom : goc[loai][i]!.capNhat]);
+    expect(lanDang[0]!.doi).toEqual([
+      { tep: "bo", muc: BO.slug, truong: "mon" },
+      { tep: "dip", muc: "20-10", truong: "hanDat" },
+    ]);
+  });
+  it("hai máy sửa hai tệp, ghép lại thì hỏng, nên không đăng được", async () => {
+    const thieu = goc.mon.filter((m) => m !== MON);
+    const en = Object.fromEntries(Object.entries(goc["en/mon"]).filter(([k]) => k !== MON.slug));
+    expect(
+      (await luuDs(0, { tep: "mon", noiDung: thieu, phienBan: null }, { tep: "en/mon", noiDung: en, phienBan: null }))
+        .status,
+    ).toBe(200);
+    const r = await dang(await xem());
+    expect(r.status).toBe(422);
+    expect(await r.json()).toMatchObject({ loi: "sai-noi-dung", ta: expect.stringContaining("Cho mẹ") });
+  });
+});
+
 describe("đăng", () => {
   it("ghi bản mới, cất bản gốc, chép sang R2 rồi gọi dựng web", async () => {
     const r = await dang(await sua(ZALO));

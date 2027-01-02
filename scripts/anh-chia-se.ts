@@ -7,6 +7,7 @@
 import { mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
+import { monDangBan, monTrungBay } from "../src/domain/trung-bay";
 
 const W = 1200;
 const H = 630;
@@ -30,7 +31,7 @@ const doc = async <T>(p: string) => JSON.parse(await readFile(p, "utf8")) as T;
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 
 async function main() {
-  const [mon, bo, dip, bang, brand, hoaVan] = await Promise.all([
+  const [moiMon, bo, dip, bang, brand, hoaVan] = await Promise.all([
     doc<Mon[]>("src/content/mon.json"),
     doc<{ slug: string; mon: string[]; mau: string; tenMau: string; dip: string[] }[]>("src/content/bo.json"),
     doc<{ slug: string; boDau?: string }[]>("src/content/dip.json"),
@@ -38,6 +39,8 @@ async function main() {
     doc<Brand>("brand/brand.json"),
     doc<HoaVan>("src/content/hoa-van.json"),
   ]);
+  // Món ngoài bộ thì không có trang, nên không cần ảnh chia sẻ.
+  const mon = monDangBan(moiMon, bo);
   const tim = (slug: string) => mon.find((m) => m.slug === slug)!;
   const boDau = (d: { slug: string; boDau?: string }) =>
     bo.find((b) => (d.boDau ? b.slug === d.boDau : b.dip.includes(d.slug)))!;
@@ -46,7 +49,7 @@ async function main() {
       ten: "trang-chu",
       mau: "hong",
       hoaVan: "Mẹ",
-      mon: ["lot-ly-hoa-cuc", "gia-de-kinh", "hop-tim-xoay"].map(tim),
+      mon: monTrungBay(mon).slice(0, 3),
     },
     ...mon.map((m) => ({ ten: `mon-${m.slug}`, mau: m.hinh?.mau ?? "mo", hoaVan: "Mẹ", mon: [m] })),
     ...bo.map((b) => ({ ten: `qua-${b.slug}`, mau: b.mau, hoaVan: b.tenMau, mon: b.mon.slice(0, 3).map(tim) })),

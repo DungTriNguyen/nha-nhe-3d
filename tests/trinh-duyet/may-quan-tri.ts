@@ -1,13 +1,12 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
-import type { TrangThai } from "@/domain/noi-dung";
+import { noiDungSchema, type TrangThai } from "@/domain/noi-dung";
 import { TEP_THE } from "../../scripts/khoa-thu";
 
-const doc = <T>(tep: string) => JSON.parse(readFileSync(`src/content/${tep}.json`, "utf8")) as T;
-type NoiDung = TrangThai["moi"]["noiDung"];
+const doc = (tep: string) => JSON.parse(readFileSync(`src/content/${tep}.json`, "utf8")) as unknown;
 
 /** Trạng thái đủ thứ để xem giao diện: có nháp, có lần đăng trước, Cloudflare đang dựng quá lâu. */
-const noiDung: NoiDung = {
+const noiDung = noiDungSchema.parse({
   "lien-he": { zalo: null, messenger: null, instagram: null, telegram: null },
   "nguoi-ban": { ten: null, diaChi: null, maSoThue: null, dienThoai: null, email: null },
   "dieu-khoan": {
@@ -20,9 +19,13 @@ const noiDung: NoiDung = {
     phanHoiNgay: 3,
     giaiQuyetNgay: 7,
   },
-  mon: doc<NoiDung["mon"]>("mon"),
-  "en/mon": doc<NoiDung["en/mon"]>("en/mon"),
-};
+  mon: doc("mon"),
+  "en/mon": doc("en/mon"),
+  bo: doc("bo"),
+  "en/bo": doc("en/bo"),
+  dip: doc("dip"),
+  "en/dip": doc("en/dip"),
+});
 /** Món có đủ loại chỗ sửa: chữ dài, giá, ảnh mới tải lên. */
 export const MON_SUA = "the-ten-vien-hoa";
 export const TRANG_THAI: TrangThai = {
@@ -59,6 +62,20 @@ export const TRANG_THAI: TrangThai = {
       },
     },
     {
+      tep: "bo",
+      phienBan: "e",
+      luc: "2027-01-01T15:00:00.000Z",
+      noiDung: noiDung.bo.map((b, i) =>
+        i ? b : { ...b, tenMau: "Má Tư", mau: "troi", mon: ["hop-tim-xoay", ...b.mon.slice(1)] },
+      ),
+    },
+    {
+      tep: "dip",
+      phienBan: "g",
+      luc: "2027-01-01T15:00:00.000Z",
+      noiDung: noiDung.dip.map((d) => (d.slug === "20-10" ? { ...d, hanDat: "2027-10-06", boDau: "cho-me" } : d)),
+    },
+    {
       tep: "dieu-khoan",
       phienBan: "a",
       luc: "2027-01-01T15:00:00.000Z",
@@ -83,6 +100,7 @@ export const TRANG_THAI: TrangThai = {
         { tep: "dieu-khoan", truong: "giaiQuyetNgay" },
         { tep: "nguoi-ban", truong: "ten" },
         { tep: "mon", muc: MON_SUA, truong: "gia" },
+        { tep: "bo", muc: "cho-me", truong: "mon" },
       ],
     },
     { so: 2, luc: "2026-12-30T14:10:00.000Z", doi: [{ tep: "nguoi-ban", truong: "diaChi" }] },

@@ -23,7 +23,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-02",
-    dung: ["dieu-khoan"],
+    dung: ["dieu-khoan", "dip"],
   },
   "hoi-dap": {
     ten: "Hỏi đáp",
@@ -83,6 +83,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2026-12-30",
+    dung: ["mon", "bo"],
   },
 } as const;
 

@@ -26,9 +26,12 @@ Khi web đổi sang tên miền thật, thêm tên miền đó vào ứng dụng
 
 ## Dùng hằng ngày
 
-- **Món và ảnh:** sửa tên, lời tả, giá, số đo, số ngày làm, chỗ ghi tên, ảnh. Câu tiếng Anh nằm ngay dưới câu tiếng Việt. Giá từng món cộng lại thành giá cả bộ, khách chỉ thấy giá cả bộ.
+- **Món và ảnh:** thêm món, sửa tên, lời tả, giá, số đo, số ngày làm, chỗ ghi tên, ảnh. Câu tiếng Anh nằm ngay dưới câu tiếng Việt. Giá từng món cộng lại thành giá cả bộ, khách chỉ thấy giá cả bộ.
+- **Bán và ngừng bán:** món hiện trên web khi nằm trong một bộ quà. Món mới thì giữ nháp rồi vào trang bộ, chọn món đó. Ngừng bán một món là vào bộ, chọn món khác thay chỗ. Link cũ của món ngừng bán tự sang trang bộ.
+- **Bộ quà:** chọn ba món, tên mẫu in trên nền, màu, lời tả, hợp với ai, bán ở dịp nào. Giá bộ tự cộng. Mỗi dịp cần ít nhất ba bộ, mỗi kiểu người nhận cần ít nhất một bộ, thiếu thì trang báo ngay.
+- **Dịp:** ngày mở và hạn đặt gõ bằng số ngày trước ngày lễ, sang năm sau vẫn đúng. Sửa lời giới thiệu, gợi ý, bộ đứng đầu.
 - **Ảnh:** chọn thẳng từ điện thoại. Trang tự thu nhỏ và xóa vị trí chụp trước khi gửi. Ảnh tách nền là ảnh đã xóa phông, trên iPhone nhấn giữ vào món trong ảnh rồi lưu ra.
-- **Xem thử:** mở trang món và trang bộ quà bằng bản nháp, y như khách sẽ thấy, có tiếng Anh và cỡ điện thoại.
+- **Xem thử:** mở trang món, trang bộ quà và trang dịp bằng bản nháp, y như khách sẽ thấy, có tiếng Anh và cỡ điện thoại.
 - **Giữ nháp:** lưu lên máy chủ, khách chưa thấy. Mở máy khác vẫn sửa tiếp được.
 - **Xem lại và đăng:** so cũ với mới, bấm Đăng lên web, 1 đến 2 phút sau web đổi.
 - **Quay lại bản này:** lấy nội dung của lần đăng cũ về làm bản nháp, xem lại rồi đăng.
@@ -49,7 +52,9 @@ Muốn bỏ hẳn nội dung đã đăng, về lại bản trong repo: xóa tệ
 
 - Thêm một tệp nội dung vào trang quản trị: khai kiểu ở `noiDungSchema` trong `src/domain/noi-dung.ts`, thêm vào `src/data/noi-dung.ts`, rồi khai ô ở `src/features/quan-tri/`. Trang nào in tệp đó thì thêm vào `dung` ở `trang-thong-tin.ts`.
 - Thêm trường mới vào tệp đã có: cho giá trị mặc định, vì bản đã đăng chưa có trường này.
-- Bản xem thử vẽ bằng `ThanMon`, `ThanBo`, `ThanWeb`, cùng thành phần với trang khách. Các thành phần này chạy được cả ở máy chủ lẫn trình duyệt, nên không đọc dữ liệu bên trong, chỉ nhận qua tham số.
+- Bản xem thử vẽ bằng `ThanMon`, `ThanBo`, `ThanDip`, `ThanWeb`, cùng thành phần với trang khách. Các thành phần này chạy được cả ở máy chủ lẫn trình duyệt, nên không đọc dữ liệu bên trong, chỉ nhận qua tham số.
+- Món, bộ quà, dịp dùng chung khung `sua-muc.tsx`. Mỗi loại có một cặp `*-form.ts` (đổi dữ liệu thành chữ trong ô và ngược lại, không có React) và `sua-*.tsx` (xếp các ô).
+- Tên mẫu mới: bản xem thử vẽ hoa văn trong trình duyệt, máy dựng web vẽ bằng `scripts/hoa-van.ts --thieu` (ADR-010).
 - Ảnh tải lên: `src/domain/anh-tai.ts` đặt tên, `scripts/anh-tai-len.ts` làm các cỡ lúc dựng web (ADR-009).
 - `npm run dev` vào thẳng trang quản trị, không cần đăng nhập. `npm run preview` kiểm đăng nhập thật bằng khóa thử do `scripts/khoa-thu.ts` tạo.
-- Thử cả vòng trên máy: đăng ở `npm run preview`, chạy `npx tsx scripts/lay-noi-dung.ts --thu`, xem `git diff src/content`, rồi `git restore src/content` và xóa `public/anh/tai-*`.
+- Thử cả vòng trên máy: đăng ở `npm run preview`, chạy `npx tsx scripts/lay-noi-dung.ts --thu`, xem `git diff src/content`, `npx tsx scripts/hoa-van.ts --thieu` nếu có tên mẫu mới, rồi `git restore src/content`, xóa `public/anh/tai-*` và tệp mới trong `public/hoa-van/`.

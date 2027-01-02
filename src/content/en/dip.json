@@ -2,7 +2,6 @@
   "20-10": {
     "ten": "Vietnamese Women's Day",
     "tieuDe": "Vietnamese Women's Day gifts with her name",
-    "cauTa": "Orders open 20 August, message us before 10 October.",
     "moDau": [
       "Everyone gets flowers on 20 October. A set with her name on it shows it was made for her, not picked up on the way home.",
       "For several people, give each one a set with her own name. Send the list once, we check every accent and show it back to you before printing."
@@ -24,15 +23,11 @@
     "seo": {
       "tieuDe": "3D printed Vietnamese Women's Day gifts",
       "moTa": "3D printed gifts for 20 October with her name on them, in sets of three for your mum, partner, teacher or colleague. Pick a set and message us."
-    },
-    "anhBia": {
-      "ta": "Six daisy coasters with different coloured centres around a green holder"
     }
   },
   "valentine": {
     "ten": "Valentine's Day",
     "tieuDe": "Valentine's gifts with their name",
-    "cauTa": "Orders open 14 December, message us before 6 February.",
     "moDau": [
       "Anyone can give roses and chocolate. A set with their name on it, or a nickname only the two of you know, belongs to one person.",
       "Each item can say something different: a name on one, the date you met on another. We send you a preview to check before anything is printed."
@@ -54,15 +49,11 @@
     "seo": {
       "tieuDe": "3D printed Valentine's gifts with their name",
       "moTa": "3D printed Valentine's gifts with a name, a nickname or a date on each item. Type the name, pick a set of three, see the price and message us in time."
-    },
-    "anhBia": {
-      "ta": "Two red twisted heart boxes, one open and one with a lid that says I Love You"
     }
   },
   "8-3": {
     "ten": "Women's Day",
     "tieuDe": "Women's Day gifts with her name",
-    "cauTa": "Orders open 8 January, message us before 28 February.",
     "moDau": [
       "On 8 March there is your mum, your wife, a teacher and the women you work with. One name on each set, and everyone gets one of their own.",
       "The day comes soon after Lunar New Year, and many people remember it late. Send us the names first, you can pick the set after."
@@ -84,15 +75,11 @@
     "seo": {
       "tieuDe": "3D printed Women's Day gifts with her name",
       "moTa": "3D printed gifts for 8 March with a name on each one, for your mum, wife, teacher or team. Pick a set of three, see the price and message us in time."
-    },
-    "anhBia": {
-      "ta": "Green holder stacked with white daisy coasters with yellow centres"
     }
   },
   "20-11": {
     "ten": "Teachers' Day",
     "tieuDe": "Teachers' Day gifts with their name",
-    "cauTa": "Orders open 20 September, message us before 12 November.",
     "moDau": [
       "On 20 November a teacher's desk fills with flowers that fade in a few days. A set with their name on it stays on the desk.",
       "Give every subject teacher the same set with a different name, and no one is left out. Parents send the list once, we check each name and show you a preview before printing."
@@ -114,15 +101,11 @@
     "seo": {
       "tieuDe": "3D printed Teachers' Day gifts with a name",
       "moTa": "3D printed gifts for Vietnamese Teachers' Day, each with the teacher's name. Good for a whole class or one family. Pick a set and message us in time."
-    },
-    "anhBia": {
-      "ta": "White face-shaped stand holding black glasses on a round base on a wooden table"
     }
   },
   "sinh-nhat": {
     "ten": "Birthday",
     "tieuDe": "3D printed birthday gifts with their name",
-    "cauTa": "Orders open all year, message us 8 days before the birthday.",
     "moDau": [
       "The candles go out and the cake is gone in two days. Something with a name on it stays on the desk, and next year they still know who gave it.",
       "Put the birthday on the calendar sheet at the top and we work out when to message us. Print whatever name you really call them."
@@ -148,9 +131,6 @@
     "seo": {
       "tieuDe": "3D printed birthday gifts with their name",
       "moTa": "3D printed birthday gifts with a name for your mum, dad, partner, friend or colleague. Pick a set of three, see the price and when to message us."
-    },
-    "anhBia": {
-      "ta": "Two red twisting heart boxes, one open and one closed with the words I Love You"
     }
   }
 }

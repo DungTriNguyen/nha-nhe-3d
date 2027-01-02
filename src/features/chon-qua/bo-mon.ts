@@ -16,16 +16,14 @@ export const taoDsBo = (bo: BoDayDu[]): BoHien[] =>
   bo.map((b) => ({ slug: b.slug, ten: b.ten, gia: b.gia, ai: b.ai, mon: b.mon.map((m) => m.slug) }));
 
 export const taoBoMon = (mon: MonDayDu[]): MonHien[] =>
-  mon
-    .filter((m) => m.trangThai === "nhan-dat")
-    .map((m) => ({
-      slug: m.slug,
-      ma: m.ma,
-      ten: m.ten,
-      gia: m.gia,
-      khac: m.khac ? { toiDa: m.khac.toiDa } : null,
-      nhanChu: m.khac?.nhan ?? "",
-      anh: m.anh[0]!,
-      hinh: m.hinh,
-      viSao: m.viSao,
-    }));
+  mon.map((m) => ({
+    slug: m.slug,
+    ma: m.ma,
+    ten: m.ten,
+    gia: m.gia,
+    khac: m.khac ? { toiDa: m.khac.toiDa } : null,
+    nhanChu: m.khac?.nhan ?? "",
+    anh: m.anh[0]!,
+    hinh: m.hinh,
+    viSao: m.viSao,
+  }));

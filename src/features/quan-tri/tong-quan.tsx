@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { soSanh, type NoiDung } from "@/domain/noi-dung";
+import { LOAI_MUC, loaiCua, soSanh, type LoaiMuc, type NoiDung } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { useSoan } from "./kho";
@@ -37,21 +37,24 @@ export function TongQuan() {
       {({ tt, nd, luc }) => {
         const thieu = conThieu(nd);
         const doi = soSanh(tt.moi.noiDung, nd);
-        const nhan = (mon: boolean) =>
-          soan.some((k) => mon !== k.startsWith(DAU_SHOP)) ? (
+        /** loai null là trang Thông tin shop. */
+        const nhan = (loai: LoaiMuc | null) =>
+          soan.some((k) => k.startsWith(loai ? `${loai}/` : DAU_SHOP)) ? (
             <Nhan dam>{chu.nhan.chuaGiu}</Nhan>
           ) : (
-            doi.some((d) => mon === Boolean(d.muc)) && <Nhan dam>{chu.nhan.dangSua}</Nhan>
+            doi.some((d) => loaiCua(d.tep) === loai) && <Nhan dam>{chu.nhan.dangSua}</Nhan>
           );
         return (
           <>
             <TinhTrang tt={tt} luc={luc} />
             <ul className="grid gap-3">
-              <Muc href="/quan-tri/mon" de={chu.mon.de} ta={t.monTa}>
-                {nhan(true)}
-              </Muc>
+              {LOAI_MUC.map((loai) => (
+                <Muc key={loai} href={`/quan-tri/${loai}`} de={chu[loai].de} ta={t[`${loai}Ta`]}>
+                  {nhan(loai)}
+                </Muc>
+              ))}
               <Muc href="/quan-tri/thong-tin-shop" de={chu.shop.de} ta={t.shopTa}>
-                {nhan(false)}
+                {nhan(null)}
                 {thieu.length > 0 && <p className="text-[.95rem] text-phu">{t.conThieu(thieu.join(", "))}</p>}
               </Muc>
               <Muc href="/quan-tri/dang" de={chu.xemLai.de} ta={t.dangTa} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import type { NoiDung, TrangThai } from "@/domain/noi-dung";
+import type { LoaiMuc, NoiDung, TrangThai } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { taiWeb, useWeb, type LoiGoi } from "./kho";
@@ -18,7 +18,7 @@ export type Man = { tt: TrangThai; nd: NoiDung; luc: number };
 type Props = {
   de: string;
   /** Trang con thì có nút quay về. */
-  ve?: "/quan-tri" | "/quan-tri/mon";
+  ve?: "/quan-tri" | `/quan-tri/${LoaiMuc}`;
   children: (man: Man) => ReactNode;
   /** Thanh nút ở đáy màn hình. */
   nut?: (man: Man) => ReactNode;
@@ -43,11 +43,7 @@ export function KhungMan({ de, ve, children, nut }: Props) {
       <header data-mau="sau" className="bg-nen bien text-chu">
         <div className="mx-auto flex min-h-[76px] max-w-[760px] items-center gap-2 py-3">
           {ve && (
-            <LienKet
-              href={ve}
-              aria-label={ve === "/quan-tri" ? chu.veTongQuan : chu.mon.veDs}
-              className="nut-tron -ml-3"
-            >
+            <LienKet href={ve} aria-label={ve === "/quan-tri" ? chu.veTongQuan : chu.veDs} className="nut-tron -ml-3">
               <svg
                 viewBox="0 0 24 24"
                 className="size-6"

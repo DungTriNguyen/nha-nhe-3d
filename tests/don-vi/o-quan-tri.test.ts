@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { noiDungDangDung } from "@/data/noi-dung";
-import { monEnSchema, monSchema } from "@/domain/mon";
-import { noiDungSchema, type ThayDoi } from "@/domain/noi-dung";
+import { boEnSchema, boSchema, dipEnSchema, dipSchema, monEnSchema, monSchema } from "@/domain/mon";
+import { LOAI_MUC, noiDungSchema, type ThayDoi } from "@/domain/noi-dung";
 import { docO, giaTriO, hienLuc, hienThayDoi, khoaO, O_SHOP, raChu, tenCuaO } from "@/features/quan-tri/o-nhap";
 
 const o = (khoa: string) => O_SHOP.find((x) => khoaO(x) === khoa)!;
@@ -50,7 +50,7 @@ describe("ô trong trang Thông tin shop", () => {
   it("giá trị viết ra cho người đọc", () => {
     const hien = (khoa: string, cu: unknown, moi: unknown) => {
       const { tep, truong } = o(khoa);
-      return hienThayDoi({ tep, truong, cu, moi });
+      return hienThayDoi({ tep, truong, cu, moi }, noiDungDangDung());
     };
     expect(hien("lien-he.zalo", null, "https://zalo.me/0912345678")).toEqual({
       cu: ["để trống"],
@@ -67,30 +67,36 @@ describe("ô trong trang Thông tin shop", () => {
   });
 });
 
-describe("chỗ xem lại của món", () => {
+describe("chỗ xem lại của món, bộ quà, dịp", () => {
   const nd = noiDungDangDung();
-  const mon = nd.mon[0]!;
   const hien = (truong: string, cu: unknown, moi: unknown, tep: ThayDoi["tep"] = "mon") =>
-    hienThayDoi({ tep, muc: mon.slug, truong, cu, moi });
+    hienThayDoi({ tep, muc: "x", truong, cu, moi }, nd);
+  const LUAT = { mon: [monSchema, monEnSchema], bo: [boSchema, boEnSchema], dip: [dipSchema, dipEnSchema] } as const;
 
-  it("trường nào của món cũng có tên để đọc, kể cả bản tiếng Anh", () => {
-    for (const truong of Object.keys(monSchema.shape).filter((x) => x !== "capNhat"))
-      expect(tenCuaO({ tep: "mon", truong })).not.toContain("mon.");
-    for (const truong of Object.keys(monEnSchema.shape))
-      expect(tenCuaO({ tep: "en/mon", truong })).toMatch(/^[^.]+, tiếng Anh$/);
+  it.each(LOAI_MUC)("trường nào của %s cũng có tên để đọc, kể cả bản tiếng Anh", (loai) => {
+    const [vi, en] = LUAT[loai];
+    // Hai trường này do máy tự ghi lúc đăng.
+    for (const truong of Object.keys(vi.shape).filter((x) => !["capNhat", "boCu"].includes(x)))
+      expect(tenCuaO({ tep: loai, truong })).not.toContain(".");
+    for (const truong of Object.keys(en.shape))
+      expect(tenCuaO({ tep: `en/${loai}`, truong })).toMatch(/^[^.]+, tiếng Anh$/);
   });
-  it("viết ra chữ thường, không lộ kiểu dữ liệu", () => {
-    for (const [truong, x] of Object.entries(mon)) {
-      if (["slugCu", "thietKe"].includes(truong)) continue;
-      expect([truong, hien(truong, undefined, x).moi.join(" ")]).toEqual([
-        truong,
-        expect.not.stringMatching(/[{}[\]]/),
-      ]);
-    }
+  it.each(LOAI_MUC)("%s viết ra chữ thường, không lộ kiểu dữ liệu hay địa chỉ", (loai) => {
+    for (const x of nd[loai])
+      for (const [truong, gt] of Object.entries(x)) {
+        if (["slug", "slugCu", "capNhat", "boCu"].includes(truong)) continue;
+        const ra = hien(truong, undefined, gt, loai).moi;
+        expect([truong, ra.join(" ")]).toEqual([truong, expect.not.stringMatching(/[{}[\]]/)]);
+        expect([truong, ra.filter((y) => /^[a-z0-9]+(-[a-z0-9]+)+$/.test(y))]).toEqual([truong, []]);
+      }
+  });
+  it("đọc đúng giá trị của từng ô", () => {
     expect(hien("gia", 140_000, 99_000)).toEqual({ cu: ["140.000đ"], moi: ["99.000đ"] });
     expect(hien("kichThuocMm", [1, 2, 3], [4.5, 2, 3]).moi).toEqual(["4,5 × 2 × 3 mm"]);
     expect(hien("khac", { nhan: "Tên trên nắp", toiDa: 8 }, undefined).moi).toEqual(["để trống"]);
     expect(hien("khac", { nhan: "Name" }, { nhan: "Name on lid" }, "en/mon").moi).toEqual(["Name on lid"]);
+    expect(hien("hanDat", "2027-10-10", "2027-10-08", "dip")).toEqual({ cu: ["10/10/2027"], moi: ["08/10/2027"] });
+    expect(hien("boDau", undefined, "cho-me", "dip")).toEqual({ cu: ["để trống"], moi: ["Cho mẹ"] });
   });
   it("đoạn dài thì chỉ hiện dòng khác nhau, chỉ đổi thứ tự thì hiện đủ", () => {
     expect(hien("moTa", ["Một", "Hai"], ["Một", "Ba"])).toEqual({ cu: ["Hai"], moi: ["Ba"] });

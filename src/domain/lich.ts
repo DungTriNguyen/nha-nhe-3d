@@ -35,7 +35,8 @@ export function ngayGon(iso: string, nn: NgonNgu): string {
 export const ngayDu = (iso: string, nn: NgonNgu): string =>
   `${ngayGon(iso, nn)}${nn === "en" ? " " : "/"}${iso.slice(0, 4)}`;
 
-export type LichDip = { ngayLe?: string; moTu?: string; hanDat?: string };
+/** nhanTruoc: số ngày phải nhắn shop trước ngày sinh, chỉ có ở dịp quanh năm. */
+export type LichDip = { ngayLe?: string; moTu?: string; hanDat?: string; nhanTruoc?: number };
 export type TrangThaiDip = "quanh-nam" | "chua-mo" | "dang-nhan" | "het-han" | "da-qua";
 
 export function trangThaiDip(d: LichDip, luc: number): TrangThaiDip {
@@ -50,6 +51,8 @@ type CauLich = {
   dangNhan: (con: number, han: string) => string;
   hetHan: (con: number) => string;
   daQua: string;
+  coDinh: (tu: string, han: string) => string;
+  quanhNam: (so: number) => string;
 };
 const CAU: Record<NgonNgu, CauLich> = {
   vi: {
@@ -57,6 +60,8 @@ const CAU: Record<NgonNgu, CauLich> = {
     dangNhan: (con, han) => `Còn ${con} ngày, nhắn trước ${han}`,
     hetHan: (con) => (con === 0 ? "Hôm nay, đã hết hạn đặt" : `Còn ${con} ngày, đã hết hạn đặt`),
     daQua: "Đã qua, hẹn năm sau",
+    coDinh: (tu, han) => `Nhận đặt từ ${tu}, nhắn trước ${han}.`,
+    quanhNam: (so) => `Nhận đặt quanh năm, nhắn trước ngày sinh ${so} ngày.`,
   },
   en: {
     chuaMo: (tu) => `Orders open ${tu}`,
@@ -64,6 +69,8 @@ const CAU: Record<NgonNgu, CauLich> = {
     hetHan: (con) =>
       con === 0 ? "Today, orders are closed" : `${con} day${con === 1 ? "" : "s"} left, orders are closed`,
     daQua: "Over for this year",
+    coDinh: (tu, han) => `Orders open ${tu}, message us before ${han}.`,
+    quanhNam: (so) => `Orders open all year, message us ${so} day${so === 1 ? "" : "s"} before the birthday.`,
   },
 };
 
@@ -82,6 +89,22 @@ export function cauLich(d: LichDip, luc: number, nn: NgonNgu): string | null {
     case "da-qua":
       return CAU[nn].daQua;
   }
+}
+
+/** Câu không đổi theo ngày hôm nay, để nằm trong HTML dựng sẵn. */
+export function cauLichCoDinh(d: LichDip, nn: NgonNgu): string | null {
+  if (d.moTu && d.hanDat) return CAU[nn].coDinh(ngayGon(d.moTu, nn), ngayGon(d.hanDat, nn));
+  return d.nhanTruoc ? CAU[nn].quanhNam(d.nhanTruoc) : null;
+}
+
+const NGAY_TRONG_CAU: Record<NgonNgu, RegExp> = {
+  vi: /(?<![\d/])\d{1,2}\/\d{1,2}(?![\d/])/g,
+  en: new RegExp(`\\b\\d{1,2} (?:${THANG_ANH.join("|")})\\b`, "g"),
+};
+/** Ngày viết tay trong một câu mà không phải ngày lễ, ngày mở hay hạn đặt của dịp, có thể là ngày cũ bỏ quên. */
+export function ngayLechLich(cau: string, d: LichDip, nn: NgonNgu): string[] {
+  const dung = [d.ngayLe, d.moTu, d.hanDat].map((x) => x && ngayGon(x, nn));
+  return [...new Set(cau.match(NGAY_TRONG_CAU[nn]) ?? [])].filter((x) => !dung.includes(x));
 }
 
 /** Dịp đang nhận đứng trước, gần ngày đứng trước. Dịp quanh năm ở giữa, dịp đã qua ở cuối. */
@@ -106,8 +129,12 @@ export function xepDip<T extends LichDip & { thuTu: number }>(ds: readonly T[], 
 export const NGAY_TANG = ["tet", "valentine", "8-3", "20-10", "20-11"] as const;
 export type NgayTang = (typeof NGAY_TANG)[number];
 
-/** Nhắn shop trước ngày lễ chừng này ngày, gồm duyệt hình, in và giao. Tết nghỉ giao sớm nên lâu hơn. */
-export const NHAN_TRUOC_NGAY: Record<NgayTang | "sinh-nhat", number> = {
+export type NhanTruoc = Record<NgayTang | "sinh-nhat", number>;
+/**
+ * Nhắn shop trước ngày lễ chừng này ngày, gồm duyệt hình, in và giao. Tết nghỉ giao sớm nên lâu hơn.
+ * Dịp nào có trang riêng thì theo hạn đặt trong dip.json, xem nhanTruoc.
+ */
+export const NHAN_TRUOC_NGAY: NhanTruoc = {
   tet: 12,
   valentine: 8,
   "8-3": 8,
@@ -115,6 +142,19 @@ export const NHAN_TRUOC_NGAY: Record<NgayTang | "sinh-nhat", number> = {
   "20-11": 8,
   "sinh-nhat": 8,
 };
+
+/** Số ngày từ a tới b. */
+export const cachNgay = (a: string, b: string): number => soNgay(b) - soNgay(a);
+/** Hạn nhắn shop mà cả web dùng, để trang chủ và trang dịp không bao giờ ghi hai ngày khác nhau. */
+export const nhanTruoc = (ds: readonly (LichDip & { slug: string })[]): NhanTruoc => ({
+  ...NHAN_TRUOC_NGAY,
+  ...Object.fromEntries(
+    ds.flatMap((d) => {
+      const so = d.ngayLe && d.hanDat ? cachNgay(d.hanDat, d.ngayLe) : d.nhanTruoc;
+      return so ? [[d.slug, so]] : [];
+    }),
+  ),
+});
 
 const thanhIso = (so: number) => new Date(so * MOT_NGAY).toISOString().slice(0, 10);
 export const luiNgay = (iso: string, so: number): string => thanhIso(soNgay(iso) - so);
@@ -135,20 +175,20 @@ export function ngayCuaLe(le: NgayTang, nam: number): string {
 export type LeSapToi = { le: NgayTang; ngay: string; nhanTruoc: string };
 
 /** Các ngày lễ gần nhất còn kịp đặt, gần nhất đứng trước. */
-export function leSapToi(luc: number, so: number): LeSapToi[] {
+export function leSapToi(luc: number, so: number, truoc: NhanTruoc): LeSapToi[] {
   const nay = ngayHomNay(luc);
   const nam = Number(nay.slice(0, 4));
   return [nam, nam + 1]
     .flatMap((n) => NGAY_TANG.map((le) => ({ le, ngay: ngayCuaLe(le, n) })))
-    .map((x) => ({ ...x, nhanTruoc: luiNgay(x.ngay, NHAN_TRUOC_NGAY[x.le]) }))
+    .map((x) => ({ ...x, nhanTruoc: luiNgay(x.ngay, truoc[x.le]) }))
     .filter((x) => x.nhanTruoc >= nay)
     .sort((a, b) => (a.ngay < b.ngay ? -1 : 1))
     .slice(0, so);
 }
 
 /** Hạn nhắn shop của một ngày lễ, lần gần nhất còn kịp đặt. */
-export const hanNhanLe = (le: NgayTang, luc: number): string =>
-  leSapToi(luc, NGAY_TANG.length * 2).find((x) => x.le === le)!.nhanTruoc;
+export const hanNhanLe = (le: NgayTang, luc: number, truoc: NhanTruoc): string =>
+  leSapToi(luc, NGAY_TANG.length * 2, truoc).find((x) => x.le === le)!.nhanTruoc;
 
 /**
  * Qua ngày lễ thì tính sang lần kế tiếp, để trang dịp dùng mãi mà không phải sửa ngày mỗi năm. Ngày mở và hạn đặt
@@ -160,7 +200,7 @@ export function dipKyToi<T extends LichDip & { slug: string }>(d: T, luc: number
   if (!le || !d.ngayLe || !d.moTu || !d.hanDat || d.ngayLe >= nay) return d;
   const nam = Number(nay.slice(0, 4));
   const ngayLe = [nam, nam + 1].map((n) => ngayCuaLe(le, n)).find((x) => x >= nay)!;
-  const cach = (iso: string) => soNgay(d.ngayLe!) - soNgay(iso);
+  const cach = (iso: string) => cachNgay(iso, d.ngayLe!);
   return { ...d, ngayLe, moTu: luiNgay(ngayLe, cach(d.moTu)), hanDat: luiNgay(ngayLe, cach(d.hanDat)) };
 }
 

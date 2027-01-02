@@ -1,11 +1,14 @@
 import { z } from "zod";
 import { ANH_TOI_DA, anhTaiTrong, khoaAnh, laAnhTai, loaiAnhTai, maTep, tenAnhTai } from "@/domain/anh-tai";
 import {
+  ghiBoCu,
   KHOA_BAN_DANG,
+  loaiCua,
   noiDungSchema,
   soSanh,
   TEP_QUAN_TRI,
   type BanDang,
+  type LoaiMuc,
   type LoiQuanTri,
   type NgaySua,
   type NoiDung,
@@ -185,9 +188,16 @@ const VIEC: Record<string, Viec> = {
     const luc = new Date();
     const hom = ngayVn(luc.getTime());
     const doi = soSanh(cu.noiDung, sua).map(({ tep, muc, truong }) => ({ tep, ...(muc && { muc }), truong }));
-    // Sitemap báo ngày sửa của từng món, sửa bản tiếng Anh cũng tính.
-    const monDoi = new Set(doi.map((d) => d.muc));
-    const noiDung = { ...sua, mon: sua.mon.map((m) => (monDoi.has(m.slug) ? { ...m, capNhat: hom } : m)) };
+    // Sitemap báo ngày sửa của từng trang, sửa bản tiếng Anh cũng tính.
+    const mucDoi = new Set(doi.map((d) => `${loaiCua(d.tep)}/${d.muc}`));
+    const ghiNgay = <T extends { slug: string; capNhat: string }>(loai: LoaiMuc, ds: T[]) =>
+      ds.map((x) => (mucDoi.has(`${loai}/${x.slug}`) ? { ...x, capNhat: hom } : x));
+    const noiDung = {
+      ...sua,
+      mon: ghiNgay("mon", ghiBoCu(cu.noiDung, sua)),
+      bo: ghiNgay("bo", sua.bo),
+      dip: ghiNgay("dip", sua.dip),
+    };
     const moi = {
       luc: luc.toISOString(),
       sua: { ...cu.sua, ...Object.fromEntries(doi.map((d) => [d.tep, hom])) },
@@ -213,7 +223,9 @@ const VIEC: Record<string, Viec> = {
     const { so } = await docThan(req, z.object({ so: z.number().int() }));
     const [cu, moi, nhap] = await Promise.all([banSo(env.DB, so), dangDung(env), dsNhap(env.DB)]);
     if (!cu) throw new Loi(404, { loi: "khong-thay" });
-    const khac = new Set(soSanh(moi.noiDung, cu.noiDung).map((d) => d.tep));
+    const khac = new Set(
+      TEP_QUAN_TRI.filter((tep) => soSanh(moi.noiDung, cu.noiDung[tep] ? { [tep]: cu.noiDung[tep] } : {}).length),
+    );
     const ds = TEP_QUAN_TRI.map((tep) => ({
       tep,
       noiDung: khac.has(tep) ? cu.noiDung[tep]! : null,

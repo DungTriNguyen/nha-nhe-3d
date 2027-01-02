@@ -1,17 +1,21 @@
 import { readFileSync } from "node:fs";
 import { duongTheo, NGON_NGU } from "../src/domain/ngon-ngu";
 
-/** Địa chỉ cũ ghi ở slugCu trong dữ liệu, chuyển hướng vĩnh viễn sang địa chỉ mới, ở cả hai ngôn ngữ. */
-type CoSlug = { slug: string; slugCu?: string[] };
+type CoSlug = { slug: string; slugCu?: string[]; boCu?: string };
+type Chuyen = { source: string; destination: string; permanent: boolean };
 
-export function diaChiCu(goc = "src/content"): { source: string; destination: string; permanent: true }[] {
+/**
+ * Địa chỉ cũ ghi ở slugCu chuyển hẳn sang địa chỉ mới. Món thôi bán thì chuyển tạm về bộ từng có nó, vì có thể bán
+ * lại (ADR-010). Cả hai ngôn ngữ đều có.
+ */
+export function diaChiCu(goc = "src/content"): Chuyen[] {
   const doc = (tep: string) => JSON.parse(readFileSync(`${goc}/${tep}`, "utf8")) as CoSlug[];
   const cua = (ds: CoSlug[], duong: string) =>
     ds.flatMap((x) =>
-      (x.slugCu ?? []).map((cu) => ({
+      [...(x.boCu ? [x.slug] : []), ...(x.slugCu ?? [])].map((cu) => ({
         source: `${duong}/${cu}`,
-        destination: `${duong}/${x.slug}`,
-        permanent: true as const,
+        destination: x.boCu ? `/qua/${x.boCu}` : `${duong}/${x.slug}`,
+        permanent: !x.boCu,
       })),
     );
   return [...cua(doc("mon.json"), "/mon"), ...cua(doc("bo.json"), "/qua"), ...cua(doc("dip.json"), "/dip")].flatMap(

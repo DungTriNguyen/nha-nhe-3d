@@ -1,40 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { soSanh, type LanDang, type NoiDung, type ThayDoi, type TrangThai } from "@/domain/noi-dung";
+import type { Mon } from "@/domain/mon";
+import { CA_MUC, loaiCua, soSanh, type LanDang, type NoiDung, type ThayDoi, type TrangThai } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
-import { AnhNho, type BangAnhNho } from "./anh-nho";
-import { dangWeb, laLoi, layLai, useSoan, type LoiGoi, type Soan } from "./kho";
+import { AnhDaiDien, AnhNho, type BangAnhNho } from "./anh-nho";
+import { dangWeb, laLoi, layLai, useSoan, type LoiGoi } from "./kho";
 import { BaoLoi, KhungMan } from "./khung-man";
-import { O_HAI_TIENG } from "./mon-form";
-import { anhCua, DAU_SHOP, dauMon, hienLuc, hienThayDoi, tenCuaO } from "./o-nhap";
+import { boCoMon, noiChuaGiu, noiCua, noiXemThu } from "./muc";
+import { anhCua, hienLuc, hienThayDoi, tenCuaO } from "./o-nhap";
 import { TinhTrang } from "./tinh-trang";
 
 const t = chu.xemLai;
 
-/** Nơi sửa một chỗ: trang Thông tin shop, hoặc trang của món. */
-type Noi = { href: string; ten: string };
-const noiCua = (nd: NoiDung, muc?: string): Noi =>
-  muc
-    ? { href: `/quan-tri/mon/sua?m=${muc}`, ten: nd.mon.find((m) => m.slug === muc)?.ten ?? muc }
-    : { href: "/quan-tri/thong-tin-shop", ten: chu.shop.de };
+const noiCuaLoai = (d: Pick<ThayDoi, "tep" | "muc">) => `${loaiCua(d.tep) ?? "shop"}/${d.muc ?? ""}`;
 
 /** Gom các chỗ đã sửa theo nơi sửa, giữ thứ tự. */
-function gomNhom(doi: readonly ThayDoi[]): [string | undefined, ThayDoi[]][] {
-  const nhom = new Map<string | undefined, ThayDoi[]>();
-  for (const d of doi) nhom.set(d.muc, [...(nhom.get(d.muc) ?? []), d]);
-  return [...nhom];
+function gomNhom(doi: readonly ThayDoi[]): ThayDoi[][] {
+  const nhom = new Map<string, ThayDoi[]>();
+  for (const d of doi) nhom.set(noiCuaLoai(d), [...(nhom.get(noiCuaLoai(d)) ?? []), d]);
+  return [...nhom.values()];
 }
-
-/** Những nơi còn chữ gõ dở chưa giữ nháp. */
-const noiChuaGiu = (soan: Soan, nd: NoiDung): Noi[] => {
-  const khoa = Object.keys(soan);
-  return [
-    ...(khoa.some((k) => k.startsWith(DAU_SHOP)) ? [noiCua(nd)] : []),
-    ...nd.mon.filter((m) => khoa.some((k) => k.startsWith(dauMon(m.slug)))).map((m) => noiCua(nd, m.slug)),
-  ];
-};
 
 export function XemLai({ bang }: { bang: BangAnhNho }) {
   const soan = useSoan();
@@ -75,22 +62,25 @@ export function XemLai({ bang }: { bang: BangAnhNho }) {
                 {doi.length ? t.nCho(doi.length) : t.khongCo}
               </h2>
               {doi.length === 0 && <p className="text-phu">{t.khongCoTa}</p>}
-              {gomNhom(doi).map(([muc, ds]) => {
-                const noi = noiCua(nd, muc);
+              {gomNhom(doi).map((ds) => {
+                const noi = noiCua(nd, ds[0]!);
+                const { tep, muc } = ds[0]!;
+                const loai = loaiCua(tep);
+                // Món ngoài bộ chưa có trang, mục vừa bỏ thì không còn gì để mở.
+                const con = !loai || nd[loai].some((x) => x.slug === muc);
+                const coTrang = loai && muc && con && (loai !== "mon" || boCoMon(nd, muc).length > 0);
                 return (
                   <section key={noi.href} aria-label={noi.ten} className="grid gap-2">
                     <div className="flex items-baseline justify-between gap-4">
                       <h3 className="text-[1.25rem]">{noi.ten}</h3>
                       <div className="flex flex-none gap-5">
-                        {muc && (
-                          <LienChu href={`/quan-tri/xem-thu?trang=/mon/${muc}`} ten={chu.xemThu.de} cua={noi.ten} />
-                        )}
-                        <LienChu href={noi.href} ten={t.suaTiep} cua={noi.ten} />
+                        {coTrang && <LienChu href={noiXemThu(loai, muc)} ten={chu.xemThu.de} cua={noi.ten} />}
+                        {con && <LienChu href={noi.href} ten={t.suaTiep} cua={noi.ten} />}
                       </div>
                     </div>
                     <ul className="grid gap-3">
                       {ds.map((d) => (
-                        <ChoSua key={`${d.tep}.${d.truong}`} d={d} ds={ds} bang={bang} />
+                        <ChoSua key={`${d.tep}.${d.truong}`} d={d} ds={ds} nd={nd} bang={bang} />
                       ))}
                     </ul>
                   </section>
@@ -143,12 +133,17 @@ const LienChu = ({ href, ten, cua }: { href: string; ten: string; cua: string })
 );
 
 /** Một chỗ đã sửa: cũ gạch ngang, mới in đậm. Chữ dài thì mỗi bên một khối, ảnh thì kèm ảnh nhỏ. */
-function ChoSua({ d, ds, bang }: { d: ThayDoi; ds: readonly ThayDoi[]; bang: BangAnhNho }) {
-  const { cu, moi } = hienThayDoi(d);
+function ChoSua({ d, ds, nd, bang }: { d: ThayDoi; ds: readonly ThayDoi[]; nd: NoiDung; bang: BangAnhNho }) {
+  if (d.truong === CA_MUC) return <CaMuc d={d} nd={nd} bang={bang} />;
+  const { cu, moi } = hienThayDoi(d, nd);
   const ngan = [...cu, ...moi].length <= 2 && [...cu, ...moi].join("").length < 70;
-  // Món có câu tiếng Anh đi kèm mà câu đó chưa đổi thì nhắc, lỡ quên.
-  const coAnh = d.tep === "mon" && O_HAI_TIENG.has(d.truong);
-  const quenAnh = coAnh && !ds.some((x) => x.tep === "en/mon" && x.truong === d.truong);
+  // Câu này có bản tiếng Anh mà bản đó chưa đổi thì nhắc, lỡ quên.
+  const loai = loaiCua(d.tep);
+  const coAnh =
+    loai === d.tep &&
+    !["khac", "anh", "hinh"].includes(d.truong) &&
+    d.truong in ((nd[`en/${loai}`][d.muc ?? ""] as object | undefined) ?? {});
+  const quenAnh = coAnh && !ds.some((x) => x.tep !== d.tep && x.truong === d.truong);
   const anhBen = (x: unknown) =>
     anhCua(d, x).map((tep) => <AnhNho key={tep} bang={bang} tep={tep} className="size-16" />);
   const trong = d.cu === null || d.cu === undefined;
@@ -193,10 +188,26 @@ function ChoSua({ d, ds, bang }: { d: ThayDoi; ds: readonly ThayDoi[]; bang: Ban
   );
 }
 
-/** Món thì gọi theo tên món, thông tin shop thì gọi theo tên ô. */
+/** Cả một món vừa thêm, hoặc không còn nữa vì quay lại bản cũ. */
+function CaMuc({ d, nd, bang }: { d: ThayDoi; nd: NoiDung; bang: BangAnhNho }) {
+  const mon = (d.moi ?? d.cu) as Mon;
+  return (
+    <li className="the-o grid-cols-[auto_minmax(0,1fr)] gap-x-4">
+      {d.tep === "mon" && <AnhDaiDien bang={bang} mon={mon} className="size-16" />}
+      <div>
+        <h4 className="font-b text-[1.0625rem] font-bold">{d.moi ? t.mucMoi : t.mucBo}</h4>
+        {Boolean(d.moi) && d.tep === "mon" && !boCoMon(nd, mon.slug).length && (
+          <p className="text-phu">{chu.mon.chuaCoBoTa}</p>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/** Món, bộ, dịp thì gọi theo tên, thông tin shop thì gọi theo tên ô. */
 function tenLan({ doi }: LanDang, nd: NoiDung): string {
   if (!doi.length) return t.banGoc;
-  const ten = [...new Set(doi.map((d) => (d.muc ? noiCua(nd, d.muc).ten : tenCuaO(d))))];
+  const ten = [...new Set(doi.map((d) => (d.muc ? noiCua(nd, d).ten : tenCuaO(d))))];
   return t.sua(ten.slice(0, 2).join(", ")) + (ten.length > 2 ? t.vaKhac(ten.length - 2) : "");
 }
 

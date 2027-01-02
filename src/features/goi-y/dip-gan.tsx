@@ -9,8 +9,8 @@ import {
   luiNgay,
   ngayGon,
   ngayHomNay,
-  NHAN_TRUOC_NGAY,
   type LeSapToi,
+  type NhanTruoc,
 } from "@/domain/lich";
 import { useQua, useTenHien } from "@/features/chon-qua";
 import { ToLich, ToLichTrong } from "@/features/dip";
@@ -20,15 +20,15 @@ import { LienKet } from "@/shared/ui/lien-ket";
 import { doiCau } from "./kho";
 
 /** Ba ngày lễ gần nhất còn kịp đặt, thêm một tờ sinh nhật tự chọn ngày. coTrang: các dịp đã có trang riêng. */
-export function DipGan({ lucDung, coTrang }: { lucDung: number; coTrang: string[] }) {
+export function DipGan({ lucDung, truoc, coTrang }: { lucDung: number; truoc: NhanTruoc; coTrang: string[] }) {
   const luc = useLuc();
   return (
     <ul className="lich">
-      {leSapToi(luc ?? lucDung, 3).map((x) => (
+      {leSapToi(luc ?? lucDung, 3, truoc).map((x) => (
         <TheLe key={x.le} x={x} luc={luc} coTrang={coTrang.includes(x.le)} />
       ))}
       <li className="to">
-        <NoiDungSinhNhat luc={luc ?? lucDung} coTrang={coTrang.includes("sinh-nhat")} />
+        <NoiDungSinhNhat luc={luc ?? lucDung} truoc={truoc["sinh-nhat"]} coTrang={coTrang.includes("sinh-nhat")} />
       </li>
     </ul>
   );
@@ -73,23 +73,25 @@ function HanNhan({ han, luc }: { han: string; luc: number | null }) {
 }
 
 /** Tờ sinh nhật đứng riêng, ở đầu trang dịp sinh nhật. */
-export function ToSinhNhat({ lucDung }: { lucDung: number }) {
+export function ToSinhNhat({ lucDung, truoc }: { lucDung: number; truoc: number }) {
   return (
     <div className="to gap-y-1.5 [&>.to-lich]:rotate-2">
-      <NoiDungSinhNhat luc={useLuc() ?? lucDung} cap="h2" />
+      <NoiDungSinhNhat luc={useLuc() ?? lucDung} truoc={truoc} cap="h2" />
     </div>
   );
 }
 
-/** Ngày sinh nhật dùng chung với ô "Cần trước ngày", chỉ nằm trên máy khách (AGENTS.md). */
-function NoiDungSinhNhat({ luc, coTrang, cap: Cap = "h3" }: { luc: number; coTrang?: boolean; cap?: "h2" | "h3" }) {
+type PropsSinhNhat = { luc: number; truoc: number; coTrang?: boolean; cap?: "h2" | "h3" };
+
+/** Ngày sinh nhật dùng chung với ô "Cần trước ngày", chỉ nằm trên máy khách (AGENTS.md). truoc: nhắn shop trước mấy ngày. */
+function NoiDungSinhNhat({ luc, truoc, coTrang, cap: Cap = "h3" }: PropsSinhNhat) {
   const t = useChu().lich;
   const nn = useNn();
   const id = useId();
   const { qua, rieng, doiRieng } = useQua();
   const ten = useTenHien();
   const ngay = /^\d{4}-\d{2}-\d{2}$/.test(rieng.ngay) ? rieng.ngay : null;
-  const han = ngay && luiNgay(ngay, NHAN_TRUOC_NGAY["sinh-nhat"]);
+  const han = ngay && luiNgay(ngay, truoc);
   let duoi: ReactNode = t.luuMay;
   if (ngay && conBaoNhieuNgay(ngay, luc) < 0) duoi = t.qua;
   else if (han && conBaoNhieuNgay(han, luc) < 0) duoi = t.gap;

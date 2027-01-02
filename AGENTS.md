@@ -6,7 +6,7 @@ Trả lời chủ shop bằng tiếng Việt. Kế hoạch nằm ở `tai-lieu/k
 - **Repo công khai:** không để kế hoạch, giá vốn, lợi nhuận, nhà cung cấp, thông tin khách và người nhận quà, khóa bí mật.
 - Không bịa đánh giá, số đã bán, chứng nhận, thông số. Dữ liệu mẫu gắn `demo: true`, số đo chưa đo thật gắn `soDoTam: true`.
 - **Shop chỉ bán đồ in 3D** (ADR-005). Không thêm giấy gói, nơ, thẻ giấy hay thiệp vào web.
-- **Chỉ bán theo bộ ba món** (ADR-007). Không thêm nút mua lẻ, không hiện giá riêng của từng món.
+- **Chỉ bán theo bộ ba món** (ADR-007). Không thêm nút mua lẻ, không hiện giá riêng của từng món. Món nằm ngoài mọi bộ thì không có trên web (ADR-010).
 - **Ngày cần, gửi thẳng cho ai, danh sách tên** ở trang đặt số lượng chỉ nằm trên máy khách và trong tin nhắn. Không đưa vào link, mã đối chiếu, hay gửi lên máy chủ.
 - **Giao diện theo bộ nhận diện** (ADR-006): hoa văn in tên, ô màu, thẻ giá treo, tờ lịch bloc. Không chép bố cục hay ảnh từ web khác của chủ shop.
 - Không hỏi số điện thoại, địa chỉ người nhận trên web.
@@ -29,13 +29,14 @@ src/app → src/data → src/content/*.json
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. `chon-qua.ts` giữ luật chọn quà. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống.
 - **Tệp do trang quản trị giữ** là `TEP_QUAN_TRI` ở `domain/noi-dung.ts`. Sau lần đăng đầu tiên, sửa các tệp này trong `content/` không còn tác dụng. Thêm trường thì cho giá trị mặc định, vì build đọc lại bản đã đăng bằng kiểu mới. `content/ban-chay.json` do máy dựng web ghi, trong repo luôn là số 0.
+- **Hạn đặt** chỉ nằm ở `dip.json`, không ghi lại ngày ở chỗ khác. Tên mẫu mới của bộ thì `scripts/hoa-van.ts --thieu` tự vẽ hoa văn trước mỗi lần build.
 - **Ảnh tải lên** (ADR-009) tên bắt đầu bằng `tai-`, ảnh gốc ở R2, máy dựng web làm các cỡ. Không commit `public/anh/tai-*`.
 - `data/quan-tri/`: đăng nhập, bản nháp, đăng. `data/noi-dung.ts`: nội dung đang dùng. Cách cài và thử: `docs/trang-quan-tri.md`.
 - Chính sách ở `content/chinh-sach.json`, người bán ở `content/nguoi-ban.json`. Dòng chủ shop chưa chốt gắn `choDuyet: true`, trang hiện nhãn "Đề xuất". Còn dòng nào hoặc còn thiếu tên, địa chỉ, mã số thuế thì không bỏ `demo` ở `dieu-khoan.json` được. Sửa trang nào thì sửa `capNhat` trong `trang-thong-tin.ts`.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `chon-qua` là phần gõ tên, hoa văn và chọn bộ, `goi-y` là tờ lịch dịp gần nhất và câu chọn quà, `dip` là tờ lịch, `so-luong` là phần dán danh sách tên, `nhan-tin` là hộp thoại nhắn shop, `quan-tri` là các màn hình quản trị.
 - `shared/config/`: câu chữ, tên các kênh nhắn, thương hiệu. Không viết câu chữ thẳng trong giao diện.
 - Trang quản trị ở `src/app/(quan-tri)/`, chỉ tiếng Việt, chữ ở `shared/config/chu-quan-tri.ts` và gọi thẳng, không qua `useChu()`.
-- **Bản xem thử** dùng lại `than-mon.tsx`, `than-bo.tsx`, `than-web.tsx` của trang khách và chạy trong trình duyệt. Sửa trang món hay trang bộ thì sửa ở đó, không đọc dữ liệu hay dùng API chỉ có ở máy chủ trong các tệp này.
+- **Bản xem thử** dùng lại `than-mon.tsx`, `than-bo.tsx`, `than-dip.tsx`, `than-web.tsx` của trang khách và chạy trong trình duyệt. Sửa trang món, trang bộ hay trang dịp thì sửa ở đó, không đọc dữ liệu hay dùng API chỉ có ở máy chủ trong các tệp này.
 - **Hai ngôn ngữ** (ADR-004): trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai. Sửa chữ tiếng Việt thì sửa luôn `src/content/en/*.json`, `src/shared/config/*.en.ts`.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`, không nạp `chu-theo.ts` vì sẽ kéo theo chữ của cả hai ngôn ngữ.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.

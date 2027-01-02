@@ -2,7 +2,7 @@
 
 import { dinhDangTien } from "@/domain/gia";
 import { DIP_CAU, goiY, NGUOI_NHAN, type NguoiNhan } from "@/domain/goi-y";
-import { conBaoNhieuNgay, hanNhanLe, ngayGon, NGAY_TANG } from "@/domain/lich";
+import { conBaoNhieuNgay, hanNhanLe, ngayGon, NGAY_TANG, type NhanTruoc } from "@/domain/lich";
 import { useQua } from "@/features/chon-qua";
 import type { Khung } from "@/shared/lib/co-anh";
 import { useLuc } from "@/shared/lib/dung-trinh-duyet";
@@ -19,16 +19,16 @@ const O_GOI: Khung = [
 ];
 
 /** Một câu hai chỗ trống: tặng ai thì ra bộ quà, nhân dịp gì thì ra hạn nhắn shop. */
-export function CauChon({ lucDung }: { lucDung: number }) {
+export function CauChon({ lucDung, truoc }: { lucDung: number; truoc: NhanTruoc }) {
   const chu = useChu();
   const t = chu.cau;
   const nn = useNn();
-  const cau = useCau(lucDung);
+  const cau = useCau(lucDung, truoc);
   const { ds, dsBo, qua, doiTen } = useQua();
   const bo = goiY(dsBo, cau.ai);
   const luc = useLuc();
   const le = NGAY_TANG.find((x) => x === cau.dip);
-  const han = le && hanNhanLe(le, luc ?? lucDung);
+  const han = le && hanNhanLe(le, luc ?? lucDung, truoc);
 
   const doiAi = (ai: NguoiNhan) => {
     doiCau({ ai });

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { CauChon, DipCau } from "@/domain/goi-y";
-import { leSapToi } from "@/domain/lich";
+import { leSapToi, type NhanTruoc } from "@/domain/lich";
 import { useLuc } from "@/shared/lib/dung-trinh-duyet";
 import { taoKhoNho } from "@/shared/lib/kho-nho";
 
@@ -14,8 +14,8 @@ const kho = taoKhoNho<Cau>(() => DAU);
 export const doiCau = (sua: Partial<Cau>) => kho.ghi({ ...kho.doc(), ...sua });
 
 /** lucDung: giờ lúc dựng trang, dùng cho tới khi trình duyệt biết giờ thật. */
-export function useCau(lucDung: number): CauChon {
+export function useCau(lucDung: number, truoc: NhanTruoc): CauChon {
   const cau = useSyncExternalStore(kho.nghe, kho.doc, () => DAU);
   const luc = useLuc() ?? lucDung;
-  return { ...cau, dip: cau.dip ?? leSapToi(luc, 1)[0]!.le };
+  return { ...cau, dip: cau.dip ?? leSapToi(luc, 1, truoc)[0]!.le };
 }

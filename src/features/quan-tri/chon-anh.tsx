@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
 import { laAnhTai } from "@/domain/anh-tai";
-import { CANH, MAU_O } from "@/domain/mon";
+import { CANH } from "@/domain/mon";
 import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 import { AnhNho, type BangAnhNho } from "./anh-nho";
 import { guiAnh, laLoi, type LoiGoi } from "./kho";
 import { BaoLoi } from "./khung-man";
-import { docAnh, docHinh, ghiAnh, ghiHinh, type AnhForm, type ChuForm, type HinhForm } from "./mon-form";
-import { O, OChon } from "./o";
+import type { ChuForm } from "./form-chung";
+import { docAnh, docHinh, ghiAnh, ghiHinh, type AnhForm, type HinhForm } from "./mon-form";
+import { NutChu, O, OChon, OMau } from "./o";
 import { veLaiAnh } from "./ve-lai-anh";
 
 const t = chuQuanTri.mon;
@@ -205,17 +206,6 @@ export function DsAnh({ f, saiO, go, roi, bang }: Props) {
   );
 }
 
-const NutChu = ({ ten, cua, bam }: { ten: string; cua?: string; bam: () => void }) => (
-  <button
-    type="button"
-    aria-label={cua && `${ten}, ${cua}`}
-    className="min-h-11 font-semibold text-diem underline underline-offset-4"
-    onClick={bam}
-  >
-    {ten}
-  </button>
-);
-
 /** Ảnh tách nền đứng trên ô màu. Món chưa có thì web dùng ảnh chụp đầu tiên. */
 export function AnhTachNen({ f, saiO, go, roi, bang }: Props) {
   const h = docHinh(f);
@@ -236,24 +226,7 @@ export function AnhTachNen({ f, saiO, go, roi, bang }: Props) {
             {!laAnhTai(h.tep) && <LoaiAnh id="hinh" anh={h} doi={doi} />}
           </div>
           {laAnhTai(h.tep) && <LoaiAnh id="hinh" anh={h} doi={doi} />}
-          <fieldset>
-            <legend className="mb-2 font-semibold">{t.mau}</legend>
-            <div className="flex flex-wrap gap-x-4 gap-y-1">
-              {MAU_O.map((m) => (
-                <label key={m} className="inline-flex min-h-11 items-center gap-2">
-                  <input
-                    type="radio"
-                    name="mau-o"
-                    className="size-5 accent-(--nhan)"
-                    checked={h.mau === m}
-                    onChange={() => doi({ mau: m })}
-                  />
-                  <span data-g={m} className="size-6 rounded-full border border-ke-dam bg-(--n)" aria-hidden />
-                  {t.tenMau[m]}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <OMau ten={t.mau} chon={h.mau} doi={(mau) => doi({ mau })} />
           <OChon id="hinh.canh" ten={t.canh} chon={h.canh} ds={CANH} tenCua={t.tenCanh} doi={(canh) => doi({ canh })} />
           <LoiTa khoa="hinh" anh={h} doi={doi} saiO={saiO} roi={roi} />
         </>
