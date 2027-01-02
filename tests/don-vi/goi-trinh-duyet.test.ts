@@ -23,8 +23,19 @@ function keoTheo(dau: string): Map<string, string> {
   return thay;
 }
 
+const chayTrinhDuyet = TEP.filter((x) => /^"use client"/.test(readFileSync(x, "utf8")));
+
+describe("phần gửi xuống trình duyệt của trang quản trị", () => {
+  it("không kéo theo nội dung trong content, vì tệp .js thì ai cũng tải được, kể cả món chưa bán", () => {
+    const tep = new Set(chayTrinhDuyet.filter((x) => QUAN_TRI.test(x)).flatMap((x) => [...keoTheo(x).keys()]));
+    expect(tep).toContain("src/data/noi-dung-sua.ts");
+    const noiDung = [...tep].flatMap((x) => readFileSync(x, "utf8").match(/@\/content\/[\w/-]+/g) ?? []);
+    expect(new Set(noiDung)).toEqual(new Set(["@/content/anh", "@/content/hoa-van"]));
+  });
+});
+
 describe("phần gửi xuống trình duyệt của khách", () => {
-  const khach = TEP.filter((x) => !QUAN_TRI.test(x) && /^"use client"/.test(readFileSync(x, "utf8")));
+  const khach = chayTrinhDuyet.filter((x) => !QUAN_TRI.test(x));
   it("đọc đúng các dòng import", () => {
     expect(khach.length).toBeGreaterThan(20);
     expect(nap("src/app/_khung/than-web.tsx")).toContain("src/shared/config/chu-theo.ts");

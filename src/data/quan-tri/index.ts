@@ -14,7 +14,8 @@ import {
   type NoiDung,
   type TrangThai,
 } from "@/domain/noi-dung";
-import { banChay, kiemNoiDung, noiDungDangDung } from "../noi-dung";
+import { banChay, noiDungDangDung } from "../noi-dung";
+import { kiemNoiDung } from "../noi-dung-sua";
 import { goiYCaiDat, nguoiDangNhap } from "./dang-nhap";
 import { banMoiNhat, banSo, dsLanDang, dsNhap, ghiBanDang, luuNhap, taoBang, type LuuNhap } from "./kho";
 import type { MoiTruong } from "./moi-truong";
@@ -197,6 +198,7 @@ const VIEC: Record<string, Viec> = {
       mon: ghiNgay("mon", ghiBoCu(cu.noiDung, sua)),
       bo: ghiNgay("bo", sua.bo),
       dip: ghiNgay("dip", sua.dip),
+      trang: ghiNgay("trang", sua.trang),
     };
     const moi = {
       luc: luc.toISOString(),

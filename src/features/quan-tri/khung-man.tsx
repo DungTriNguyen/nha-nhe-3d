@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import type { LoaiMuc, NoiDung, TrangThai } from "@/domain/noi-dung";
+import type { NoiDung, TrangThai } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { taiWeb, useWeb, type LoiGoi } from "./kho";
+import type { NoiDs } from "./muc";
 import { ghepNhap } from "./o-nhap";
 
 const MOI_15_GIAY = 15_000;
@@ -18,7 +19,7 @@ export type Man = { tt: TrangThai; nd: NoiDung; luc: number };
 type Props = {
   de: string;
   /** Trang con thì có nút quay về. */
-  ve?: "/quan-tri" | `/quan-tri/${LoaiMuc}`;
+  ve?: "/quan-tri" | NoiDs;
   children: (man: Man) => ReactNode;
   /** Thanh nút ở đáy màn hình. */
   nut?: (man: Man) => ReactNode;

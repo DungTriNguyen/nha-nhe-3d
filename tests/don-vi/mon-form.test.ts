@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { kiemNoiDung, noiDungDangDung } from "@/data/noi-dung";
+import { noiDungDangDung } from "@/data/noi-dung";
+import { kiemNoiDung } from "@/data/noi-dung-sua";
 import type { NoiDung } from "@/domain/noi-dung";
 import type { ChuForm } from "@/features/quan-tri/form-chung";
 import { docAnh, docHinh, docMon, FORM_MON_MOI, ghiAnh, ghiHinh, raMon } from "@/features/quan-tri/mon-form";
@@ -103,7 +104,7 @@ describe("biểu mẫu sửa món", () => {
   });
   it("chỉ thành món thật khi đủ ảnh thật, ngày in thử, số đo thật", () => {
     expect(sua({ that: "1" }).sai).toEqual({
-      that: "Còn thiếu ảnh món shop in, thay ảnh mượn, ngày in thử, số đo thật.",
+      that: "Còn phải chụp ảnh món shop in, thay hết ảnh mượn, ghi ngày in thử, nhập số đo thật.",
     });
     const { song: s, sai } = sua({
       that: "1",

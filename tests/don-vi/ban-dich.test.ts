@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import chinhSachVi from "@/content/chinh-sach.json";
 import { getKho } from "@/data";
 import { ghepBanDich } from "@/data/ban-dich";
 import { kyTuKhongKhacDuoc } from "@/domain/chu-khac";
 import { TEN_TOI_DA } from "@/domain/chon-qua";
+import { TEN_TRANG } from "@/domain/trang";
 import { chuVi } from "@/shared/config/chu-giao-dien";
 import { chuEn } from "@/shared/config/chu-giao-dien.en";
 import { chuTrangEn } from "@/shared/config/chu-trang.en";
-import { chuTrangTin, DS_TRANG } from "@/shared/config/trang-thong-tin";
+import { DS_TRANG, tenTrang } from "@/shared/config/trang-thong-tin";
 
 const VIET = /[ăâđêôơưĂÂĐÊÔƠƯ\u1ea0-\u1ef9ĩũĨŨ]/;
 /** Mọi chuỗi trong một khối, hàm thì gọi thử với tham số bất kỳ. */
@@ -53,12 +53,12 @@ describe("bản tiếng Anh đang dùng", () => {
       bo: await k.dsBo(),
       dip: await k.dsDip(),
       hoi: await k.hoiDap(),
-      chinhSach: await Promise.all(chinhSachVi.map((c) => k.chinhSach(c.slug))),
+      trang: await Promise.all(TEN_TRANG.map(k.trang)),
     };
     expect(cacChu(nd, /\.(tenMau$|tacGia|thietKe)/).filter(([, x]) => VIET.test(x))).toEqual([]);
   });
   it("chữ giao diện không sót tiếng Việt, trừ tên nút đổi sang tiếng Việt", () => {
-    const tin = Object.fromEntries(DS_TRANG.map((t) => [t, chuTrangTin(t, "en")]));
+    const tin = Object.fromEntries(DS_TRANG.map((t) => [t, tenTrang(t, "en")]));
     for (const x of [chuEn, chuTrangEn, tin])
       expect(cacChu(x, /doiNgonNgu/).filter(([, c]) => VIET.test(c))).toEqual([]);
   });

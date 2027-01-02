@@ -63,6 +63,16 @@ export function useBieuMau({ dau, ra, doc, boVe, cuaMinh, kiem }: MauSua, cauDau
       datBao({});
     },
 
+    /** Lưu thẳng, không qua các ô, ví dụ xóa cả mục. Trả về true khi đã lưu xong. */
+    async luuThang(nd: NoiDung, ds: TepSua[]): Promise<boolean> {
+      datBan(true);
+      const kq = await luu(nd, ds);
+      if (laLoi(kq)) datBao({ loi: kq });
+      else ghiSoan(boHet);
+      datBan(false);
+      return !laLoi(kq);
+    },
+
     /** Trả về true khi đã lưu xong. */
     async giu(nd: NoiDung): Promise<boolean> {
       const { ds, sai } = doc(nd, chuTrong(nd));

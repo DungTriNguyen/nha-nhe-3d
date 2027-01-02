@@ -1,15 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { HoaVanSan } from "@/domain/hoa-van";
+import { ngayHomNay } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import type { NoiDung } from "@/domain/noi-dung";
+import { TEN_TRANG } from "@/domain/trang";
 import { kieuTenMau, ThanWeb } from "@/app/_khung/than-web";
 import { ThanBo } from "@/app/_trang/than-bo";
+import { ThanCachDat } from "@/app/_trang/than-cach-dat";
+import { ThanChinhSach } from "@/app/_trang/than-chinh-sach";
 import { ThanDip } from "@/app/_trang/than-dip";
+import { ThanHoiDap } from "@/app/_trang/than-hoi-dap";
+import { ThanLienHe } from "@/app/_trang/than-lien-he";
 import { ThanMon } from "@/app/_trang/than-mon";
+import { ThanNguonMau } from "@/app/_trang/than-nguon-mau";
+import { ThanSoLuong } from "@/app/_trang/than-so-luong";
+import { ThanTrangChu } from "@/app/_trang/than-trang-chu";
 import { timHoaVan } from "@/data/hoa-van";
-import { khoVoi } from "@/data/noi-dung";
+import { khoVoi } from "@/data/noi-dung-sua";
 import { KhungXemThu, type TrangXemThu } from "@/features/quan-tri";
 import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 import { CO_CHU, veHoaVan } from "@/shared/lib/hoa-van";
@@ -33,17 +42,57 @@ async function veTenMoi(nd: NoiDung): Promise<Record<string, HoaVanSan>> {
 
 async function docWeb(nd: NoiDung, nn: NgonNgu) {
   const kho = khoVoi(nd, nn, await veTenMoi(nd));
-  const [mon, bo, dip, lienHe] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip(), kho.lienHe()]);
-  return { nn, mon, bo, dip, lienHe, luc: Date.now() };
+  const [mon, bo, dip, lienHe, nguoiBan, hoi, trang] = await Promise.all([
+    kho.dsMon(),
+    kho.dsBo(),
+    kho.dsDip(),
+    kho.lienHe(),
+    kho.nguoiBan(),
+    kho.hoiDap(),
+    Promise.all(TEN_TRANG.map(kho.trang)),
+  ]);
+  const luc = Date.now();
+  return { nn, mon, bo, dip, lienHe, nguoiBan, hoi, trang, luc, ngay: ngayHomNay(luc) };
 }
 type Web = Awaited<ReturnType<typeof docWeb>>;
+
+/** Thân của từng trang, null khi không có trang này. */
+function than(web: Web, duong: string, cau?: string): ReactNode {
+  const { nn, mon, bo, dip, luc } = web;
+  const ten = TEN_TRANG.find((t) => duong === (t === "trang-chu" ? "/" : `/${t}`));
+  const trang = web.trang.find((t) => t.slug === ten);
+  if (ten && trang)
+    switch (ten) {
+      case "trang-chu":
+        return <ThanTrangChu {...web} trang={trang} />;
+      case "so-luong":
+        return <ThanSoLuong {...web} trang={trang} />;
+      case "cach-dat":
+        return <ThanCachDat {...web} trang={trang} />;
+      case "hoi-dap":
+        return <ThanHoiDap {...web} trang={trang} mo={cau} />;
+      case "nguon-mau":
+        return <ThanNguonMau {...web} trang={trang} />;
+      case "lien-he":
+        return <ThanLienHe {...web} trang={trang} />;
+      default:
+        return <ThanChinhSach {...web} ten={ten} trang={trang} />;
+    }
+  const [, loai, slug] = duong.split("/");
+  const m = loai === "mon" && mon.find((x) => x.slug === slug);
+  if (m) return <ThanMon nn={nn} mon={m} dsBo={bo} />;
+  const b = loai === "qua" && bo.find((x) => x.slug === slug);
+  if (b) return <ThanBo nn={nn} bo={b} dsBo={bo} />;
+  const d = loai === "dip" && dip.find((x) => x.slug === slug);
+  return d ? <ThanDip nn={nn} dip={d} luc={luc} /> : null;
+}
 
 /** Bản xem thử vẽ bằng chính các thành phần của trang khách, chỉ khác là dữ liệu lấy từ nháp. */
 export function XemThu() {
   return <KhungXemThu>{(x) => <Trang {...x} />}</KhungXemThu>;
 }
 
-function Trang({ nd, nn, duong }: TrangXemThu) {
+function Trang({ nd, nn, duong, cau }: TrangXemThu) {
   const [web, datWeb] = useState<Web | string | null>(null);
   useEffect(() => {
     let thoi = false;
@@ -55,6 +104,10 @@ function Trang({ nd, nn, duong }: TrangXemThu) {
       thoi = true;
     };
   }, [nd, nn]);
+  // Câu hỏi vừa sửa có thể nằm tận cuối trang.
+  useEffect(() => {
+    if (web && cau) document.querySelector(".gap-mo[open]")?.scrollIntoView({ block: "center" });
+  }, [web, cau]);
 
   if (!web) return <p className="bien py-8">{chuQuanTri.dangMo}</p>;
   if (typeof web === "string")
@@ -64,23 +117,13 @@ function Trang({ nd, nn, duong }: TrangXemThu) {
       </p>
     );
   const Nguon = web.nn === "en" ? NgonNguEn : NgonNguVi;
-  const [, loai, slug] = duong.split("/");
-  const mon = loai === "mon" && web.mon.find((m) => m.slug === slug);
-  const bo = loai === "qua" && web.bo.find((b) => b.slug === slug);
-  const dip = loai === "dip" && web.dip.find((d) => d.slug === slug);
   return (
     <div lang={web.nn} data-hv="" style={kieuTenMau(web.nn)}>
       <Nguon>
         <ThanWeb {...web}>
-          {mon ? (
-            <ThanMon key={slug} nn={web.nn} mon={mon} dsBo={web.bo} />
-          ) : bo ? (
-            <ThanBo key={slug} nn={web.nn} bo={bo} dsBo={web.bo} />
-          ) : dip ? (
-            <ThanDip key={slug} nn={web.nn} dip={dip} luc={web.luc} />
-          ) : (
-            <h1 className="bien py-16 text-[1.6rem]">{t.khongCo}</h1>
-          )}
+          <Fragment key={duong}>
+            {than(web, duong, cau) ?? <h1 className="bien py-16 text-[1.6rem]">{t.khongCo}</h1>}
+          </Fragment>
         </ThanWeb>
       </Nguon>
     </div>

@@ -1,5 +1,6 @@
 import type { NguoiNhan } from "@/domain/goi-y";
 import type { AnhMon, DieuMonThat, Hinh, MauO, Mon } from "@/domain/mon";
+import type { TenSo } from "@/domain/dieu-khoan";
 import type { LoaiMuc, TepQuanTri } from "@/domain/noi-dung";
 import { kenhNhan } from "./lien-he";
 
@@ -29,6 +30,7 @@ export const chuQuanTri = {
     boMau: "Còn món mẫu",
     monThat: "Món thật",
     toiDa: (n: number) => `tối đa ${n} ký tự`,
+    co: "Có",
   },
 
   tongQuan: {
@@ -38,8 +40,8 @@ export const chuQuanTri = {
     dipTa: "Ngày mở, hạn đặt, lời giới thiệu và bộ đứng đầu của từng dịp.",
     shopTa: "Link nhắn tin, tên và địa chỉ người bán, tiền cọc, số ngày giao.",
     dangTa: "Xem các chỗ đã sửa, đăng lên web, quay lại bản cũ.",
-    conThieu: (ds: string) => `Còn thiếu ${ds}.`,
-    thieu: { link: "link nhắn tin", ten: "tên người bán", diaChi: "địa chỉ", maSoThue: "mã số thuế" },
+    trangTa: "Lời mở đầu các trang, cách đặt, hỏi đáp, giao hàng, đổi trả. Chốt các dòng còn là đề xuất.",
+    conThieuTa: (n: number) => (n ? `${n} việc trước khi mở bán.` : "Không còn việc nào."),
     dangVao: (email: string) => `Đang vào bằng ${email}.`,
     dangXuat: "Đăng xuất",
   },
@@ -81,6 +83,8 @@ export const chuQuanTri = {
     },
     bo: { mon: "Ba món", chu: "Tên và lời tả", hop: "Hợp với ai, dịp nào", seo: "Trên Google" },
     dip: { lich: "Lịch nhận đặt", chu: "Lời giới thiệu", goiY: "Gợi ý chọn quà", bo: "Bộ quà", seo: "Trên Google" },
+    trang: { dau: "Đầu trang", muc: "Các mục", seo: "Trên Google" },
+    "hoi-dap": { hoi: "Câu hỏi", cho: "Hiện ở đâu" },
   } satisfies Record<LoaiMuc, Record<string, string>>,
   khongCo: "Không có mục này.",
   veDs: "Về danh sách",
@@ -88,6 +92,9 @@ export const chuQuanTri = {
   demChu: (n: number, tu: number, den: number) => `${n} ký tự, nên từ ${tu} đến ${den}.`,
   boMuc: "Bỏ",
   mucSo: (ten: string, i: number) => `${ten} ${i}`,
+  xong: "Xong",
+  suaCua: "Sửa",
+  duaLen: "Đưa lên",
 
   bo: {
     de: "Bộ quà",
@@ -143,6 +150,71 @@ export const chuQuanTri = {
     },
   },
 
+  trang: {
+    de: "Chữ và chính sách",
+    suaDe: "Sửa trang",
+    trangDe: "Các trang",
+    trangChu: "Trang chủ",
+    deXuat: (n: number) => `${n} dòng đề xuất`,
+    conDeXuat: (n: number) =>
+      n
+        ? `Còn ${n} dòng đề xuất. Chốt dòng nào thì dòng đó thành lời cam kết với khách, web bỏ nhãn “Đề xuất”.`
+        : "Dòng nào cũng đã chốt.",
+    nhanDeXuat: "Đề xuất",
+    chot: "Chốt",
+    conLaDeXuat: "Còn là đề xuất, chưa phải cam kết",
+    boDong: "Bỏ dòng này",
+    themDong: "Thêm dòng",
+    boMuc: "Bỏ cả mục này",
+    themMuc: "Thêm mục",
+    chuaCoChu: "Chưa có chữ",
+    khachThay: (chu: string) => `Khách thấy: ${chu}`,
+    conSoDe: "Con số dùng trong câu",
+    conSoTa: "Gõ tên trong ngoặc nhọn thì web tự điền số, kể cả câu tiếng Anh. Sửa số ở trang",
+    /** Tên gõ trong ngoặc nhọn, thay cho tên trong dữ liệu. */
+    tenSo: {
+      datCocPhanTram: "phần trăm cọc",
+      giaoHangNgay: "thời gian giao",
+      suaHinhLan: "số lần sửa hình",
+      baoLoiNgay: "số ngày báo lỗi",
+      hoanTienNgay: "số ngày hoàn tiền",
+      phanHoiNgay: "số ngày trả lời",
+      giaiQuyetNgay: "số ngày giải quyết",
+    } satisfies Record<TenSo, string>,
+    saiSo: (ten: string) => `Không có con số nào tên ${ten}. Xem các tên ở phần Con số dùng trong câu.`,
+  },
+
+  "hoi-dap": {
+    de: "Hỏi đáp",
+    suaDe: "Sửa câu hỏi",
+    them: "Thêm câu hỏi",
+    daThem: "Đã giữ nháp câu hỏi mới.",
+    oTrangChu: "Hiện ở trang chủ",
+    khongXem: "Không có",
+    xoa: "Xóa câu hỏi này",
+    hoiXoa: "Câu này chưa lên web lần nào. Xóa là mất hết chữ đã gõ.",
+    vanXoa: "Vẫn xóa",
+    xoaTa: "Câu này mất khỏi trang hỏi đáp và trang chủ sau khi bạn đăng.",
+    daXoa: "Sẽ bỏ khỏi web khi đăng",
+    layLai: "Lấy lại",
+    sai: { trangChu: "Trang chủ cần ít nhất một câu. Chọn câu khác hiện ở trang chủ trước." },
+  },
+
+  conThieu: {
+    de: "Việc còn thiếu",
+    ta: "Google chưa thấy trang nào còn nằm trong danh sách này. Khách có link vẫn xem được.",
+    chungDe: "Trước khi mở bán",
+    monDe: "Món còn là món mẫu",
+    monTa: "Trang món ghi rõ là chưa in thử. Trang chủ cần ít nhất một món thật, trang bộ quà cần đủ ba.",
+    kenh: "Chưa có kênh nào để khách nhắn shop.",
+    nguoiBan: (ds: string) => `Còn thiếu ${ds} của người bán.`,
+    thieu: { ten: "tên", diaChi: "địa chỉ", maSoThue: "mã số thuế" },
+    dong: (n: number) => `${n} dòng đề xuất chưa chốt.`,
+    mon: (ds: string) => `Còn phải ${ds}.`,
+    monDu: "Đã đủ, chỉ còn bỏ nhãn món mẫu.",
+    het: "Không còn việc nào. Mọi trang đều đủ để mở bán.",
+  },
+
   mon: {
     de: "Món và ảnh",
     suaDe: "Sửa món",
@@ -167,12 +239,12 @@ export const chuQuanTri = {
     gocTa: "Trang của tác giả ghi dựa trên mẫu nào thì cũng phải ghi tên mẫu đó.",
     themGoc: "Thêm mẫu gốc",
     trongBo: (gia: string) => `${gia} trong giá bộ`,
-    /** Ghi dưới tên món, nối vào sau chữ Còn thiếu. */
+    /** Việc phải làm để món mẫu thành món thật, nối vào sau chữ Còn phải. */
     thieu: {
-      "co-anh-that": "ảnh món shop in",
-      "het-anh-muon": "thay ảnh mượn",
-      "co-ngay-in-thu": "ngày in thử",
-      "so-do-that": "số đo thật",
+      "co-anh-that": "chụp ảnh món shop in",
+      "het-anh-muon": "thay hết ảnh mượn",
+      "co-ngay-in-thu": "ghi ngày in thử",
+      "so-do-that": "nhập số đo thật",
     } satisfies Record<DieuMonThat, string>,
     chieu: ["Dài", "Rộng", "Cao"],
     giaBo: (ten: string, gia: string) => `Cả bộ ${ten}: ${gia}.`,
@@ -234,7 +306,7 @@ export const chuQuanTri = {
 
     tenMauDai: (bo: string, ten: string, dai: number) =>
       `Bộ ${bo} đang in mẫu tên “${ten}” dài ${dai} ký tự, nên số này không nhỏ hơn được.`,
-    conThieu: (ds: string) => `Còn thiếu ${ds}.`,
+    conPhai: (ds: string) => `Còn phải ${ds}.`,
   },
 
   xemThu: {
@@ -245,7 +317,7 @@ export const chuQuanTri = {
     tiengAnh: "English",
     dienThoai: "Điện thoại",
     mayTinh: "Máy tính",
-    chiCo: "Bản xem thử chỉ có trang món, trang bộ quà và trang dịp.",
+    chiCo: "Trang này không có trong bản xem thử.",
     khongCo: "Không có trang này trong bản xem thử. Món chưa nằm trong bộ nào thì chưa có trang.",
     hong: "Chưa dựng được bản xem thử:",
   },
@@ -255,8 +327,8 @@ export const chuQuanTri = {
     nCho: (n: number) => `${n} chỗ đã sửa`,
     khongCo: "Chưa có chỗ nào được sửa",
     khongCoTa: "Sửa rồi bấm Giữ nháp, các chỗ đã sửa sẽ hiện ở đây.",
-    mucMoi: "Món mới",
-    mucBo: "Bỏ khỏi trang quản trị",
+    mucMoi: { mon: "Món mới", "hoi-dap": "Câu hỏi mới" } as Partial<Record<LoaiMuc, string>>,
+    mucBo: { mon: "Bỏ khỏi trang quản trị", "hoi-dap": "Bỏ khỏi web" } as Partial<Record<LoaiMuc, string>>,
     conChuaGiu: (n: number) => `Còn ${n} ô chưa giữ nháp, chưa nằm trong lần đăng này:`,
     chuaSuaAnh: "Câu tiếng Anh vẫn như cũ.",
     suaTiep: "Sửa tiếp",
@@ -296,7 +368,6 @@ export const chuQuanTri = {
     "dieu-khoan.hoanTienNgay": { ten: "Hạn shop hoàn tiền" },
     "dieu-khoan.phanHoiNgay": { ten: "Hạn shop trả lời phản ánh" },
     "dieu-khoan.giaiQuyetNgay": { ten: "Hạn shop giải quyết phản ánh" },
-    "dieu-khoan.demo": { ten: "Nhãn đang thử" },
     "mon.slug": { ten: "Địa chỉ trang" },
     "mon.ma": { ten: "Mã món" },
     "mon.slugCu": { ten: "Địa chỉ cũ" },
@@ -361,6 +432,20 @@ export const chuQuanTri = {
     "dip.thuTu": { ten: "Thứ tự" },
     "dip.boDau": { ten: "Bộ đứng đầu", goiY: "Bộ này đứng đầu trang và lên ảnh chia sẻ của dịp." },
 
+    "trang.slug": { ten: "Địa chỉ trang" },
+    "trang.tieuDe": { ten: "Tiêu đề trang", goiY: "Dòng chữ lớn ở đầu trang." },
+    "trang.moDau": { ten: "Lời mở đầu", goiY: "Nằm ngay dưới tiêu đề." },
+    "trang.muc": { ten: "Các mục" },
+    "trang.muc.de": { ten: "Tên mục" },
+    "trang.muc.chu": { ten: "Câu" },
+
+    "hoi-dap.slug": { ten: "Mã câu hỏi" },
+    "hoi-dap.nhom": { ten: "Nhóm" },
+    "hoi-dap.hoi": { ten: "Câu hỏi", goiY: "Viết như khách hỏi, có dấu ? ở cuối." },
+    "hoi-dap.dap": { ten: "Câu trả lời" },
+    "hoi-dap.xem": { ten: "Link đọc thêm", goiY: "Hiện dưới câu trả lời, dẫn tới trang nói kỹ hơn." },
+    "hoi-dap.trangChu": { ten: "Hiện ở trang chủ", nhan: "Hiện thêm ở trang chủ" },
+
     seo: { ten: "Chữ trên Google" },
     "seo.tieuDe": { ten: "Dòng tiêu đề trên Google" },
     "seo.moTa": { ten: "Đoạn tả trên Google" },
@@ -404,6 +489,8 @@ export const chuQuanTri = {
     "thietKe.goc.link": "Chép nguyên link, bắt đầu bằng https://",
     ai: "Chọn ít nhất một người.",
     dip: "Chọn ít nhất một dịp.",
+    muc: "Cần ít nhất một mục.",
+    hoi: "Viết thành câu hỏi từ 8 ký tự, có dấu ? ở cuối.",
   } as Record<string, string | undefined>,
 
   /** Câu báo khi gọi máy chủ không được. */

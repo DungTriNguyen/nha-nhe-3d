@@ -111,8 +111,6 @@ export const chuEn: Chu = {
     xemMon: "See this item",
   },
   trangChu: {
-    tieuDe: "3D printed gifts with their name",
-    ta: "Type a name, pick a set of three, and we print that name on each item.",
     mon: "Every item in the sets",
     tangAi: "Who is it for?",
     tangAiTa: "Three items that go together, each with their name on it. Sold as a set, not one by one.",

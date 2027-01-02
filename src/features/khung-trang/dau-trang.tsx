@@ -4,7 +4,7 @@ import { NutQua } from "@/features/chon-qua";
 import { NutNhan } from "@/features/nhan-tin";
 import { thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
-import { chuTrangTin, DS_TRANG } from "@/shared/config/trang-thong-tin";
+import { DS_TRANG, tenTrang } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { ThucDon } from "./thuc-don";
@@ -24,7 +24,7 @@ export function DauTrang({ nn, bo, dip }: { nn: NgonNgu; bo: BoDayDu[]; dip: Dip
     ngang[1]!,
     ...dip.map((d) => ({ ten: d.ten, href: `/dip/${d.slug}` })),
   ];
-  const trang = DS_TRANG.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` }));
+  const trang = DS_TRANG.map((t) => ({ ten: tenTrang(t, nn), href: `/${t}` }));
   return (
     <header
       data-mau="sau"

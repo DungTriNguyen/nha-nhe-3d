@@ -1,25 +1,36 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { soDeXuat } from "@/domain/con-thieu";
 import { dinhDangTien } from "@/domain/gia";
 import { dipKyToi, ngayGon } from "@/domain/lich";
 import type { Mon } from "@/domain/mon";
 import { loaiCua, soSanh, type LoaiMuc } from "@/domain/noi-dung";
+import { NHOM_HOI, type HoiDap } from "@/domain/trang";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
+import { chuTrangVi } from "@/shared/config/chu-trang";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { AnhDaiDien, type BangAnhNho } from "./anh-nho";
-import { useSoan } from "./kho";
-import { KhungMan, type Man } from "./khung-man";
-import { boCoMon, dauMuc, MOI, noiSua } from "./muc";
+import { giuNhap, laLoi, useSoan, type LoiGoi } from "./kho";
+import { BaoLoi, KhungMan, type Man } from "./khung-man";
+import { boCoMon, dauMuc, MOI, noiSua, songCua, tenMuc, thaySong } from "./muc";
 import { Nhan } from "./nhan";
+import { NutChu } from "./o";
 
-/** Danh sách món, bộ quà, dịp. Chạm vào một mục thì mở trang sửa. */
+/** Danh sách món, bộ quà, dịp, trang chữ và câu hỏi. Chạm vào một mục thì mở trang sửa. */
 
-type PropsThe = Man & { loai: LoaiMuc; slug: string; ten: string; anh?: ReactNode; children: ReactNode };
+type PropsThe = Man & {
+  loai: LoaiMuc;
+  slug: string;
+  ten: string;
+  /** Cấp tiêu đề của tên mục. */
+  cap?: 2 | 3 | 4;
+  anh?: ReactNode;
+  children?: ReactNode;
+};
 
-function The({ tt, nd, loai, slug, ten, anh, children }: PropsThe) {
-  // Món nằm dưới tên bộ, còn bộ và dịp nằm ngay dưới tên trang.
-  const De = loai === "mon" ? "h3" : "h2";
+function The({ tt, nd, loai, slug, ten, cap = 2, anh, children }: PropsThe) {
+  const De = `h${cap}` as const;
   const chuaGiu = Object.keys(useSoan()).some((k) => k.startsWith(dauMuc(loai, slug)));
   const dangSua = soSanh(tt.moi.noiDung, nd).some((d) => d.muc === slug && loaiCua(d.tep) === loai);
   return (
@@ -52,7 +63,15 @@ export function DsMon({ bang }: { bang: BangAnhNho }) {
         const ds = (mon: readonly Mon[]) => (
           <ul className="grid gap-3">
             {mon.map((m) => (
-              <The key={m.slug} {...man} loai="mon" slug={m.slug} ten={m.ten} anh={<AnhDaiDien bang={bang} mon={m} />}>
+              <The
+                key={m.slug}
+                {...man}
+                loai="mon"
+                slug={m.slug}
+                ten={m.ten}
+                cap={3}
+                anh={<AnhDaiDien bang={bang} mon={m} />}
+              >
                 <span className="text-phu">{t.trongBo(dinhDangTien(m.gia, "vi"))}</span>
                 {m.demo && <Nhan>{chu.giaTri.monMau}</Nhan>}
               </The>
@@ -143,5 +162,93 @@ export function DsDip() {
         </ul>
       )}
     </KhungMan>
+  );
+}
+
+/** Các trang chữ, rồi tới câu hỏi đáp xếp theo nhóm như ngoài web. */
+export function DsTrang() {
+  const t = chu.trang;
+  const h = chu["hoi-dap"];
+  return (
+    <KhungMan de={t.de} ve="/quan-tri">
+      {(man) => {
+        const { nd, tt } = man;
+        const daXoa = tt.moi.noiDung["hoi-dap"].filter((x) => !nd["hoi-dap"].some((y) => y.slug === x.slug));
+        return (
+          <>
+            <section aria-labelledby="cac-trang" className="grid gap-3">
+              <h2 id="cac-trang" className="text-[1.6rem]">
+                {t.trangDe}
+              </h2>
+              <ul className="grid gap-3">
+                {nd.trang.map((x) => {
+                  const ten = tenMuc(nd, "trang", x.slug);
+                  return (
+                    <The key={x.slug} {...man} loai="trang" slug={x.slug} ten={ten} cap={3}>
+                      {x.tieuDe !== ten && <span className="text-phu">{x.tieuDe}</span>}
+                      {soDeXuat(x) > 0 && <Nhan>{t.deXuat(soDeXuat(x))}</Nhan>}
+                    </The>
+                  );
+                })}
+              </ul>
+            </section>
+            <section aria-labelledby="cau-hoi" className="grid gap-5">
+              <h2 id="cau-hoi" className="text-[1.6rem]">
+                {h.de}
+              </h2>
+              <LienKet href={noiSua("hoi-dap", MOI)} className="nut nut-son justify-self-start max-sm:w-full">
+                {h.them}
+              </LienKet>
+              {NHOM_HOI.map((n) => {
+                const ds = nd["hoi-dap"].filter((x) => x.nhom === n);
+                return (
+                  ds.length > 0 && (
+                    <section key={n} aria-labelledby={`nhom-${n}`} className="grid gap-3">
+                      <h3 id={`nhom-${n}`} className="text-[1.25rem]">
+                        {chuTrangVi.hoiDap.nhom[n]}
+                      </h3>
+                      <ul className="grid gap-3">
+                        {ds.map((x) => (
+                          <The key={x.slug} {...man} loai="hoi-dap" slug={x.slug} ten={x.hoi} cap={4}>
+                            {x.trangChu && <Nhan>{h.oTrangChu}</Nhan>}
+                          </The>
+                        ))}
+                      </ul>
+                    </section>
+                  )
+                );
+              })}
+              {daXoa.length > 0 && <DaXoa {...man} ds={daXoa} />}
+            </section>
+          </>
+        );
+      }}
+    </KhungMan>
+  );
+}
+
+/** Câu hỏi đã xóa trong bản nháp mà web còn hiện. Lấy lại được cho tới khi đăng. */
+function DaXoa({ tt, nd, ds }: Man & { ds: readonly HoiDap[] }) {
+  const h = chu["hoi-dap"];
+  const [loi, datLoi] = useState<LoiGoi | null>(null);
+  const layLai = async (slug: string) => {
+    const kq = await giuNhap(thaySong(nd, "hoi-dap", slug, songCua(tt.moi.noiDung, "hoi-dap", slug)));
+    datLoi(laLoi(kq) ? kq : null);
+  };
+  return (
+    <section aria-labelledby="da-xoa" className="grid gap-3">
+      <h3 id="da-xoa" className="text-[1.25rem]">
+        {h.daXoa}
+      </h3>
+      {loi && <BaoLoi loi={loi} />}
+      <ul className="grid gap-3">
+        {ds.map((x) => (
+          <li key={x.slug} className="the-o">
+            <p>{x.hoi}</p>
+            <NutChu ten={h.layLai} cua={x.hoi} bam={() => void layLai(x.slug)} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

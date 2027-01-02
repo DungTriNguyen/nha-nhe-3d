@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { kiemNoiDung, noiDungDangDung } from "@/data/noi-dung";
+import { noiDungDangDung } from "@/data/noi-dung";
+import { kiemNoiDung } from "@/data/noi-dung-sua";
 import type { NoiDung, Song } from "@/domain/noi-dung";
 import { docBo, raBo } from "@/features/quan-tri/bo-form";
 import { docDip, lichDangGo, raDip } from "@/features/quan-tri/dip-form";

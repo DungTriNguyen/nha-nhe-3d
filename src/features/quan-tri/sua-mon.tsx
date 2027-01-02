@@ -7,7 +7,6 @@ import type { NoiDung } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { AnhTachNen, DsAnh } from "./chon-anh";
-import { gon } from "./form-chung";
 import { docAnh, docHinh, docTien, slugMonMoi, type GocForm } from "./mon-form";
 import { boCoMon, MOI, noiSua } from "./muc";
 import { nhanO } from "./o-nhap";
@@ -45,7 +44,7 @@ function CacO({ nen, bang }: { nen: Nen<"mon">; bang: PropsSua["bang"] }) {
         <AnhTachNen {...anh} />
       </Muc>
       <Muc id="chu" ten={muc.chu}>
-        {haiTieng("ten", { goiY: moi && f.ten?.trim() ? t.diaChi(slugMonMoi(nd, gon(f.ten))) : undefined })}
+        {haiTieng("ten", { goiY: moi && f.ten?.trim() ? t.diaChi(slugMonMoi(nd, f)) : undefined })}
         {haiTieng("cauTa", { dong: 2 })}
         {haiTieng("viSao", { dong: 2 })}
         {haiTieng("moTa", { dong: 4 })}

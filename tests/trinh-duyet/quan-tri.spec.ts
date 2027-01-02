@@ -351,14 +351,122 @@ test.describe("đã đăng nhập", () => {
     await page.locator(".luoi-deu a").first().click();
     await expect(page).toHaveURL(/xem-thu\?trang=\/mon\/(?!the-ten-vien-hoa)/);
     await page.locator("#noi-dung").getByRole("link", { name: "Trang chủ" }).click();
-    await expect(page.getByText("chỉ có trang món, trang bộ quà và trang dịp")).toBeVisible();
-    await expect(page).toHaveURL(/xem-thu/);
+    await expect(page).toHaveURL(/xem-thu\?trang=\/$/);
+    await expect(page.locator("h1")).toHaveText("Quà in 3D có tên người nhận");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Cách đặt" }).click();
+    await expect(page).toHaveURL(/xem-thu\?trang=\/cach-dat/);
     await page.getByRole("contentinfo").getByRole("link", { name: "English" }).click();
     await expect(page.locator("#noi-dung").getByRole("link", { name: "Home" })).toBeVisible();
     await page.getByRole("button", { name: "Điện thoại" }).click();
     const khung = page.frameLocator("iframe");
     await expect(khung.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(khung.getByText("Về chỗ sửa")).toHaveCount(0);
+  });
+
+  test("việc còn thiếu dẫn tới trang chính sách, chốt một dòng, thêm một dòng, xem thử, xem lại", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/quan-tri");
+    await page.getByRole("link", { name: /Việc còn thiếu/ }).click();
+    await expect(page.getByRole("link", { name: /Link nhắn tin/ })).toBeVisible();
+    await page.getByRole("link", { name: /Giao hàng và thanh toán/ }).click();
+    await expect(page.getByText("Còn 9 dòng đề xuất.")).toBeInViewport();
+
+    const dong = page.getByRole("listitem").filter({ hasText: "không cộng thêm thuế" }).last();
+    await dong.getByRole("button", { name: /^Chốt/ }).click();
+    await expect(page.getByText("Còn 8 dòng đề xuất.")).toBeVisible();
+    await expect(dong.getByRole("button", { name: /^Sửa/ })).toBeFocused();
+
+    await page.getByRole("button", { name: /^Thêm dòng.*Trả tiền/ }).click();
+    const [vi, en] = [o(page, "muc.1.y.4.chu"), o(page, "muc.1.y.4.chuEn")];
+    await expect(vi).toBeFocused();
+    await vi.fill("Đơn từ mười bộ thì cọc {tiền cọc}%.");
+    await nutGiu(page).click();
+    await expect(page.getByText("Còn 2 ô chưa đúng.")).toBeVisible();
+    await expect(page.getByText(/^Không có con số nào tên {tiền cọc}/)).toBeVisible();
+    await vi.fill("Đơn từ mười bộ thì cọc {phần trăm cọc}%.");
+    await expect(page.getByText("Đơn từ mười bộ thì cọc 50%.").first()).toBeVisible();
+    await en.fill("For ten sets or more you pay a {phần trăm cọc}% deposit.");
+    await page.getByRole("button", { name: "Xem thử" }).click();
+    await expect(page).toHaveURL(/xem-thu\?trang=\/chinh-sach\/giao-hang/);
+    const moi = page.locator("#noi-dung li", { hasText: "Đơn từ mười bộ thì cọc 50%." });
+    await expect(moi).toBeVisible();
+    await expect(page.locator("#noi-dung li", { hasText: "không cộng thêm thuế" })).not.toContainText("Đề xuất");
+
+    const nhap = (await trangThai(request)).nhap.flatMap((n) => (n.tep === "trang" ? n.noiDung : []));
+    const giao = nhap.find((t) => t.slug === "chinh-sach/giao-hang")!;
+    expect(giao.muc[0]!.y[3]).toEqual({ chu: "Giá bộ là giá cuối cùng, không cộng thêm thuế." });
+    expect(giao.muc[1]!.y[4]).toEqual({ chu: "Đơn từ mười bộ thì cọc {datCocPhanTram}%." });
+
+    await page.goto("/quan-tri/dang");
+    const xem = page.getByRole("region", { name: "Giao hàng và thanh toán" });
+    await expect(xem.getByText("Đơn từ mười bộ thì cọc 50%.")).toBeVisible();
+    await xem
+      .getByRole("link", { name: /^Sửa tiếp/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/trang\/sua\?m=chinh-sach\/giao-hang/);
+  });
+
+  test("sửa câu tiếng Việt thì nhắc xem câu tiếng Anh, bỏ dòng thì con trỏ tới nút kế tiếp", async ({ page }) => {
+    await page.goto("/quan-tri/trang/sua?m=cach-dat");
+    await page.getByRole("button", { name: /^Sửa/ }).nth(1).click();
+    const dau = o(page, "muc.0.y.0.chu");
+    await expect(dau).toBeFocused();
+    await expect(page.getByText("xem lại câu tiếng Anh này")).toHaveCount(0);
+    await dau.fill("Bạn gõ tên người nhận trước, rồi chọn bộ ba món.");
+    await expect(page.getByText("xem lại câu tiếng Anh này")).toBeVisible();
+    await page.getByRole("button", { name: "Bỏ dòng này" }).click();
+    await expect(page.getByRole("button", { name: /^Thêm dòng/ }).first()).toBeFocused();
+    await expect(page.getByText("Đề xuất")).toHaveCount(0);
+  });
+
+  test("thêm câu hỏi, xem thử mở đúng câu, đăng, rồi xóa và lấy lại", async ({ page, request }) => {
+    const dau = await trangThai(request);
+    const hoi = `Có giao trong ngày ${Date.now()} không?`;
+    await page.goto("/quan-tri/trang");
+    await page.getByRole("link", { name: "Thêm câu hỏi" }).click();
+    await o(page, "hoi").fill(hoi.slice(0, -1));
+    await nutGiu(page).click();
+    await expect(o(page, "hoi")).toHaveAttribute("aria-invalid", "true");
+    await o(page, "hoi").fill(hoi);
+    await o(page, "en.hoi").fill("Can you deliver on the same day?");
+    await o(page, "dap").fill("Chưa, shop in theo tên nên cần vài ngày.");
+    await o(page, "en.dap").fill("Not yet. We print each name to order, so it takes a few days.");
+    await o(page, "nhom").selectOption({ label: "Giao hàng" });
+    await nutGiu(page).click();
+    await expect(page.getByText("Đã giữ nháp câu hỏi mới.")).toBeVisible();
+    await page
+      .getByRole("button", { name: "Xem thử" })
+      .or(page.getByRole("link", { name: "Xem thử" }))
+      .click();
+    await expect(page.getByText("Chưa, shop in theo tên nên cần vài ngày.")).toBeInViewport();
+    await page.getByRole("link", { name: "Về chỗ sửa" }).click();
+    await expect(o(page, "hoi")).toHaveValue(hoi);
+
+    await page.goto("/quan-tri/dang");
+    await expect(page.getByText("Câu hỏi mới")).toBeVisible();
+    await nutDang(page).click();
+    await expect(page.getByRole("heading", { name: "Chưa có chỗ nào được sửa" })).toBeVisible();
+
+    await page.goto("/quan-tri/trang");
+    await page.getByRole("link", { name: hoi }).click();
+    await page.getByRole("button", { name: "Xóa câu hỏi này" }).click();
+    await expect(page.getByRole("heading", { name: "Sẽ bỏ khỏi web khi đăng" })).toBeVisible();
+    await expect(page.getByRole("link", { name: hoi })).toHaveCount(0);
+    await page.getByRole("button", { name: /^Lấy lại/ }).click();
+    await expect(page.getByRole("link", { name: hoi })).toBeVisible();
+    expect((await trangThai(request)).nhap).toEqual([]);
+
+    await page.getByRole("link", { name: hoi }).click();
+    await page.getByRole("button", { name: "Xóa câu hỏi này" }).click();
+    await expect(page.getByRole("heading", { name: "Sẽ bỏ khỏi web khi đăng" })).toBeVisible();
+    await page.goto("/quan-tri/dang");
+    await expect(page.getByText("Bỏ khỏi web")).toBeVisible();
+    await nutDang(page).click();
+    await expect(page.getByRole("heading", { name: "Chưa có chỗ nào được sửa" })).toBeVisible();
+    expect((await trangThai(request)).moi.noiDung).toEqual(dau.moi.noiDung);
   });
 
   test("sửa món làm hỏng bộ quà thì báo ngay, không lưu", async ({ page, request }) => {

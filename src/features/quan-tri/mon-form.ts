@@ -1,5 +1,4 @@
 import { xetMon } from "@/domain/chon-qua";
-import { khongDau } from "@/domain/khong-dau";
 import { ngayHomNay } from "@/domain/lich";
 import {
   monEnSchema,
@@ -18,6 +17,7 @@ import {
   gon,
   kiemSong,
   raHaiTieng,
+  slugMoi,
   soNguyen,
   soSai,
   type ChuForm,
@@ -102,15 +102,14 @@ export const FORM_MON_MOI: ChuForm = {
 };
 
 /** Địa chỉ trang của món mới, lấy từ tên. Trùng với món đang có, kể cả địa chỉ cũ, thì thêm số. */
-export function slugMonMoi(nd: NoiDung, ten: string): string {
-  const goc = khongDau(ten) || "mon";
-  const coRoi = new Set(nd.mon.flatMap((m) => [m.slug, ...m.slugCu]));
-  let slug = goc;
-  for (let i = 2; coRoi.has(slug); i++) slug = `${goc}-${i}`;
-  return slug;
-}
-const monMoi = (nd: NoiDung, ten: string) => ({
-  slug: slugMonMoi(nd, ten),
+export const slugMonMoi = (nd: NoiDung, f: ChuForm): string =>
+  slugMoi(
+    nd.mon.flatMap((m) => [m.slug, ...m.slugCu]),
+    gon(f.ten),
+    "mon",
+  );
+const monMoi = (nd: NoiDung, f: ChuForm) => ({
+  slug: slugMonMoi(nd, f),
   ma: `P5-${String(Math.max(0, ...nd.mon.map((m) => Number(m.ma.slice(3)))) + 1).padStart(2, "0")}`,
   slugCu: [],
   capNhat: ngayHomNay(Date.now()),
@@ -120,7 +119,7 @@ const monMoi = (nd: NoiDung, ten: string) => ({
 export function docMon(goc: Song<"mon"> | null, f: ChuForm, nd: NoiDung): KqDoc<Song<"mon">> {
   const { sai, bao } = soSai();
   const chu = docHaiTieng(KHUON, f);
-  const nen = goc?.vi ?? monMoi(nd, gon(f.ten));
+  const nen = goc?.vi ?? monMoi(nd, f);
   const anh = docAnh(f);
   const hinh = docHinh(f);
   const coKhac = f.khac === "1";
@@ -163,7 +162,7 @@ export function docMon(goc: Song<"mon"> | null, f: ChuForm, nd: NoiDung): KqDoc<
 
   if (!vi.demo) {
     const thieu = thieuDeThanhMonThat(vi);
-    if (thieu.length) bao("that", t.conThieu(thieu.map((k) => t.thieu[k]).join(", ")));
+    if (thieu.length) bao("that", t.conPhai(thieu.map((k) => t.thieu[k]).join(", ")));
   }
   // Điều kiện của món thật đã báo ở ô that, không báo lần nữa ở từng ô.
   const kq = kiemSong<Mon>(monSchema, { vi, en }, bao, (i) =>

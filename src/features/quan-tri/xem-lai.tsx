@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Mon } from "@/domain/mon";
 import { CA_MUC, loaiCua, soSanh, type LanDang, type NoiDung, type ThayDoi, type TrangThai } from "@/domain/noi-dung";
+import type { NoiDungTrang } from "@/domain/trang";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { AnhDaiDien, AnhNho, type BangAnhNho } from "./anh-nho";
@@ -70,7 +71,7 @@ export function XemLai({ bang }: { bang: BangAnhNho }) {
                 const con = !loai || nd[loai].some((x) => x.slug === muc);
                 const coTrang = loai && muc && con && (loai !== "mon" || boCoMon(nd, muc).length > 0);
                 return (
-                  <section key={noi.href} aria-label={noi.ten} className="grid gap-2">
+                  <section key={noiCuaLoai(ds[0]!)} aria-label={noi.ten} className="grid gap-2">
                     <div className="flex items-baseline justify-between gap-4">
                       <h3 className="text-[1.25rem]">{noi.ten}</h3>
                       <div className="flex flex-none gap-5">
@@ -141,6 +142,7 @@ function ChoSua({ d, ds, nd, bang }: { d: ThayDoi; ds: readonly ThayDoi[]; nd: N
   const loai = loaiCua(d.tep);
   const coAnh =
     loai === d.tep &&
+    !chiChot(d) &&
     !["khac", "anh", "hinh"].includes(d.truong) &&
     d.truong in ((nd[`en/${loai}`][d.muc ?? ""] as object | undefined) ?? {});
   const quenAnh = coAnh && !ds.some((x) => x.tep !== d.tep && x.truong === d.truong);
@@ -188,23 +190,29 @@ function ChoSua({ d, ds, nd, bang }: { d: ThayDoi; ds: readonly ThayDoi[]; nd: N
   );
 }
 
-/** Cả một món vừa thêm, hoặc không còn nữa vì quay lại bản cũ. */
+/** Chỉ chốt dòng đề xuất, câu chữ giữ nguyên thì bản tiếng Anh không phải sửa. */
+function chiChot(d: ThayDoi): boolean {
+  if (d.tep !== "trang" || d.truong !== "muc") return false;
+  const chu = (x: unknown) => JSON.stringify((x as NoiDungTrang["muc"]).map((m) => [m.de, m.y.map((y) => y.chu)]));
+  return chu(d.cu) === chu(d.moi);
+}
+
+/** Cả một món hay một câu hỏi vừa thêm, vừa xóa, hoặc không còn nữa vì quay lại bản cũ. */
 function CaMuc({ d, nd, bang }: { d: ThayDoi; nd: NoiDung; bang: BangAnhNho }) {
-  const mon = (d.moi ?? d.cu) as Mon;
+  const loai = loaiCua(d.tep)!;
+  const mon = loai === "mon" ? ((d.moi ?? d.cu) as Mon) : null;
   return (
-    <li className="the-o grid-cols-[auto_minmax(0,1fr)] gap-x-4">
-      {d.tep === "mon" && <AnhDaiDien bang={bang} mon={mon} className="size-16" />}
+    <li className={`the-o gap-x-4 ${mon ? "grid-cols-[auto_minmax(0,1fr)]" : ""}`}>
+      {mon && <AnhDaiDien bang={bang} mon={mon} className="size-16" />}
       <div>
-        <h4 className="font-b text-[1.0625rem] font-bold">{d.moi ? t.mucMoi : t.mucBo}</h4>
-        {Boolean(d.moi) && d.tep === "mon" && !boCoMon(nd, mon.slug).length && (
-          <p className="text-phu">{chu.mon.chuaCoBoTa}</p>
-        )}
+        <h4 className="font-b text-[1.0625rem] font-bold">{(d.moi ? t.mucMoi : t.mucBo)[loai]}</h4>
+        {Boolean(d.moi) && mon && !boCoMon(nd, mon.slug).length && <p className="text-phu">{chu.mon.chuaCoBoTa}</p>}
       </div>
     </li>
   );
 }
 
-/** Món, bộ, dịp thì gọi theo tên, thông tin shop thì gọi theo tên ô. */
+/** Món, bộ, dịp, trang, câu hỏi thì gọi theo tên, thông tin shop thì gọi theo tên ô. */
 function tenLan({ doi }: LanDang, nd: NoiDung): string {
   if (!doi.length) return t.banGoc;
   const ten = [...new Set(doi.map((d) => (d.muc ? noiCua(nd, d).ten : tenCuaO(d))))];

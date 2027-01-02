@@ -221,8 +221,9 @@ export function OMau({ ten, chon, doi }: { ten: string; chon: MauO; doi: (moi: M
 }
 
 /** Nút chỉ có chữ. cua: nói rõ nút này của thứ gì, cho máy đọc màn hình. */
-export const NutChu = ({ ten, cua, bam }: { ten: string; cua?: string; bam: () => void }) => (
+export const NutChu = ({ id, ten, cua, bam }: { id?: string; ten: string; cua?: string; bam: () => void }) => (
   <button
+    id={id}
     type="button"
     aria-label={cua && `${ten}, ${cua}`}
     className="min-h-11 font-semibold text-diem underline underline-offset-4"

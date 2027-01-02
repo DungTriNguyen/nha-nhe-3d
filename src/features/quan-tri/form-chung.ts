@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { khongDau } from "@/domain/khong-dau";
 import { laChuViet } from "@/domain/ngon-ngu";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 
@@ -24,6 +25,7 @@ export const docDs = <T>(x = ""): T[] => JSON.parse(x || "[]") as T[];
 /** Các ô chữ có bản tiếng Anh. ds: mỗi dòng một đoạn. */
 export type Khuon = Readonly<Record<string, "chu" | "ds">>;
 
+/** Chữ trên Google đi kèm khi loại mục đó có. */
 export function raHaiTieng(khuon: Khuon, vi: Nhanh, en: Nhanh): ChuForm {
   const seo = (x: Nhanh) => x.seo as { tieuDe: string; moTa: string };
   return {
@@ -33,10 +35,12 @@ export function raHaiTieng(khuon: Khuon, vi: Nhanh, en: Nhanh): ChuForm {
         [`en.${k}`, noi(en[k])],
       ]),
     ),
-    "seo.tieuDe": seo(vi).tieuDe,
-    "en.seo.tieuDe": seo(en).tieuDe,
-    "seo.moTa": seo(vi).moTa,
-    "en.seo.moTa": seo(en).moTa,
+    ...(vi.seo !== undefined && {
+      "seo.tieuDe": seo(vi).tieuDe,
+      "en.seo.tieuDe": seo(en).tieuDe,
+      "seo.moTa": seo(vi).moTa,
+      "en.seo.moTa": seo(en).moTa,
+    }),
   };
 }
 
@@ -45,13 +49,13 @@ export function docHaiTieng(khuon: Khuon, f: ChuForm): { vi: Nhanh; en: Nhanh } 
     ...Object.fromEntries(
       Object.entries(khuon).map(([k, kieu]) => [k, kieu === "ds" ? dong(f[dau + k]) : gon(f[dau + k])]),
     ),
-    seo: { tieuDe: gon(f[`${dau}seo.tieuDe`]), moTa: gon(f[`${dau}seo.moTa`]) },
+    ...("seo.tieuDe" in f && { seo: { tieuDe: gon(f[`${dau}seo.tieuDe`]), moTa: gon(f[`${dau}seo.moTa`]) } }),
   });
   return { vi: mot(""), en: mot("en.") };
 }
 
 /** Ô chứa cả danh sách hay cả ảnh: hai thứ tiếng nằm cạnh nhau, câu tiếng Anh thêm đuôi En. */
-const O_GOP = new Set(["anh", "hinh", "goiY"]);
+const O_GOP = new Set(["anh", "hinh", "goiY", "muc"]);
 /** Trường được tách thành nhiều ô nhỏ. */
 const O_TACH = new Set(["seo", "khac", "thietKe"]);
 
@@ -125,6 +129,17 @@ export function kiemSong<T>(
     if (oAnh.has(o)) bao(o, cauSai(loi, o));
   }
   return kq.success ? kq.data : null;
+}
+
+/** Tên trên máy của mục mới, lấy từ chữ vừa gõ. Trùng với mục đang có thì thêm số. */
+export function slugMoi(daCo: readonly string[], chu: string, trong: string): string {
+  const goc =
+    khongDau(chu)
+      .slice(0, 60)
+      .replace(/-[^-]*$/, (duoi) => (khongDau(chu).length > 60 ? "" : duoi)) || trong;
+  let slug = goc;
+  for (let i = 2; daCo.includes(slug); i++) slug = `${goc}-${i}`;
+  return slug;
 }
 
 /** Gom câu báo sai, ô nào chỉ giữ câu đầu tiên. */

@@ -1,4 +1,90 @@
 {
+  "trang-chu": {
+    "tieuDe": "3D printed gifts with their name",
+    "moDau": "Type a name, pick a set of three, and we print that name on each item.",
+    "seo": {
+      "tieuDe": "3D printed gifts with their name",
+      "moTa": "3D printed gift sets of three with the name of the recipient, for your mum, partner, teacher or colleague. Type a name, pick a set and message us."
+    }
+  },
+  "so-luong": {
+    "tieuDe": "A set for everyone, a name on each",
+    "moDau": "For a company, a class or a group of friends. Paste the list of names, see which ones are too long, and we reply with a price.",
+    "seo": {
+      "tieuDe": "3D printed corporate gifts, a name on each",
+      "moTa": "3D printed gift sets for a company, class or team. Paste the list of names, see which ones are too long, and get a separate price from ten sets."
+    }
+  },
+  "cach-dat": {
+    "tieuDe": "How to order",
+    "moDau": "Five steps from typing a name to the gift arriving. This site takes no payments, everything is settled with us in the chat.",
+    "muc": [
+      {
+        "de": "Type a name, pick a set",
+        "y": [
+          {
+            "chu": "Type the recipient's name and pick a set of three. If the name is too long for an item, the site says so right there."
+          },
+          {
+            "chu": "To put different text on each item, tap Review and edit them one by one."
+          }
+        ]
+      },
+      {
+        "de": "Message us",
+        "y": [
+          {
+            "chu": "The site writes a message with the name, item codes, text and date. Copy it and send it on the app you use."
+          },
+          {
+            "chu": "We tell you the delivery fee in the chat before you pay a deposit."
+          }
+        ]
+      },
+      {
+        "de": "Approve the image",
+        "y": [
+          {
+            "chu": "We send an image with the right name and colours. Check every letter and accent. {suaHinhLan} rounds of changes are free."
+          }
+        ]
+      },
+      {
+        "de": "Pay a deposit, we print",
+        "y": [
+          {
+            "chu": "Once you approve, a {datCocPhanTram}% deposit starts the printing."
+          },
+          {
+            "chu": "For gifts sent straight to the recipient you pay in full first, because we never collect money from them."
+          }
+        ]
+      },
+      {
+        "de": "The gift arrives",
+        "y": [
+          {
+            "chu": "We deliver anywhere in Vietnam. Nothing in the parcel shows the price."
+          },
+          {
+            "chu": "If something is broken or misspelled, send us a photo within {baoLoiNgay} days. If it is our mistake or shipping damage, we make it again."
+          }
+        ]
+      }
+    ],
+    "seo": {
+      "tieuDe": "How to order 3D printed name gifts",
+      "moTa": "Five steps: type a name, message us, approve the image, pay a deposit, get the gift. With a sample message and how many days ahead to write."
+    }
+  },
+  "hoi-dap": {
+    "tieuDe": "Common questions",
+    "moDau": "What people ask before ordering. If your question is not here, just ask us.",
+    "seo": {
+      "tieuDe": "Questions about 3D printed name gifts",
+      "moTa": "Can you print accents, will it look like the photos, when do I pay, how much is delivery, can it go straight to the recipient, what if it breaks."
+    }
+  },
   "chinh-sach/giao-hang": {
     "tieuDe": "Delivery and payment",
     "moDau": "From approving the image to the gift arriving: when you pay and how long delivery takes.",
@@ -82,7 +168,11 @@
           }
         ]
       }
-    ]
+    ],
+    "seo": {
+      "tieuDe": "Delivery and payment",
+      "moTa": "Delivery fees and times, deposits, and how we ship 3D printed gifts straight to the recipient with no price inside. Vietnam only."
+    }
   },
   "chinh-sach/doi-tra": {
     "tieuDe": "Returns and refunds",
@@ -155,7 +245,11 @@
           }
         ]
       }
-    ]
+    ],
+    "seo": {
+      "tieuDe": "Returns and refunds",
+      "moTa": "When we reprint a 3D printed gift, how to report a problem, cancel an order and get your money back if the mistake is ours."
+    }
   },
   "chinh-sach/du-lieu-khach": {
     "tieuDe": "Your data",
@@ -251,7 +345,11 @@
           }
         ]
       }
-    ]
+    ],
+    "seo": {
+      "tieuDe": "Your data and the recipient's",
+      "moTa": "What stays on your device, what reaches us in the chat, who can see it, how long we keep it and how to have it corrected or deleted."
+    }
   },
   "lien-he": {
     "tieuDe": "Contact and seller",
@@ -274,64 +372,18 @@
           }
         ]
       }
-    ]
+    ],
+    "seo": {
+      "tieuDe": "Contact and seller details",
+      "moTa": "How to message us, who the seller is, and how we receive and answer questions or complaints about an order."
+    }
   },
-  "cach-dat": {
-    "tieuDe": "How to order",
-    "moDau": "Five steps from typing a name to the gift arriving. This site takes no payments, everything is settled with us in the chat.",
-    "muc": [
-      {
-        "de": "Type a name, pick a set",
-        "y": [
-          {
-            "chu": "Type the recipient's name and pick a set of three. If the name is too long for an item, the site says so right there."
-          },
-          {
-            "chu": "To put different text on each item, tap Review and edit them one by one."
-          }
-        ]
-      },
-      {
-        "de": "Message us",
-        "y": [
-          {
-            "chu": "The site writes a message with the name, item codes, text and date. Copy it and send it on the app you use."
-          },
-          {
-            "chu": "We tell you the delivery fee in the chat before you pay a deposit."
-          }
-        ]
-      },
-      {
-        "de": "Approve the image",
-        "y": [
-          {
-            "chu": "We send an image with the right name and colours. Check every letter and accent. {suaHinhLan} rounds of changes are free."
-          }
-        ]
-      },
-      {
-        "de": "Pay a deposit, we print",
-        "y": [
-          {
-            "chu": "Once you approve, a {datCocPhanTram}% deposit starts the printing."
-          },
-          {
-            "chu": "For gifts sent straight to the recipient you pay in full first, because we never collect money from them."
-          }
-        ]
-      },
-      {
-        "de": "The gift arrives",
-        "y": [
-          {
-            "chu": "We deliver anywhere in Vietnam. Nothing in the parcel shows the price."
-          },
-          {
-            "chu": "If something is broken or misspelled, send us a photo within {baoLoiNgay} days. If it is our mistake or shipping damage, we make it again."
-          }
-        ]
-      }
-    ]
+  "nguon-mau": {
+    "tieuDe": "Design and photo credits",
+    "moDau": "Most items on this site are printed from designs shared online under licences that allow selling prints and making changes. This page names each designer.",
+    "seo": {
+      "tieuDe": "Credits for 3D designs and photos",
+      "moTa": "Designer, original link and licence for every 3D design on this site, with photos of their own prints. Designers can ask for changes at any time."
+    }
   }
 }

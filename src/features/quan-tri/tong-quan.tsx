@@ -1,22 +1,21 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { LOAI_MUC, loaiCua, soSanh, type LoaiMuc, type NoiDung } from "@/domain/noi-dung";
+import { loaiCua, soSanh, type LoaiMuc } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { viecCuaShop } from "./con-thieu";
 import { useSoan } from "./kho";
 import { KhungMan } from "./khung-man";
+import { dauLoai } from "./muc";
 import { Nhan } from "./nhan";
 import { DAU_SHOP } from "./o-nhap";
 import { TinhTrang } from "./tinh-trang";
 
 const t = chu.tongQuan;
 
-/** Những thứ phải có trước khi mở bán. Các kênh nhắn tin thì có một là đủ. */
-const conThieu = ({ "lien-he": lh, "nguoi-ban": nb }: NoiDung): string[] => [
-  ...(Object.values(lh).some(Boolean) ? [] : [t.thieu.link]),
-  ...(["ten", "diaChi", "maSoThue"] as const).filter((k) => !nb[k]).map((k) => t.thieu[k]),
-];
+/** Các phần có trang danh sách riêng. Câu hỏi đáp nằm trong phần chữ. */
+const PHAN = { mon: ["mon"], bo: ["bo"], dip: ["dip"], trang: ["trang", "hoi-dap"] } as const;
 
 export function TongQuan() {
   const soan = Object.keys(useSoan());
@@ -35,27 +34,27 @@ export function TongQuan() {
       }}
     >
       {({ tt, nd, luc }) => {
-        const thieu = conThieu(nd);
+        const { chung, mon } = viecCuaShop(nd);
         const doi = soSanh(tt.moi.noiDung, nd);
         /** loai null là trang Thông tin shop. */
-        const nhan = (loai: LoaiMuc | null) =>
-          soan.some((k) => k.startsWith(loai ? `${loai}/` : DAU_SHOP)) ? (
+        const nhan = (cac: readonly (LoaiMuc | null)[]) =>
+          cac.some((loai) => soan.some((k) => k.startsWith(loai ? dauLoai(loai) : DAU_SHOP))) ? (
             <Nhan dam>{chu.nhan.chuaGiu}</Nhan>
           ) : (
-            doi.some((d) => loaiCua(d.tep) === loai) && <Nhan dam>{chu.nhan.dangSua}</Nhan>
+            doi.some((d) => cac.includes(loaiCua(d.tep))) && <Nhan dam>{chu.nhan.dangSua}</Nhan>
           );
         return (
           <>
             <TinhTrang tt={tt} luc={luc} />
             <ul className="grid gap-3">
-              {LOAI_MUC.map((loai) => (
-                <Muc key={loai} href={`/quan-tri/${loai}`} de={chu[loai].de} ta={t[`${loai}Ta`]}>
-                  {nhan(loai)}
+              <Muc href="/quan-tri/con-thieu" de={chu.conThieu.de} ta={t.conThieuTa(chung.length + mon.length)} />
+              {(Object.keys(PHAN) as (keyof typeof PHAN)[]).map((phan) => (
+                <Muc key={phan} href={`/quan-tri/${phan}`} de={chu[phan].de} ta={t[`${phan}Ta`]}>
+                  {nhan(PHAN[phan])}
                 </Muc>
               ))}
               <Muc href="/quan-tri/thong-tin-shop" de={chu.shop.de} ta={t.shopTa}>
-                {nhan(null)}
-                {thieu.length > 0 && <p className="text-[.95rem] text-phu">{t.conThieu(thieu.join(", "))}</p>}
+                {nhan([null])}
               </Muc>
               <Muc href="/quan-tri/dang" de={chu.xemLai.de} ta={t.dangTa} />
             </ul>

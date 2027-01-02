@@ -20,7 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const monThat = mon.filter(monLenGoogle);
   const boThat = bo.filter(boLenGoogle);
   const dipThat = dip.filter((d) => dipLenGoogle(d.slug, bo));
-  const moiNhat = [...monThat, ...boThat, ...dipThat]
+  const trang = chung ? await Promise.all(DS_TRANG.map(kho.trang)) : [];
+  const moiNhat = [...monThat, ...boThat, ...dipThat, await kho.trang("trang-chu")]
     .map((x) => x.capNhat)
     .sort()
     .at(-1);
@@ -33,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...boThat.map((b) => ({ duong: `/qua/${b.slug}`, lastModified: b.capNhat })),
     ...dipThat.map((d) => ({ duong: `/dip/${d.slug}`, lastModified: d.capNhat })),
-    ...(chung ? DS_TRANG.map((d) => ({ duong: `/${d}`, lastModified: ngayCapNhat(d, banChay.sua) })) : []),
+    ...trang.map((t) => ({ duong: `/${t.slug}`, lastModified: ngayCapNhat(t, banChay.sua) })),
   ];
   return ds.flatMap(({ duong, ...con }) =>
     NGON_NGU.map((nn) => ({ url: diaChi(duong, nn), ...con, alternates: { languages: cacBan(duong) } })),

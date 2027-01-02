@@ -3,23 +3,22 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { tachNgonNgu, type NgonNgu } from "@/domain/ngon-ngu";
-import { LOAI_MUC, type NoiDung } from "@/domain/noi-dung";
+import type { NoiDung } from "@/domain/noi-dung";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { taiWeb, useWeb } from "./kho";
 import { BaoLoi } from "./khung-man";
-import { DUONG, noiSua } from "./muc";
+import { noiSuaCua } from "./muc";
 import { ghepNhap } from "./o-nhap";
 
 const t = chu.xemThu;
-/** Trang có trong bản xem thử. Địa chỉ luôn ghi theo bản tiếng Việt. */
-const CO_TRANG = /^\/(mon|qua|dip)\/[a-z0-9-]+$/;
 
-/** nd: bản đã đăng cộng các bản nháp. */
-export type TrangXemThu = { nd: NoiDung; nn: NgonNgu; duong: string };
+/** nd: bản đã đăng cộng các bản nháp. duong: địa chỉ ghi theo bản tiếng Việt. cau: câu hỏi mở sẵn. */
+export type TrangXemThu = { nd: NoiDung; nn: NgonNgu; duong: string; cau?: string };
 
-const diaChi = (duong: string, nn: NgonNgu, khung: boolean) =>
-  `/quan-tri/xem-thu?trang=${duong}${nn === "en" ? "&nn=en" : ""}${khung ? "&khung=1" : ""}`;
+type Noi = Omit<TrangXemThu, "nd">;
+const diaChi = ({ duong, nn, cau }: Noi, khung: boolean) =>
+  `/quan-tri/xem-thu?trang=${duong}${cau ? `&cau=${cau}` : ""}${nn === "en" ? "&nn=en" : ""}${khung ? "&khung=1" : ""}`;
 
 /**
  * Khung của bản xem thử: tải nháp, thanh công cụ, giữ cho link không đưa ra web thật.
@@ -29,6 +28,8 @@ export function KhungXemThu({ children }: { children: (x: TrangXemThu) => ReactN
   const thamSo = useSearchParams();
   const duong = thamSo.get("trang") ?? "";
   const nn: NgonNgu = thamSo.get("nn") === "en" ? "en" : "vi";
+  const cau = thamSo.get("cau") ?? undefined;
+  const day: Noi = { duong, nn, cau };
   const trongKhung = thamSo.has("khung");
   const { push } = useRouter();
   const { tt, loi } = useWeb();
@@ -37,21 +38,19 @@ export function KhungXemThu({ children }: { children: (x: TrangXemThu) => ReactN
   useEffect(() => void taiWeb(), []);
   const nd = useMemo(() => tt && ghepNhap(tt.moi.noiDung, tt.nhap), [tt]);
 
-  /** Link sang món, bộ quà, dịp thì mở trong bản xem thử. Link khác thì giữ lại và nói vì sao. */
+  /** Link sang trang có trong bản xem thử thì mở ngay ở đây. Link khác thì giữ lại và nói vì sao. */
   const giuLink = (e: MouseEvent) => {
     const a = (e.target as Element).closest("a");
     if (!a || a.target === "_blank" || a.getAttribute("href")?.startsWith("#")) return;
     e.preventDefault();
     // Nút đổi ngôn ngữ trỏ tới bản kia của trang đang mở, ở đây là chính trang xem thử.
-    const noi = a.hreflang ? { duong, nn: nn === "vi" ? ("en" as const) : ("vi" as const) } : tachNgonNgu(a.pathname);
-    const co = a.origin === location.origin && CO_TRANG.test(noi.duong);
+    const noi: Noi = a.hreflang ? { ...day, nn: nn === "vi" ? "en" : "vi" } : tachNgonNgu(a.pathname);
+    const co = a.origin === location.origin && noiSuaCua(noi.duong) !== null;
     datBao(!co);
-    if (co) push(diaChi(noi.duong, noi.nn, trongKhung));
+    if (co) push(diaChi(noi, trongKhung) + a.hash);
   };
 
-  const [, dau, slug] = duong.split("/");
-  const loai = LOAI_MUC.find((l) => DUONG[l] === `/${dau}`);
-  const veSua = loai && slug ? noiSua(loai, slug) : "/quan-tri";
+  const veSua = noiSuaCua(duong, cau) ?? "/quan-tri";
   const thuong = "inline-flex min-h-11 items-center px-1 font-semibold aria-pressed:underline aria-current:underline";
   const gachChan = "underline-offset-4 decoration-2";
 
@@ -71,7 +70,7 @@ export function KhungXemThu({ children }: { children: (x: TrangXemThu) => ReactN
               {(["vi", "en"] as const).map((x) => (
                 <LienKet
                   key={x}
-                  href={diaChi(duong, x, false)}
+                  href={diaChi({ ...day, nn: x }, false)}
                   aria-current={x === nn ? "true" : undefined}
                   className={`${thuong} ${gachChan}`}
                 >
@@ -115,14 +114,14 @@ export function KhungXemThu({ children }: { children: (x: TrangXemThu) => ReactN
       ) : hep && !trongKhung ? (
         <div className="grid justify-items-center bg-o py-8">
           <iframe
-            key={nn + duong}
-            src={diaChi(duong, nn, true)}
+            key={nn + duong + cau}
+            src={diaChi(day, true)}
             title={`${t.de}, ${t.dienThoai}`}
             className="h-[844px] max-h-[calc(100dvh-8rem)] w-[390px] rounded-3xl border-4 border-chu bg-nen"
           />
         </div>
       ) : (
-        <div onClickCapture={giuLink}>{children({ nd, nn, duong })}</div>
+        <div onClickCapture={giuLink}>{children({ nd, ...day })}</div>
       )}
       <p
         role="status"

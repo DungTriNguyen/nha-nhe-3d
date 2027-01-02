@@ -3,19 +3,32 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, type ReactNode } from "react";
 import { loaiCua, type LoaiMuc, type NoiDung, type Song } from "@/domain/noi-dung";
+import { coMuc, type TenTrang } from "@/domain/trang";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { LienKet } from "@/shared/ui/lien-ket";
 import type { BangAnhNho } from "./anh-nho";
 import { ThanhNut, useBieuMau, type MauSua } from "./bieu-mau";
-import { docDs, gon, type ChuForm } from "./form-chung";
+import { docDs, type ChuForm } from "./form-chung";
 import { useWeb } from "./kho";
 import { KhungMan, type Man } from "./khung-man";
-import { boCoMon, dauMuc, FORM, MOI, noiSua, noiXemThu, songCua, tenMuc, thaySong } from "./muc";
-import { slugMonMoi } from "./mon-form";
+import {
+  boCoMon,
+  CHU_MOI,
+  dauMuc,
+  FORM,
+  MOI,
+  noiDs,
+  noiSua,
+  noiXemThu,
+  songCua,
+  tenMuc,
+  thaySong,
+  themDuoc,
+} from "./muc";
 import { ghepNhap, nhanO } from "./o-nhap";
 import { NutChu, O, OChon, OTich } from "./o";
 
-/** Khung trang sửa một món, một bộ hay một dịp. Từng loại chỉ còn phải xếp các ô. */
+/** Khung trang sửa một mục: món, bộ quà, dịp, trang chữ, câu hỏi. Từng loại chỉ còn phải xếp các ô. */
 
 export type PropsSua = { bang: BangAnhNho; kiem: MauSua["kiem"] };
 type PropsO = Parameters<typeof O>[0];
@@ -36,6 +49,8 @@ export type Nen<L extends LoaiMuc> = Man & {
   haiTieng: (khoa: string, them?: Them, nhac?: (chu: string, nn: "vi" | "en") => string | null) => ReactNode;
   tich: (khoa: string) => ReactNode;
   chon: <T extends string>(khoa: string, ds: readonly T[], tenCua: Record<T, string>, them?: Them) => ReactNode;
+  /** Bỏ cả mục này khỏi bản nháp rồi về danh sách. */
+  boMuc: () => Promise<void>;
 };
 
 type Props<L extends LoaiMuc> = { loai: L; kiem: MauSua["kiem"]; children: (x: Nen<L>) => ReactNode };
@@ -52,7 +67,7 @@ function taoMau<L extends LoaiMuc>(loai: L, slug: string, kiem: MauSua["kiem"]):
     dau: dauMuc(loai, slug),
     ra(nd) {
       const s = songCua(nd, loai, slug);
-      return s ? form.ra(s) : slug === MOI ? (form.moi ?? {}) : {};
+      return s ? form.ra(s) : slug === MOI ? (form.moi?.f ?? {}) : {};
     },
     doc(nd, f) {
       const { song, sai } = form.doc(songCua(nd, loai, slug), f, nd);
@@ -67,16 +82,18 @@ function taoMau<L extends LoaiMuc>(loai: L, slug: string, kiem: MauSua["kiem"]):
 function MotMuc<L extends LoaiMuc>({ loai, slug, kiem, children }: Props<L> & { slug: string }) {
   const mau = useMemo(() => taoMau(loai, slug, kiem), [loai, slug, kiem]);
   const vuaThem = useSearchParams().has("vua-them");
-  const bm = useBieuMau(mau, vuaThem ? chu.mon.daThem : undefined);
+  const chuMoi = themDuoc(loai) ? CHU_MOI[loai] : null;
+  const bm = useBieuMau(mau, vuaThem ? chuMoi?.daThem : undefined);
   const duong = useRouter();
   const { tt } = useWeb();
   const idForm = `sua-${loai}`;
-  const ve = `/quan-tri/${loai}` as const;
+  const ve = noiDs(loai);
   const t = chu[loai];
+  const muc = Object.entries(chu.muc[loai]).filter(([m]) => m !== "muc" || coMuc(slug as TenTrang));
   const co = (nd: NoiDung) => (slug === MOI ? Boolean(FORM[loai].moi) : songCua(nd, loai, slug) !== null);
 
   const giu = async (nd: NoiDung) => {
-    const moi = slug === MOI && slugMonMoi(nd, gon(bm.chuTrong(nd).ten));
+    const moi = slug === MOI && FORM[loai].moi?.slug(nd, bm.chuTrong(nd));
     const duoc = await bm.giu(nd);
     if (duoc && moi) duong.replace(`${noiSua(loai, moi)}&vua-them`);
     return duoc;
@@ -85,8 +102,11 @@ function MotMuc<L extends LoaiMuc>({ loai, slug, kiem, children }: Props<L> & { 
   const xemThu = async (nd: NoiDung) => {
     if (!bm.chuaGiu || (await giu(nd))) duong.push(noiXemThu(loai, slug));
   };
+  const boMuc = async (nd: NoiDung) => {
+    if (await bm.luuThang(nd, thaySong(nd, loai, slug, null))) duong.replace(ve);
+  };
   const nd0 = tt && ghepNhap(tt.moi.noiDung, tt.nhap);
-  const de = slug === MOI ? chu.mon.them : nd0 && songCua(nd0, loai, slug) ? tenMuc(nd0, loai, slug) : t.suaDe;
+  const de = slug === MOI && chuMoi ? chuMoi.them : nd0 && songCua(nd0, loai, slug) ? tenMuc(nd0, loai, slug) : t.suaDe;
 
   return (
     <KhungMan
@@ -94,8 +114,8 @@ function MotMuc<L extends LoaiMuc>({ loai, slug, kiem, children }: Props<L> & { 
       ve={ve}
       nut={({ tt, nd }) => {
         if (!co(nd)) return null;
-        // Món ngoài bộ chưa có trang để xem.
-        const coTrang = loai !== "mon" || boCoMon(nd, slug).length > 0;
+        // Món ngoài bộ chưa có trang để xem, câu hỏi mới thì giữ nháp xong mới có.
+        const coTrang = loai === "mon" ? boCoMon(nd, slug).length > 0 : slug !== MOI;
         const chuaLenWeb = slug !== MOI && !songCua(tt.moi.noiDung, loai, slug);
         return (
           <ThanhNut
@@ -104,13 +124,8 @@ function MotMuc<L extends LoaiMuc>({ loai, slug, kiem, children }: Props<L> & { 
             nd={nd}
             idForm={idForm}
             xoa={
-              chuaLenWeb
-                ? {
-                    nut: chu.mon.xoa,
-                    hoi: chu.mon.hoiXoa,
-                    van: chu.mon.vanXoa,
-                    xong: () => duong.replace(ve),
-                  }
+              chuaLenWeb && chuMoi
+                ? { nut: chuMoi.xoa, hoi: chuMoi.hoiXoa, van: chuMoi.vanXoa, xong: () => duong.replace(ve) }
                 : undefined
             }
             xemThu={
@@ -136,7 +151,7 @@ function MotMuc<L extends LoaiMuc>({ loai, slug, kiem, children }: Props<L> & { 
             }}
           >
             <nav aria-label={t.suaDe} className="-mb-6 flex flex-wrap gap-x-5">
-              {Object.entries(chu.muc[loai]).map(([m, ten]) => (
+              {muc.map(([m, ten]) => (
                 <a
                   key={m}
                   href={`#muc-${m}`}
@@ -146,7 +161,7 @@ function MotMuc<L extends LoaiMuc>({ loai, slug, kiem, children }: Props<L> & { 
                 </a>
               ))}
             </nav>
-            {children(taoNen({ man, bm, mau, loai, slug }))}
+            {children({ ...taoNen({ man, bm, mau, loai, slug }), boMuc: () => boMuc(man.nd) })}
           </form>
         ) : (
           <div className="grid justify-items-start gap-4">
@@ -173,7 +188,7 @@ function taoNen<L extends LoaiMuc>({
   mau: MauSua;
   loai: L;
   slug: string;
-}): Nen<L> {
+}): Omit<Nen<L>, "boMuc"> {
   const { tt, nd } = man;
   const f = bm.chuTrong(nd);
   const { sai } = mau.doc(nd, f);
