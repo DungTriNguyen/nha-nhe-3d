@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import type { ComponentType, ReactNode } from "react";
 import icon192 from "@brand/logo/bieu-tuong/icon-192.png";
 import tao180 from "@brand/logo/bieu-tuong/apple-touch-icon-180.png";
@@ -14,27 +13,8 @@ import { chuTheo } from "@/shared/config/chu-theo";
 import { MA_DAT_GIAO_DIEN } from "@/shared/lib/giao-dien";
 import { kieuHoaVan } from "@/shared/lib/hoa-van";
 import { diaChi } from "@/shared/lib/seo";
+import { lopPhong } from "./phong";
 import "../globals.css";
-
-const phongDe = localFont({
-  src: "../../../brand/chu/web/sansitaswashed.woff2",
-  variable: "--f-d",
-  display: "swap",
-  weight: "300 900",
-  fallback: ["Georgia", "serif"],
-  adjustFontFallback: "Times New Roman",
-});
-const phongThan = localFont({
-  src: [
-    { path: "../../../brand/chu/web/livvic-regular.woff2", weight: "400" },
-    { path: "../../../brand/chu/web/livvic-medium.woff2", weight: "500" },
-    { path: "../../../brand/chu/web/livvic-semibold.woff2", weight: "600" },
-    { path: "../../../brand/chu/web/livvic-bold.woff2", weight: "700" },
-  ],
-  variable: "--f-b",
-  display: "swap",
-  fallback: ["Segoe UI", "sans-serif"],
-});
 
 /** Từng trang tự khai tiêu đề và luật lên Google qua pageMetadata, ở đây chỉ có phần dùng chung. */
 export const metadataChung: Metadata = {
@@ -62,11 +42,11 @@ type Props = {
 /** Khung html chung cho cả hai ngôn ngữ và trang 404. */
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
-  const [mon, bo, dip] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip()]);
+  const [mon, bo, dip, lienHe] = await Promise.all([kho.dsMon(), kho.dsBo(), kho.dsDip(), kho.lienHe()]);
   const chu = chuTheo(nn);
   const tenMau = hoaVanSan(chu.chon.tenMau);
   return (
-    <html lang={nn} className={`${phongDe.variable} ${phongThan.variable}`} suppressHydrationWarning>
+    <html lang={nn} className={lopPhong} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN }} />
       </head>
@@ -85,7 +65,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
             <ChanTrang nn={nn} mon={mon} bo={bo} dip={dip} rongTen={tenMau.chuRong} />
             <BangChon />
             <GoiQua />
-            <HopNhanTin />
+            <HopNhanTin lienHe={lienHe} />
             <HoaVan />
           </NguonQua>{" "}
         </Nguon>

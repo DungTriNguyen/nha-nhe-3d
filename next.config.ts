@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 // Phải import ở đầu tệp: import() bên trong hàm chạy khi Next.js đã thôi đọc được TypeScript.
 import { docBienBuild, TAM } from "./scripts/bien-build";
 import { diaChiCu } from "./scripts/dia-chi-cu";
@@ -48,11 +49,15 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: baoMat },
       { source: "/xem-qua", headers: khongLenGoogle },
       { source: "/en/xem-qua", headers: khongLenGoogle },
+      { source: "/quan-tri/:path*", headers: khongLenGoogle },
       { source: "/:path*", has: [{ type: "host", value: "(?<ten>.*\\.workers\\.dev)" }], headers: khongLenGoogle },
     ];
   },
   // Địa chỉ cũ của món và dịp, ghi ở trường slugCu trong dữ liệu.
   redirects: async () => diaChiCu(),
 };
+
+// Để `npm run dev` cũng có D1 và R2 giả lập cho trang quản trị.
+if (dev) void initOpenNextCloudflareForDev();
 
 export default nextConfig;

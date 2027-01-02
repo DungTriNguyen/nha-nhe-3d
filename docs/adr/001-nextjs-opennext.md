@@ -9,7 +9,7 @@ Web trưng bày quà in 3D, khách nhắn tin để chốt. Cần Google đọc 
 ## Quyết định
 
 - Next.js 16 (App Router), `@opennextjs/cloudflare`, Wrangler. Khung code chép một lần từ một web khác của chủ shop rồi đi riêng.
-- Mọi trang công khai dựng sẵn lúc build. Không có `proxy.ts`, không có cơ sở dữ liệu.
+- Mọi trang công khai dựng sẵn lúc build. Không có `proxy.ts`, không có cơ sở dữ liệu (trang quản trị từ ADR-008 có D1 và R2, trang khách vẫn không đụng tới).
 - `SITE_URL` và `DEPLOY_ENV` đọc lúc build, thiếu thì build dừng (`scripts/bien-build.ts`).
 - Worker và gói tên `gift-3d`, không mang tên thương hiệu.
 

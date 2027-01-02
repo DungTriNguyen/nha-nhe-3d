@@ -1,4 +1,5 @@
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import { ngayMuonNhat, type NgaySua, type TepQuanTri } from "@/domain/noi-dung";
 
 /**
  * Các trang thông tin: tên trên menu và phần SEO. Chân trang, sitemap cùng đọc ở đây.
@@ -22,6 +23,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-02",
+    dung: ["dieu-khoan"],
   },
   "hoi-dap": {
     ten: "Hỏi đáp",
@@ -31,6 +33,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-02",
+    dung: ["dieu-khoan"],
   },
   "chinh-sach/giao-hang": {
     ten: "Giao hàng và thanh toán",
@@ -40,6 +43,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-01",
+    dung: ["dieu-khoan"],
   },
   "chinh-sach/doi-tra": {
     ten: "Đổi trả và hoàn tiền",
@@ -49,6 +53,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-01",
+    dung: ["dieu-khoan"],
   },
   "chinh-sach/du-lieu-khach": {
     ten: "Dữ liệu của bạn",
@@ -58,6 +63,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-02",
+    dung: ["dieu-khoan"],
   },
   "lien-he": {
     ten: "Liên hệ và người bán",
@@ -67,6 +73,7 @@ export const trangThongTin = {
     },
     anhChiaSe: "trang-chu",
     capNhat: "2027-01-01",
+    dung: ["lien-he", "nguoi-ban", "dieu-khoan"],
   },
   "nguon-mau": {
     ten: "Nguồn mẫu và ảnh",
@@ -149,3 +156,9 @@ export const chuTrangTin = (trang: TrangThongTin, nn: NgonNgu): ChuTrangTin[Tran
 export const DS_TRANG = Object.keys(trangThongTin) as TrangThongTin[];
 
 export const laTrang = (x: string): x is TrangThongTin => x in trangThongTin;
+
+/** Ngày cập nhật hiện trên trang và trong sitemap. dung: các tệp chủ shop sửa trong trang quản trị mà trang này đọc. */
+export function ngayCapNhat(trang: TrangThongTin, sua: NgaySua): string {
+  const t: { capNhat: string; dung?: readonly TepQuanTri[] } = trangThongTin[trang];
+  return ngayMuonNhat(t.capNhat, sua, t.dung ?? []);
+}

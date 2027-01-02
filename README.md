@@ -24,6 +24,7 @@ npm run dev          # http://localhost:3000
 | `npm run kiem-seo` | Đi hết các trang của bản preview đang chạy, kiểm luật SEO |
 | `npm run e2e` | Kiểm bằng trình duyệt ở sáu cỡ màn hình, kiểm tiếp cận |
 | `npm run anh` | Thu nhỏ ảnh trong `assets-src/`, tạo ảnh chia sẻ |
+| `npx tsx scripts/lay-noi-dung.ts --thu` | Lấy nội dung vừa đăng thử ở bản preview về `src/content/`, xem xong thì `git restore src/content` |
 | `npm run hoa-van` | Vẽ sẵn hoa văn cho các tên mặc định, chạy lại khi đổi phông hay đổi tên mẫu |
 
 ## Biến lúc build
@@ -37,7 +38,9 @@ Trên Cloudflare đặt ở **Settings → Build → Build variables and secrets
 
 ## Sửa dữ liệu
 
-Chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sai thì build dừng và báo đúng chỗ. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
+Link nhắn tin, thông tin người bán và các con số trong chính sách sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, `lien-he.json`, `nguoi-ban.json`, `dieu-khoan.json` trong repo không còn tác dụng.
+
+Phần còn lại: chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sai thì build dừng và báo đúng chỗ. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
 
 | Tệp | Có gì |
 |---|---|
@@ -45,9 +48,12 @@ Chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sa
 | `bo.json` | Bộ quà theo người nhận: tên mẫu, hợp với ai (`ai`), đúng ba món trong bộ, màu ô |
 | `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt. Đủ ba bộ quà mới hiện, `boDau` là bộ đứng đầu trang |
 | `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình |
+| `lien-he.json` | Link Zalo, Messenger, Instagram, Telegram |
+| `nguoi-ban.json` | Tên, địa chỉ, mã số thuế người bán |
+| `ban-chay.json` | Máy dựng web tự ghi, không sửa |
 
 Món thật thì đổi `demo` thành `false` và thay ảnh tác giả bằng ảnh món shop in. Bộ quà chỉ lên Google khi mọi món bên trong đều là món thật.
 
-Link Zalo, Messenger, Instagram, Telegram ghi ở `src/shared/config/lien-he.ts`. Câu chữ ở `chu-giao-dien.ts` và `chu-trang.ts` cùng thư mục.
+Câu chữ ở `chu-giao-dien.ts` và `chu-trang.ts` trong `src/shared/config/`.
 
 Vì sao làm như vậy: `docs/adr/`. Quy tắc khi sửa: `AGENTS.md`. Nhận diện: `brand/README.md`.

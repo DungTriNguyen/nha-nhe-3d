@@ -2,7 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Tên Worker không mang tên thương hiệu, vì tên còn có thể đổi.
   "name": "gift-3d",
-  "main": ".open-next/worker.js",
+  // worker.ts trả lời phần dữ liệu của trang quản trị, còn lại giao cho .open-next/worker.js.
+  "main": "worker.ts",
   "compatibility_date": "2026-11-10",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
@@ -11,6 +12,9 @@
   // Đổi thành false khi web chạy trên tên miền thật.
   "workers_dev": true,
   "preview_urls": false,
+  // Trang quản trị (ADR-008). Chưa có thì Cloudflare tự tạo ở lần deploy đầu, không cần ghi mã số vào đây.
+  "d1_databases": [{ "binding": "DB", "database_name": "gift-3d" }],
+  "r2_buckets": [{ "binding": "KHO", "bucket_name": "gift-3d-kho" }],
   // Phải có khối này thì Cloudflare mới dựng thử được nhánh chưa gộp. Để trống vì bản thử không cần gì riêng.
   "previews": {},
   // SITE_URL và DEPLOY_ENV đọc lúc build, đặt trong .env, không đặt ở đây.

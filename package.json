@@ -7,10 +7,10 @@
     "dev": "next dev",
     "anh": "tsx scripts/anh.ts && tsx scripts/anh-chia-se.ts",
     "hoa-van": "tsx scripts/hoa-van.ts",
-    "prebuild:next": "tsx scripts/anh-chia-se.ts",
+    "prebuild:next": "tsx scripts/lay-noi-dung.ts && tsx scripts/anh-chia-se.ts",
     "build:next": "next build",
     "build": "opennextjs-cloudflare build",
-    "preview": "npm run build && opennextjs-cloudflare preview",
+    "preview": "npm run build && tsx scripts/khoa-thu.ts && opennextjs-cloudflare preview",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
@@ -24,6 +24,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "jose": "6.3.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@cloudflare/workers-types": "5.20261217.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@opennextjs/cloudflare": "1.21.2",

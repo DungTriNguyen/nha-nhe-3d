@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { ngayDu } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
+import { banChay } from "@/data/noi-dung";
 import { NutNhan } from "@/features/nhan-tin";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
-import { trangThongTin, type TrangThongTin } from "@/shared/config/trang-thong-tin";
+import { ngayCapNhat, type TrangThongTin } from "@/shared/config/trang-thong-tin";
 import { buocTrang, seoTrang } from "@/shared/lib/seo-trang";
 import { KhungDoc, MucDoc } from "@/shared/ui/khung-doc";
 
@@ -20,7 +21,7 @@ export async function Trang({ trang, nn, children }: { trang: TrangChinhSach; nn
   return (
     <KhungDoc nn={nn} buoc={buocTrang(trang, nn)} tieuDe={cs.tieuDe} moDau={cs.moDau}>
       <div className="mt-5 grid max-w-[62ch] gap-1 text-phu">
-        <p>{t.capNhat(ngayDu(trangThongTin[trang].capNhat, nn))}</p>
+        <p>{t.capNhat(ngayDu(ngayCapNhat(trang, banChay.sua), nn))}</p>
         {conDeXuat && <p>{t.deXuatTa}</p>}
       </div>
       {children}

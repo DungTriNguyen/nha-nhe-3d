@@ -1,22 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DS_KENH, lienHe, type Kenh } from "@/shared/config/lien-he";
+import { DS_KENH, type Kenh, type LienHe } from "@/domain/lien-he";
+import { kenhNhan } from "@/shared/config/lien-he";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { chep } from "./chep";
 import { khoNhan } from "./kho";
 
-const COLINK = DS_KENH.some((k) => lienHe[k].link);
-
-function linkKenh(k: Kenh, loi: string): string {
-  const { link, nhanSan } = lienHe[k];
-  if (!link) return "";
-  return nhanSan ? `${link}${link.includes("?") ? "&" : "?"}text=${encodeURIComponent(loi)}` : link;
-}
+const linkCoLoi = (k: Kenh, link: string, loi: string): string =>
+  kenhNhan[k].nhanSan ? `${link}?text=${encodeURIComponent(loi)}` : link;
 
 /** Hộp soạn lời nhắn, đặt một lần ở khung chung của web. */
-export function HopNhanTin() {
+export function HopNhanTin({ lienHe }: { lienHe: LienHe }) {
   const mo = useSyncExternalStore(khoNhan.nghe, khoNhan.doc, () => null);
   const hop = useRef<HTMLDialogElement>(null);
 
@@ -32,20 +28,21 @@ export function HopNhanTin() {
       onClose={() => khoNhan.ghi(null)}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
     >
-      {mo && <NoiDung key={mo.loi} loiDau={mo.loi} dong={() => hop.current?.close()} />}
+      {mo && <NoiDung key={mo.loi} lienHe={lienHe} loiDau={mo.loi} dong={() => hop.current?.close()} />}
     </dialog>
   );
 }
 
-function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
+function NoiDung({ lienHe, loiDau, dong }: { lienHe: LienHe; loiDau: string; dong: () => void }) {
   const chu = useChu();
+  const coLink = DS_KENH.some((k) => lienHe[k]);
   const [loi, datLoi] = useState(loiDau);
   const [baoTin, datBaoTin] = useState("");
   const o = useRef<HTMLTextAreaElement>(null);
 
   const chepLoi = async (kenh?: Kenh) => {
     if (await chep(loi)) {
-      datBaoTin(kenh && !lienHe[kenh].nhanSan ? chu.nhanTin.daChepDan(lienHe[kenh].ten) : chu.nhanTin.daChep);
+      datBaoTin(kenh && !kenhNhan[kenh].nhanSan ? chu.nhanTin.daChepDan(kenhNhan[kenh].ten) : chu.nhanTin.daChep);
     } else {
       o.current?.focus();
       o.current?.select();
@@ -74,7 +71,7 @@ function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
           onChange={(e) => datLoi(e.target.value)}
         />
       </label>
-      <button type="button" className={`nut ${COLINK ? "nut-vien" : "nut-son"}`} onClick={() => void chepLoi()}>
+      <button type="button" className={`nut ${coLink ? "nut-vien" : "nut-son"}`} onClick={() => void chepLoi()}>
         <BieuTuong ten="copy" className="size-5" />
         {chu.nhanTin.chep}
       </button>
@@ -82,28 +79,28 @@ function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {DS_KENH.map((k) => (
           <li key={k}>
-            {lienHe[k].link ? (
+            {lienHe[k] ? (
               <a
                 className="kenh"
-                href={linkKenh(k, loi)}
+                href={linkCoLoi(k, lienHe[k], loi)}
                 target="_blank"
                 rel="noopener"
                 onClick={() => void chepLoi(k)}
               >
                 {k !== "zalo" && <BieuTuong ten={k} />}
-                {lienHe[k].ten}
+                {kenhNhan[k].ten}
               </a>
             ) : (
               <span className="kenh text-phu">
                 {k !== "zalo" && <BieuTuong ten={k} />}
-                {lienHe[k].ten}
+                {kenhNhan[k].ten}
               </span>
             )}
           </li>
         ))}
       </ul>
       <p role="status" className="min-h-[1.6em] text-[.95rem]">
-        {baoTin || (COLINK ? "" : chu.nhanTin.chuaCoLink)}
+        {baoTin || (coLink ? "" : chu.nhanTin.chuaCoLink)}
       </p>
     </div>
   );
