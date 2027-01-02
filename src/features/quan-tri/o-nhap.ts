@@ -1,5 +1,6 @@
 import { dienHet } from "@/domain/dieu-khoan";
-import { chuanLink, type Kenh } from "@/domain/lien-he";
+import type { Kenh } from "@/domain/kenh";
+import { chuanLink } from "@/domain/lien-he";
 import { dinhDangTien, hienSoNgay } from "@/domain/gia";
 import type { AnhMon, Bo, Dip, Mon } from "@/domain/mon";
 import { loaiCua, noiDungSchema, type LoaiMuc, type NoiDung, type TepQuanTri, type ThayDoi } from "@/domain/noi-dung";

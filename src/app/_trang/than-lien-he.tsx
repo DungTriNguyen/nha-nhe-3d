@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { NguoiBan } from "@/domain/dieu-khoan";
-import { DS_KENH, type LienHe } from "@/domain/lien-he";
+import { DS_KENH, type LienHe } from "@/domain/kenh";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import type { NoiDungTrang } from "@/domain/trang";
 import { chuTrangTheo } from "@/shared/config/chu-theo";

@@ -4,7 +4,8 @@ import { dienHet, dieuKhoanSchema, nguoiBanSchema, type DieuKhoan, type NguoiBan
 import { xetMon } from "@/domain/chon-qua";
 import { NGUOI_NHAN } from "@/domain/goi-y";
 import { monDangBan } from "@/domain/trung-bay";
-import { lienHeSchema, type LienHe } from "@/domain/lien-he";
+import type { LienHe } from "@/domain/kenh";
+import { lienHeSchema } from "@/domain/lien-he";
 import {
   BO_TOI_THIEU,
   boSchema,

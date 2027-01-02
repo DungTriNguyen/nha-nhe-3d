@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { LienHe } from "@/domain/lien-he";
+import type { LienHe } from "@/domain/kenh";
 import type { BoDayDu, DipDayDu, MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { hoaVanSan } from "@/data/hoa-van";

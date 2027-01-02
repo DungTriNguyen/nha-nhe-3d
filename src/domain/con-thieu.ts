@@ -1,5 +1,5 @@
 import type { NguoiBan } from "./dieu-khoan";
-import type { LienHe } from "./lien-he";
+import type { LienHe } from "./kenh";
 import type { NoiDungTrang, TenTrang } from "./trang";
 
 /** Một việc chủ shop còn phải làm trước khi mở bán. */

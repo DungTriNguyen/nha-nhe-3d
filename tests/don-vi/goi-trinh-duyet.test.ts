@@ -47,4 +47,11 @@ describe("phần gửi xuống trình duyệt của khách", () => {
     );
     expect(sai).toEqual([]);
   });
+  it("không kéo theo bộ kiểm dữ liệu zod, nặng thêm 36 KB cho mọi trang", () => {
+    const co = /^import (?!type )[^;]*from "zod"/m;
+    const sai = khach.flatMap((x) =>
+      [...keoTheo(x)].filter(([t]) => co.test(readFileSync(t, "utf8"))).map(([, d]) => d),
+    );
+    expect(sai).toEqual([]);
+  });
 });
