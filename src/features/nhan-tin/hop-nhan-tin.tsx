@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DS_KENH, type Kenh, type LienHe } from "@/domain/lien-he";
+import { DS_KENH, type Kenh, type LienHe } from "@/domain/kenh";
 import { kenhNhan } from "@/shared/config/lien-he";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";

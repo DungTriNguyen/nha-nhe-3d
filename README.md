@@ -38,7 +38,7 @@ Trên Cloudflare đặt ở **Settings → Build → Build variables and secrets
 
 ## Sửa dữ liệu
 
-Món, ảnh, bộ quà, dịp, link nhắn tin, thông tin người bán và các con số trong chính sách sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, các tệp đó trong repo (`TEP_QUAN_TRI` ở `src/domain/noi-dung.ts`) không còn tác dụng.
+Món, ảnh, bộ quà, dịp, chữ các trang, hỏi đáp, chính sách, link nhắn tin và thông tin người bán sửa ở trang quản trị `/quan-tri`, cách cài ở `docs/trang-quan-tri.md`. Từ lần đăng đầu tiên, các tệp đó trong repo (`TEP_QUAN_TRI` ở `src/domain/noi-dung.ts`) không còn tác dụng.
 
 Phần còn lại: chỉ sửa tệp trong `src/content/`, không sửa code. Ghi thiếu hoặc sai thì build dừng và báo đúng chỗ. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
 
@@ -47,13 +47,15 @@ Phần còn lại: chỉ sửa tệp trong `src/content/`, không sửa code. Gh
 | `mon.json` | Món in 3D, chỉ hiện trên web khi nằm trong một bộ quà: giá, kích thước, giới hạn chữ, ảnh, giấy phép mẫu. `hinh`: ảnh tách nền và màu ô. `gia`: phần cộng vào giá bộ, không hiện riêng. Thứ tự trong tệp là thứ tự trên trang chủ |
 | `bo.json` | Bộ quà theo người nhận: tên mẫu in lên hoa văn, hợp với ai (`ai`), đúng ba món trong bộ, màu ô |
 | `dip.json` | Trang dịp: ngày lễ, ngày mở, hạn đặt (cả web theo hạn này). Cần đủ ba bộ quà, `boDau` là bộ đứng đầu trang |
-| `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình |
+| `trang.json` | Tiêu đề, lời mở đầu, các mục chữ và chữ trên Google của các trang chung, gồm cả chính sách. `choDuyet`: dòng chưa chốt |
+| `hoi-dap.json` | Câu hỏi đáp. `trangChu`: hiện thêm ở trang chủ |
+| `dieu-khoan.json` | Cọc, số ngày báo lỗi, số lần sửa hình. Câu chữ gọi các số này bằng mã, ví dụ `{datCocPhanTram}` |
 | `lien-he.json` | Link Zalo, Messenger, Instagram, Telegram |
 | `nguoi-ban.json` | Tên, địa chỉ, mã số thuế người bán |
 | `ban-chay.json` | Máy dựng web tự ghi, không sửa |
 
 Món thật thì đổi `demo` thành `false` và thay ảnh tác giả bằng ảnh món shop in. Bộ quà chỉ lên Google khi mọi món bên trong đều là món thật.
 
-Câu chữ ở `chu-giao-dien.ts` và `chu-trang.ts` trong `src/shared/config/`.
+Nhãn nút và tiêu đề các phần ở `chu-giao-dien.ts` và `chu-trang.ts` trong `src/shared/config/`.
 
 Vì sao làm như vậy: `docs/adr/`. Quy tắc khi sửa: `AGENTS.md`. Nhận diện: `brand/README.md`.

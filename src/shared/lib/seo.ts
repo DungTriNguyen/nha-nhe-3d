@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { LienHe } from "@/domain/lien-he";
+import type { LienHe } from "@/domain/kenh";
 import type { AnhDayDu, BoDayDu } from "@/domain/mon";
 import { duongTheo, MAC_DINH, NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
 import { thuongHieu } from "@/shared/config/brand";

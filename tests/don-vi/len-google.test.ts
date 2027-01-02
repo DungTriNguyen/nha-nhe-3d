@@ -17,10 +17,10 @@ describe("trang nào được lên Google", () => {
     expect(dipLenGoogle("20-10", [bo(), bo(), bo()])).toBe(true);
     expect(dipLenGoogle("8-3", [bo(), bo(), bo()])).toBe(false);
   });
-  it("trang chung cần một món thật và điều khoản đã chốt", () => {
-    expect(trangChungLenGoogle([that, mau], { demo: true })).toBe(false);
-    expect(trangChungLenGoogle([mau], { demo: false })).toBe(false);
-    expect(trangChungLenGoogle([that, mau], { demo: false })).toBe(true);
+  it("trang chung cần một món thật và không còn việc gì trước khi mở bán", () => {
+    expect(trangChungLenGoogle([that, mau], [{ viec: "kenh" }])).toBe(false);
+    expect(trangChungLenGoogle([mau], [])).toBe(false);
+    expect(trangChungLenGoogle([that, mau], [])).toBe(true);
   });
   it("dữ liệu tạm hiện tại chưa trang nào được lên", async () => {
     const k = getKho("vi");

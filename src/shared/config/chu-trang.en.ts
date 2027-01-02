@@ -2,17 +2,11 @@ import type { ChuTrang } from "./chu-trang";
 
 /** Bản tiếng Anh của chu-trang.ts. */
 export const chuTrangEn: ChuTrang = {
-  trangChu: {
-    moTa: "3D printed gift sets of three with the name of the recipient, for your mum, partner, teacher or colleague. Type a name, pick a set and message us.",
-  },
   xemQua: {
     tieuDe: "Your gift list",
     moTa: "The gifts saved in this link: the recipient's name, the 3D printed items, the text on each one and a reference code for messaging us.",
   },
   soLuong: {
-    tieuDe: "A set for everyone, a name on each",
-    moDau:
-      "For a company, a class or a group of friends. Paste the list of names, see which ones are too long, and we reply with a price.",
     dipDe: "When people order in bulk",
     dip: {
       "8-3": "One set for each woman in the team, with her own name, so nobody picks up the wrong one.",
@@ -37,8 +31,6 @@ export const chuTrangEn: ChuTrang = {
     mauTa: "An example for the set for Mum. The name, items and text follow what you pick.",
   },
   hoiDap: {
-    tieuDe: "Common questions",
-    moDau: "What people ask before ordering. If your question is not here, just ask us.",
     nhom: {
       mon: "About the gifts",
       chu: "Names and colours",
@@ -65,9 +57,6 @@ export const chuTrangEn: ChuTrang = {
     dangCapNhat: "Coming soon",
   },
   nguonMau: {
-    tieuDe: "Design and photo credits",
-    moDau:
-      "Most items on this site are printed from designs shared online under licences that allow selling prints and making changes. This page names each designer.",
     mauDe: "Designs",
     mauTa: "Tap a design name to open the designer's original page.",
     doiDe: "What we change",

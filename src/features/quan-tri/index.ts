@@ -1,9 +1,12 @@
 export type { BangAnhNho } from "./anh-nho";
-export { DsBo, DsDip, DsMon } from "./danh-sach";
+export { ConThieu } from "./con-thieu";
+export { DsBo, DsDip, DsMon, DsTrang } from "./danh-sach";
 export { KhungXemThu, type TrangXemThu } from "./khung-xem-thu";
 export { SuaBo } from "./sua-bo";
 export { SuaDip } from "./sua-dip";
+export { SuaHoiDap } from "./sua-hoi-dap";
 export { SuaMon } from "./sua-mon";
+export { SuaTrang } from "./sua-trang";
 export { ThongTinShop } from "./thong-tin-shop";
 export { TongQuan } from "./tong-quan";
 export { XemLai } from "./xem-lai";

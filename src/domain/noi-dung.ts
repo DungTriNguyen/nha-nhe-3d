@@ -3,6 +3,7 @@ import { z } from "zod";
 import { dieuKhoanSchema, nguoiBanSchema } from "./dieu-khoan";
 import { lienHeSchema } from "./lien-he";
 import { boEnSchema, boSchema, dipEnSchema, dipSchema, monEnSchema, monSchema, type Mon } from "./mon";
+import { hoiDapEnSchema, hoiDapSchema, trangEnSchema, trangSchema } from "./trang";
 
 /** Tên tệp trong src/content, bỏ đuôi .json. Từ lần đăng đầu tiên, sửa các tệp này trong repo không còn tác dụng. */
 export const noiDungSchema = z.object({
@@ -15,6 +16,10 @@ export const noiDungSchema = z.object({
   "en/bo": z.record(z.string(), boEnSchema),
   dip: z.array(dipSchema),
   "en/dip": z.record(z.string(), dipEnSchema),
+  trang: z.array(trangSchema),
+  "en/trang": z.record(z.string(), trangEnSchema),
+  "hoi-dap": z.array(hoiDapSchema),
+  "en/hoi-dap": z.record(z.string(), hoiDapEnSchema),
 });
 export type NoiDung = z.infer<typeof noiDungSchema>;
 export type TepQuanTri = keyof NoiDung;
@@ -22,7 +27,7 @@ export const TEP_QUAN_TRI = Object.keys(noiDungSchema.shape) as TepQuanTri[];
 export const laTepQuanTri = (x: unknown): x is TepQuanTri => TEP_QUAN_TRI.includes(x as TepQuanTri);
 
 /** Nội dung gồm nhiều mục, mỗi mục sửa ở một trang riêng, bản tiếng Anh nằm ở tệp en/ cùng tên. */
-export const LOAI_MUC = ["mon", "bo", "dip"] as const;
+export const LOAI_MUC = ["mon", "bo", "dip", "trang", "hoi-dap"] as const;
 export type LoaiMuc = (typeof LOAI_MUC)[number];
 export const loaiCua = (tep: TepQuanTri): LoaiMuc | null =>
   LOAI_MUC.find((l) => tep === l || tep === `en/${l}`) ?? null;
@@ -50,7 +55,7 @@ export const KHOA_BAN_DANG = "noi-dung/ban-dang.json";
 
 /** Thêm hay bớt cả một mục thì trường là dấu này. */
 export const CA_MUC = "*";
-/** Một chỗ khác nhau. muc: địa chỉ món, bộ hay dịp, khi tệp gồm nhiều mục. */
+/** Một chỗ khác nhau. muc: slug của món, bộ, dịp, trang hay câu hỏi, khi tệp gồm nhiều mục. */
 export type ThayDoi = { tep: TepQuanTri; muc?: string; truong: string; cu: unknown; moi: unknown };
 
 const giong = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -68,6 +73,10 @@ const TRUONG = Object.fromEntries(
     "en/bo": boEnSchema,
     dip: dipSchema,
     "en/dip": dipEnSchema,
+    trang: trangSchema,
+    "en/trang": trangEnSchema,
+    "hoi-dap": hoiDapSchema,
+    "en/hoi-dap": hoiDapEnSchema,
   }).map(([tep, x]) => [tep, Object.keys(x.shape).filter((k) => !MAY_GHI.includes(k))]),
 ) as Record<TepQuanTri, string[]>;
 
@@ -105,9 +114,9 @@ export function ghiBoCu(cu: Pick<NoiDung, "bo">, moi: Pick<NoiDung, "bo" | "mon"
   });
 }
 
-/** Ngày cập nhật của một trang: ngày sửa code hoặc ngày sửa nội dung, lấy ngày muộn hơn. */
-export const ngayMuonNhat = (ngay: string, sua: NgaySua, tep: readonly TepQuanTri[]): string =>
-  [ngay, ...tep.flatMap((t) => sua[t] ?? [])].sort().at(-1)!;
+/** Ngày cập nhật của một trang: ngày sửa code hoặc ngày sửa nội dung, lấy ngày muộn nhất. */
+export const ngayMuonNhat = (ngay: readonly string[], sua: NgaySua, tep: readonly TepQuanTri[]): string =>
+  [...ngay, ...tep.flatMap((t) => sua[t] ?? [])].sort().at(-1)!;
 
 /** Một bản nháp: phienBan đổi sau mỗi lần lưu, để máy khác đang mở bản cũ không ghi đè. */
 export type BanNhap = { [T in TepQuanTri]: { tep: T; noiDung: NoiDung[T]; phienBan: string; luc: string } }[TepQuanTri];

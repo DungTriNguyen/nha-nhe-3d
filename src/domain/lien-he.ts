@@ -1,8 +1,5 @@
 import { z } from "zod";
-
-/** Các kênh nhắn shop, theo thứ tự hiện trên web. */
-export const DS_KENH = ["zalo", "messenger", "instagram", "telegram"] as const;
-export type Kenh = (typeof DS_KENH)[number];
+import type { Kenh, LienHe } from "./kenh";
 
 /** may: tên miền được nhận. ten: tên tài khoản hợp lệ. goc: link chuẩn lưu lại. */
 const LUAT: Record<Kenh, { goc: string; may: readonly string[]; ten: RegExp }> = {
@@ -44,11 +41,9 @@ const oLink = (kenh: Kenh) =>
     .refine((x) => chuanLink(kenh, x) === x)
     .nullable();
 
-/** Chưa có link thì để null: web vẫn soạn và chép lời nhắn, nút ghi "đang cập nhật". */
 export const lienHeSchema = z.object({
   zalo: oLink("zalo"),
   messenger: oLink("messenger"),
   instagram: oLink("instagram"),
   telegram: oLink("telegram"),
-});
-export type LienHe = z.infer<typeof lienHeSchema>;
+}) satisfies z.ZodType<LienHe>;

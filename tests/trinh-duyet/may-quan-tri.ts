@@ -10,7 +10,6 @@ const noiDung = noiDungSchema.parse({
   "lien-he": { zalo: null, messenger: null, instagram: null, telegram: null },
   "nguoi-ban": { ten: null, diaChi: null, maSoThue: null, dienThoai: null, email: null },
   "dieu-khoan": {
-    demo: true,
     baoLoiNgay: 7,
     datCocPhanTram: 50,
     suaHinhLan: 2,
@@ -25,6 +24,10 @@ const noiDung = noiDungSchema.parse({
   "en/bo": doc("en/bo"),
   dip: doc("dip"),
   "en/dip": doc("en/dip"),
+  trang: doc("trang"),
+  "en/trang": doc("en/trang"),
+  "hoi-dap": doc("hoi-dap"),
+  "en/hoi-dap": doc("en/hoi-dap"),
 });
 /** Món có đủ loại chỗ sửa: chữ dài, giá, ảnh mới tải lên. */
 export const MON_SUA = "the-ten-vien-hoa";
@@ -76,6 +79,22 @@ export const TRANG_THAI: TrangThai = {
       noiDung: noiDung.dip.map((d) => (d.slug === "20-10" ? { ...d, hanDat: "2027-10-06", boDau: "cho-me" } : d)),
     },
     {
+      tep: "trang",
+      phienBan: "h",
+      luc: "2027-01-01T15:00:00.000Z",
+      noiDung: noiDung.trang.map((t) =>
+        t.slug === "chinh-sach/giao-hang"
+          ? { ...t, muc: t.muc.map((m, i) => (i ? m : { ...m, y: m.y.map(({ chu }) => ({ chu })) })) }
+          : t,
+      ),
+    },
+    {
+      tep: "hoi-dap",
+      phienBan: "i",
+      luc: "2027-01-01T15:00:00.000Z",
+      noiDung: noiDung["hoi-dap"].slice(1),
+    },
+    {
       tep: "dieu-khoan",
       phienBan: "a",
       luc: "2027-01-01T15:00:00.000Z",
@@ -101,6 +120,7 @@ export const TRANG_THAI: TrangThai = {
         { tep: "nguoi-ban", truong: "ten" },
         { tep: "mon", muc: MON_SUA, truong: "gia" },
         { tep: "bo", muc: "cho-me", truong: "mon" },
+        { tep: "trang", muc: "chinh-sach/doi-tra", truong: "muc" },
       ],
     },
     { so: 2, luc: "2026-12-30T14:10:00.000Z", doi: [{ tep: "nguoi-ban", truong: "diaChi" }] },

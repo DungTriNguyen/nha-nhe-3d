@@ -4,7 +4,7 @@ import { TenLon } from "@/features/chon-qua";
 import { NutNhan } from "@/features/nhan-tin";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { kenhNhan } from "@/shared/config/lien-he";
-import { chuTrangTin, DS_TRANG } from "@/shared/config/trang-thong-tin";
+import { DS_TRANG, tenTrang } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NutGiaoDien } from "./nut-giao-dien";
@@ -49,7 +49,7 @@ export function ChanTrang({ nn, mon, bo, dip, rongTen }: Props) {
             de={chu.chan.qua}
             ds={[...toi("/qua", bo), { ten: chu.chan.tatCa, href: "/#mon" }, ...toi("/dip", dip)]}
           />
-          <Cot de={chu.chan.shop} ds={DS_TRANG.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` }))} />
+          <Cot de={chu.chan.shop} ds={DS_TRANG.map((t) => ({ ten: tenTrang(t, nn), href: `/${t}` }))} />
           <div>
             <h2 className={DE}>{chu.chan.nhan}</h2>
             <ul>

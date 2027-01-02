@@ -2,17 +2,11 @@ import type { Rong } from "./chu-giao-dien";
 
 /** Chữ của các trang chỉ máy chủ vẽ. Tách khỏi chu-giao-dien.ts để điện thoại không phải tải kèm. */
 export const chuTrangVi = {
-  trangChu: {
-    moTa: "Bộ quà in 3D ba món có tên người nhận, cho mẹ, người yêu, thầy cô, đồng nghiệp. Gõ tên, chọn bộ rồi nhắn shop qua Zalo.",
-  },
   xemQua: {
     tieuDe: "Xem lại phần quà",
     moTa: "Phần quà bạn vừa mở từ link: tên người nhận, các món in 3D, chữ trên từng món và mã đối chiếu để nhắn shop cho đúng.",
   },
   soLuong: {
-    tieuDe: "Mỗi\u00a0người\u00a0một\u00a0bộ, mỗi\u00a0bộ\u00a0một\u00a0tên",
-    moDau:
-      "Công ty tặng nhân viên, lớp tặng thầy cô, nhóm bạn tặng nhau. Bạn dán danh sách tên, web chỉ ra tên nào dài quá, rồi shop báo giá.",
     dipDe: "Hay đặt vào dịp nào",
     dip: {
       "8-3": "Mỗi chị em trong phòng một bộ có tên mình, không ai cầm nhầm của ai.",
@@ -36,8 +30,6 @@ export const chuTrangVi = {
     mauTa: "Đây là ví dụ cho bộ tặng mẹ. Tên, món và chữ trên món đổi theo bạn chọn.",
   },
   hoiDap: {
-    tieuDe: "Hỏi đáp",
-    moDau: "Những câu khách hay hỏi trước khi đặt. Chưa thấy câu bạn cần thì hỏi thẳng shop.",
     nhom: {
       mon: "Về món quà",
       chu: "Tên và màu",
@@ -64,9 +56,6 @@ export const chuTrangVi = {
     dangCapNhat: "Đang cập nhật",
   },
   nguonMau: {
-    tieuDe: "Nguồn mẫu và ảnh",
-    moDau:
-      "Phần lớn món trên web in từ mẫu của các tác giả chia sẻ trên mạng, loại giấy phép cho in bán và cho chỉnh sửa. Trang này ghi tên từng người.",
     mauDe: "Mẫu in",
     mauTa: "Bấm tên mẫu để tới trang gốc của tác giả.",
     doiDe: "Shop đổi gì trên mẫu",

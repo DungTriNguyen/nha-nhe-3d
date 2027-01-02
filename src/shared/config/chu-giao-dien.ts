@@ -114,8 +114,6 @@ export const chuVi = {
     xemMon: "Xem món này",
   },
   trangChu: {
-    tieuDe: "Quà in 3D có tên người nhận",
-    ta: "Gõ tên một người, chọn bộ ba món, shop in tên đó lên từng món.",
     mon: "Từng món trong các bộ",
     tangAi: "Tặng ai?",
     tangAiTa: "Mỗi bộ ba món hợp nhau, món nào cũng có tên người nhận. Shop bán cả bộ, không bán lẻ.",

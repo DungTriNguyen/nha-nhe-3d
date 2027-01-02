@@ -1,4 +1,4 @@
-import type { Kenh } from "@/domain/lien-he";
+import type { Kenh } from "@/domain/kenh";
 
 /**
  * Tên các kênh nhắn shop. Link nằm ở content/lien-he.json, chủ shop sửa trong trang quản trị.

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { duLieuTho, getKho, taoKho } from "@/data";
+import { getKho, NGUON } from "@/data";
+import { taoKho } from "@/data/dung-kho";
 import bo from "@/content/bo.json";
 import dip from "@/content/dip.json";
 import { chonBo, SO_MON_BO, tienQua, xetMon } from "@/domain/chon-qua";
-import { NHOM_HOI } from "@/domain/dieu-khoan";
+import { NHOM_HOI } from "@/domain/trang";
 import { taoBoMon, taoDsBo } from "@/features/chon-qua";
-import { DS_TRANG } from "@/shared/config/trang-thong-tin";
 
 const k = getKho("vi");
 
@@ -45,15 +45,14 @@ describe("dữ liệu món và bộ quà", () => {
       "sinh-nhat": "cho-nguoi-yeu",
     });
   });
-  it("câu hỏi đáp chỉ dẫn tới trang có thật, nhóm nào cũng có câu, trang chủ có vài câu", async () => {
+  it("nhóm câu hỏi nào cũng có câu, trang chủ có vài câu", async () => {
     const hoi = await k.hoiDap();
-    for (const h of hoi) if (h.xem) expect(DS_TRANG).toContain(h.xem);
     expect(new Set(hoi.map((h) => h.nhom))).toEqual(new Set(NHOM_HOI));
     expect(hoi.filter((h) => h.trangChu)).toHaveLength(6);
   });
   it("bộ đứng đầu không thuộc dịp đó thì dừng", () => {
     const sai = dip.map((d) => (d.slug === "valentine" ? { ...d, boDau: "cho-thay-co" } : d));
-    expect(() => taoKho({ ...duLieuTho("vi"), dip: sai })).toThrow(/Valentine.*cho-thay-co/);
+    expect(() => taoKho({ ...NGUON.goc, dip: sai })).toThrow(/Valentine.*cho-thay-co/);
   });
   it("còn là mẫu thì phải ghi demo", async () => {
     for (const m of await k.dsMon()) if (m.soDoTam) expect(m.demo).toBe(true);

@@ -3,7 +3,7 @@ import { boLenGoogle } from "@/domain/len-google";
 import { getKho } from "@/data";
 import { thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
-import { chuTrangTin, DS_TRANG } from "@/shared/config/trang-thong-tin";
+import { DS_TRANG, tenTrang } from "@/shared/config/trang-thong-tin";
 import { diaChi } from "@/shared/lib/seo";
 import { chungLenGoogle } from "@/shared/lib/seo-trang";
 
@@ -25,7 +25,9 @@ export async function GET() {
     ...(bo.length ? [`## ${chu.chan.tatCa}`, ""] : []),
     ...bo.map((b) => `- [${b.tieuDe}](${diaChi(`/qua/${b.slug}`)}): ${dinhDangTien(b.gia, "vi")}. ${b.cauTa}`),
     "",
-    ...trang.map((t) => `- [${chuTrangTin(t, "vi").ten}](${diaChi(`/${t}`)}): ${chuTrangTin(t, "vi").seo.moTa}`),
+    ...(await Promise.all(
+      trang.map(async (t) => `- [${tenTrang(t, "vi")}](${diaChi(`/${t}`)}): ${(await kho.trang(t)).seo.moTa}`),
+    )),
   ];
   return new Response(bai.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

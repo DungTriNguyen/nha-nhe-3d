@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { khoVoi, kiemNoiDung, noiDungDangDung } from "@/data/noi-dung";
+import { noiDungDangDung } from "@/data/noi-dung";
+import { khoVoi, kiemNoiDung } from "@/data/noi-dung-sua";
 import { duongAnhGoc } from "@/domain/anh-tai";
 import { ngayMuonNhat, soSanh, TEP_QUAN_TRI } from "@/domain/noi-dung";
 
@@ -46,11 +47,11 @@ describe("nội dung do trang quản trị giữ", () => {
   });
   it("kiểm bằng đúng luật lúc dựng web", () => {
     expect(kiemNoiDung(goc)).toBeNull();
-    expect(kiemNoiDung({ ...goc, "dieu-khoan": { ...goc["dieu-khoan"], demo: false } })).toContain("chưa chốt");
+    expect(kiemNoiDung({ ...goc, bo: goc.bo.slice(1) })).toContain("Chưa có bộ quà nào cho");
   });
-  it("ngày cập nhật của trang lấy ngày muộn hơn", () => {
-    expect(ngayMuonNhat("2027-01-02", {}, ["lien-he"])).toBe("2027-01-02");
-    expect(ngayMuonNhat("2027-01-02", { "lien-he": "2027-03-01" }, ["lien-he"])).toBe("2027-03-01");
-    expect(ngayMuonNhat("2027-01-02", { "lien-he": "2027-03-01" }, ["dieu-khoan"])).toBe("2027-01-02");
+  it("ngày cập nhật của trang lấy ngày muộn nhất", () => {
+    expect(ngayMuonNhat(["2027-01-02", "2026-12-30"], {}, ["lien-he"])).toBe("2027-01-02");
+    expect(ngayMuonNhat(["2027-01-02"], { "lien-he": "2027-03-01" }, ["lien-he"])).toBe("2027-03-01");
+    expect(ngayMuonNhat(["2027-01-02"], { "lien-he": "2027-03-01" }, ["dieu-khoan"])).toBe("2027-01-02");
   });
 });

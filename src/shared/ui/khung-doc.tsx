@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import type { NgonNgu } from "@/domain/ngon-ngu";
-import { JsonLd } from "@/shared/lib/json-ld";
-import { duongDanLd } from "@/shared/lib/seo";
 import { DuongDan, type Buoc } from "./duong-dan";
 
 type Props = { nn: NgonNgu; buoc: Buoc[]; tieuDe: string; moDau: string; canhDau?: ReactNode; children: ReactNode };
@@ -10,11 +8,11 @@ type Props = { nn: NgonNgu; buoc: Buoc[]; tieuDe: string; moDau: string; canhDau
 export function KhungDoc({ nn, buoc, tieuDe, moDau, canhDau, children }: Props) {
   return (
     <div className="bien pt-3 pb-24 lg:pb-32">
-      <JsonLd data={duongDanLd(buoc, nn)} />
       <DuongDan nn={nn} buoc={buoc} />
       <header className="mt-4 grid gap-x-[5vw] gap-y-6 lg:mt-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
         <div>
-          <h1>{tieuDe}</h1>
+          {/* Chữ ngay trước dấu phẩy không đứng đầu dòng một mình. */}
+          <h1>{tieuDe.replace(/ (?=\S+,)/g, "\u00a0")}</h1>
           <p className="mt-4 max-w-[56ch] text-[1.15rem]">{moDau}</p>
         </div>
         {canhDau}
